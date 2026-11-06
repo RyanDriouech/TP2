@@ -25,7 +25,9 @@ import java.io.File;
 import java.io.IOException;
 import java.net.URISyntaxException;
 import java.net.URL;
+import java.nio.file.Files;
 import java.nio.file.Path;
+import java.nio.file.Paths;
 import java.util.Random;
 
 public class MainJavaFX extends Application {
@@ -71,6 +73,7 @@ public class MainJavaFX extends Application {
                     default :
                         cuurentPlan = Plan.ACCUEIL;
                         addAll();
+                        controller.inputController();
                 }
             } else{
                 Input.setKeyPressed(e.getCode(), true);
@@ -93,6 +96,7 @@ public class MainJavaFX extends Application {
         root.getChildren().clear();
         switch (cuurentPlan) {
             case Plan.ACCUEIL:
+                controller.nextLevel(actionContext);
                 addMenu();
                 break;
             case Plan.GAMEPLAY:
@@ -169,11 +173,12 @@ public class MainJavaFX extends Application {
 
         int nbpoissons = 1;
         try {
+            //Calcule un nombre aléatoire selon le nombre de poissons dans le fichier poissons
             URL url = getClass().getResource("/poissons");
-            Path path = java.nio.file.Paths.get(url.toURI());
+            Path path = Paths.get(url.toURI());
 
-            int len = (int) java.nio.file.Files.list(path).count();
-            nbpoissons = new java.util.Random().nextInt(1, len + 1);
+            int len = (int) Files.list(path).count();
+            nbpoissons = random.nextInt(1, len + 1);
         } catch (NullPointerException | IOException e) {
             e.printStackTrace();
         } catch (URISyntaxException e) {

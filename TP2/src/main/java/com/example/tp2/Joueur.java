@@ -23,7 +23,7 @@ public class Joueur extends GameObject {
     }
 
     public Joueur(GameController controller) {
-        this(new Point2D(20, 20), new Point2D(40, 20), Color.RED, controller);
+        this(new Point2D(20, 20), new Point2D(102, 90), Color.RED, controller);
     }
 
     public Joueur(Point2D position, Point2D taille, Color color, GameController controller) {

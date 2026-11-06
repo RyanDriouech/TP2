@@ -2,10 +2,11 @@ package com.example.tp2;
 
 import javafx.scene.canvas.GraphicsContext;
 import javafx.scene.input.KeyCode;
+import javafx.scene.paint.Color;
 
 import java.util.ArrayList;
 
-import static com.example.tp2.MainJavaFX.Plan;
+import static com.example.tp2.MainJavaFX.*;
 
 public class GameController {
     private final ArrayList<GameObject> OBJECTS = new ArrayList<>();
@@ -30,7 +31,7 @@ public class GameController {
             currentProjectileType = projectileType.BoiteSardines;
         }
         if (Input.isKeyPressed(KeyCode.R)) {
-            ((Joueur) OBJECTS.get(0)).setHealthpoints(100);
+            ((Joueur) OBJECTS.getFirst()).setHealthpoints(100);
         }
         if (Input.isKeyPressed(KeyCode.T)) {
             currentLevel++;
@@ -53,5 +54,10 @@ public class GameController {
             }
             OBJECTS.addAll(TEMP_OBJ);
         }
+    }
+
+    public void nextLevel(GraphicsContext gc) {
+        gc.setFill(Color.RED);
+        gc.fillText("LEVEL "+currentLevel, WIDTH/2, HEIGHT/2);
     }
 }
