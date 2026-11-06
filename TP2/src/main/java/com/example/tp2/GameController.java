@@ -13,7 +13,9 @@ public class GameController {
     private final ArrayList<GameObject> TEMP_OBJ = new ArrayList<>();
 
     public int currentLevel = 1;
+
     public enum projectileType {EtoileDeMer, TrioHippocampes, BoiteSardines}
+
     public projectileType currentProjectileType = projectileType.EtoileDeMer;
 
     public GameController() {
@@ -46,18 +48,16 @@ public class GameController {
         TEMP_OBJ.add(object);
     }
 
-    void nextTick(double deltaTime, GraphicsContext graphicsContext, Plan plan) {
-        if (plan == Plan.GAMEPLAY) {
-            for (GameObject object : OBJECTS) {
-                object.update(deltaTime);
-                object.draw(graphicsContext);
-            }
-            OBJECTS.addAll(TEMP_OBJ);
+    void nextTick(double deltaTime, GraphicsContext graphicsContext) {
+        for (GameObject object : OBJECTS) {
+            object.update(deltaTime);
+            object.draw(graphicsContext);
         }
+        OBJECTS.addAll(TEMP_OBJ);
     }
 
-    public void nextLevel(GraphicsContext gc) {
-        gc.setFill(Color.RED);
-        gc.fillText("LEVEL "+currentLevel, WIDTH/2, HEIGHT/2);
+    public void nextLevel(GraphicsContext context) {
+        context.setFill(Color.RED);
+        context.fillText("LEVEL " + currentLevel, WIDTH / 2, HEIGHT / 2);
     }
 }

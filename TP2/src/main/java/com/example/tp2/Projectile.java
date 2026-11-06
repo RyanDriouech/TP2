@@ -4,8 +4,10 @@ import javafx.geometry.Point2D;
 import javafx.scene.canvas.GraphicsContext;
 import javafx.scene.paint.Color;
 
-public class Projectile extends GameObject{
-    public Projectile(Point2D position) {this(position, new Point2D(20, 20), Color.YELLOW);}
+public class Projectile extends GameObject {
+    public Projectile(Point2D position) {
+        this(position, new Point2D(20, 20), Color.YELLOW);
+    }
 
     public Projectile(Point2D position, Point2D taille, Color color) {
         this.position = position;

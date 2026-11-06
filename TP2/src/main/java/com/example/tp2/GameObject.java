@@ -17,20 +17,20 @@ public abstract class GameObject {
         velocite = velocite.add(acceleration.multiply(deltaTemps));
         velocite = new Point2D(
                 VELOCITE_MAX.getX() != -1 ?
-                    Math.clamp(
-                            velocite.getX(),
-                            -VELOCITE_MAX.getX(),
-                            VELOCITE_MAX.getX()
-                    ) :
-                    velocite.getX(),
+                        Math.clamp(
+                                velocite.getX(),
+                                -VELOCITE_MAX.getX(),
+                                VELOCITE_MAX.getX()
+                        ) :
+                        velocite.getX(),
 
                 VELOCITE_MAX.getY() != -1 ?
-                    Math.clamp(
-                            velocite.getY(),
-                            -VELOCITE_MAX.getY(),
-                            VELOCITE_MAX.getY()
-                    ) :
-                    velocite.getY());
+                        Math.clamp(
+                                velocite.getY(),
+                                -VELOCITE_MAX.getY(),
+                                VELOCITE_MAX.getY()
+                        ) :
+                        velocite.getY());
         position = position.add(velocite.multiply(deltaTemps));
     }
 

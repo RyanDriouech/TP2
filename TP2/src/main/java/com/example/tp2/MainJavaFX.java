@@ -18,10 +18,8 @@ import javafx.scene.layout.VBox;
 import javafx.scene.paint.Color;
 import javafx.scene.shape.Rectangle;
 import javafx.scene.text.Font;
-import javafx.scene.text.FontWeight;
 import javafx.stage.Stage;
 
-import java.io.File;
 import java.io.IOException;
 import java.net.URISyntaxException;
 import java.net.URL;
@@ -40,8 +38,11 @@ public class MainJavaFX extends Application {
     public GraphicsContext actionContext = actionCanvas.getGraphicsContext2D();
     public GameController controller = new GameController();
 
-    public enum Plan {ACCUEIL, GAMEPLAY, INFOS};
-    public Plan cuurentPlan = Plan.ACCUEIL;
+    public enum Plan {ACCUEIL, GAMEPLAY, INFOS}
+
+    public Plan currentPlan = Plan.ACCUEIL;
+
+    public boolean paused = false;
 
     public Random random = new Random();
 
@@ -56,32 +57,33 @@ public class MainJavaFX extends Application {
             public void handle(long now) {
                 double deltaTemps = (now - lastTime) * 1e-9;
 
-                actionContext.clearRect(0, 0, WIDTH, HEIGHT);
-                
-                controller.nextTick(deltaTemps, actionContext, cuurentPlan);
-                
+                if (currentPlan == Plan.GAMEPLAY && !paused) {
+                    actionContext.clearRect(0, 0, WIDTH, HEIGHT);
+                    controller.nextTick(deltaTemps, actionContext);
+                }
+
                 lastTime = now;
             }
         };
         timer.start();
 
-        scene.setOnKeyPressed((e)->{
-            if(e.getCode()== KeyCode.ESCAPE){
-                switch (cuurentPlan) {
-                    case Plan.ACCUEIL:
-                        Platform.exit(); //Ferme JavaFX
-                    default :
-                        cuurentPlan = Plan.ACCUEIL;
-                        addAll();
-                        controller.inputController();
+        scene.setOnKeyPressed((e) -> {
+            switch (e.getCode()) {
+                case ESCAPE -> {
+                    if (currentPlan == Plan.ACCUEIL) Platform.exit();
+                    currentPlan = Plan.ACCUEIL;
+                    addAll();
+                    controller.inputController();
                 }
-            } else{
-                Input.setKeyPressed(e.getCode(), true);
+                case ENTER -> {
+                    if (currentPlan == Plan.GAMEPLAY) paused = !paused;
+                }
+                default -> Input.setKeyPressed(e.getCode(), true);
             }
         });
 
-        scene.setOnKeyReleased((e)->{
-            Input.setKeyPressed(e.getCode(),false);
+        scene.setOnKeyReleased((e) -> {
+            Input.setKeyPressed(e.getCode(), false);
         });
 
         stage.setTitle("Gontrand le Flétan");
@@ -94,22 +96,18 @@ public class MainJavaFX extends Application {
      */
     public void addAll() {
         root.getChildren().clear();
-        switch (cuurentPlan) {
-            case Plan.ACCUEIL:
+        switch (currentPlan) {
+            case Plan.ACCUEIL -> {
                 controller.nextLevel(actionContext);
                 addMenu();
-                break;
-            case Plan.GAMEPLAY:
-                addGameplay();
-                break;
-            case Plan.INFOS:
-                addInfos();
-                break;
+            }
+            case Plan.GAMEPLAY -> addGameplay();
+            case Plan.INFOS -> addInfos();
         }
     }
 
     public void addMenu() {
-        Rectangle background = new Rectangle(WIDTH, HEIGHT, Color.color((double) 42 /255, (double) 127 /255, 1));
+        Rectangle background = new Rectangle(WIDTH, HEIGHT, Color.color((double) 42 / 255, (double) 127 / 255, 1));
         root.getChildren().add(background);
 
         //Permet de recentrer l'accueil
@@ -130,13 +128,13 @@ public class MainJavaFX extends Application {
         Button btnJouer = new Button("Jouer !");
         Button btnInfos = new Button("Infos");
 
-        btnJouer.setOnAction(event -> {
-            cuurentPlan = Plan.GAMEPLAY;
+        btnJouer.setOnAction(_ -> {
+            currentPlan = Plan.GAMEPLAY;
             addAll();
         });
 
-        btnInfos.setOnAction(event -> {
-            cuurentPlan = Plan.INFOS;
+        btnInfos.setOnAction(_ -> {
+            currentPlan = Plan.INFOS;
             addAll();
         });
 
@@ -157,7 +155,7 @@ public class MainJavaFX extends Application {
     }
 
     public void addInfos() {
-        Rectangle background = new Rectangle(WIDTH, HEIGHT, Color.color((double) 42 /255, (double) 127 /255, 1));
+        Rectangle background = new Rectangle(WIDTH, HEIGHT, Color.color((double) 42 / 255, (double) 127 / 255, 1));
         root.getChildren().add(background);
 
         //Permet de recentrer l'accueil
@@ -184,11 +182,11 @@ public class MainJavaFX extends Application {
         } catch (URISyntaxException e) {
             throw new RuntimeException(e);
         }
-        ImageView poisson = new ImageView(new Image(getClass().getResourceAsStream("/poissons/poisson"+nbpoissons+".png")));
+        ImageView poisson = new ImageView(new Image(getClass().getResourceAsStream("/poissons/poisson" + nbpoissons + ".png")));
         poisson.setPreserveRatio(true);
         poisson.setFitHeight(165);
 
-        Label nom1 = new Label("Par Oliver");
+        Label nom1 = new Label("Par Oliver Joseph Bouchard-Montalbo");
         nom1.setFont(Font.font("Arial", 36));
 
         Label nom2 = new Label("Et Ryan Driouech");
@@ -197,11 +195,11 @@ public class MainJavaFX extends Application {
         Label desc = new Label("Travail remis à Nicolas Hurtubise et Raouf Babari. Graphismes adaptés de https://game-icons.net/ et de https://openclipart.org/. Développé dans le cadre du cours 420-SF3-RE - Développement d'applications dans un environnement graphique, au Collège de Bois-de-Boulogne.");
         desc.setFont(Font.font("Arial"));
         desc.setWrapText(true);
-        desc.setMaxWidth(WIDTH*0.75);
+        desc.setMaxWidth(WIDTH * 0.75);
 
         Button btnRetour = new Button("Retour");
-        btnRetour.setOnAction(event -> {
-            cuurentPlan = Plan.ACCUEIL;
+        btnRetour.setOnAction(_ -> {
+            currentPlan = Plan.ACCUEIL;
             addAll();
         });
 
