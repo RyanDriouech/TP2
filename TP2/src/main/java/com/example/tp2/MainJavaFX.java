@@ -16,6 +16,7 @@ import java.io.IOException;
 public class MainJavaFX extends Application {
     public static final double WIDTH = 1000, HEIGHT = 750;
 
+    //TEMP
     @Override
     public void start(Stage stage) throws IOException {
         Pane root = new Pane();
