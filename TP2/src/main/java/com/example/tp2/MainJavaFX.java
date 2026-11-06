@@ -21,13 +21,13 @@ public class MainJavaFX extends Application {
     public Canvas actionCanvas = new Canvas(WIDTH, HEIGHT);
     public GraphicsContext bgContext = bgCanvas.getGraphicsContext2D();
     public GraphicsContext actionContext = actionCanvas.getGraphicsContext2D();
+    public GameController controller = new GameController();
 
     public String[] plans = {"menu", "gameplay"};
 
     @Override
     public void start(Stage stage) throws IOException {
         addAll();
-        Fish fish = new Fish();
 
         AnimationTimer timer = new AnimationTimer() {
             long lastTime = System.nanoTime();
@@ -36,12 +36,10 @@ public class MainJavaFX extends Application {
             public void handle(long now) {
                 double deltaTemps = (now - lastTime) * 1e-9;
 
-                fish.update(deltaTemps);
-
                 actionContext.clearRect(0, 0, WIDTH, HEIGHT);
-
-                fish.draw(actionContext);
-
+                
+                controller.nextTick(deltaTemps, actionContext);
+                
                 lastTime = now;
             }
         };

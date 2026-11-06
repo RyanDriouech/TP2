@@ -16,10 +16,6 @@ public class Projectile extends GameObject{
         this.color = color;
     }
 
-    public void update(double deltaTemps) {
-        updatePhysics(deltaTemps);
-    }
-
     public void draw(GraphicsContext gc) {
         gc.setFill(color);
         gc.fillOval(

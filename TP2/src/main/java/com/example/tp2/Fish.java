@@ -12,39 +12,40 @@ public class Fish extends GameObject {
     private double lifespan = 0;
     private double firedTime = 0;
     private final double COOLDOWN = 0.33;
-    private ArrayList<Projectile> projectiles = new ArrayList<>();
+    private GameController controller;
 
     //booleans
     private boolean inCooldown = false;
 
-    public Fish() {this(new Point2D(20, 20), new Point2D(40, 20), Color.RED);}
+    public Fish(GameController controller) {
+        this(new Point2D(20, 20), new Point2D(40, 20), Color.RED, controller);
+    }
 
-    public Fish(Point2D position, Point2D taille, Color color) {
+    public Fish(Point2D position, Point2D taille, Color color, GameController controller) {
         this.position = position;
         this.velocite = new Point2D(0, 0);
         this.VELOCITE_MAX = new Point2D(300, 300);
         this.acceleration = new Point2D(0, 0);
         this.taille = taille;
         this.color = color;
+        this.controller = controller;
     }
 
+    @Override
     public void update(double deltaTemps) {
         lifespan += deltaTemps;
         //System.out.println(lifespan+", "+firedTime+", "+inCooldown);
 
-        updatePhysics(deltaTemps);
-        for (int i = 0; i < projectiles.size(); i++) {
-            projectiles.get(i).update(deltaTemps);
-        }
-
-        mouvementHorizontal();
-        mouvementVertical();
+        super.update(deltaTemps);
+        mouvement();
         tirerBalle();
     }
 
-    private void mouvementVertical() {
+    private void mouvement() {
         boolean haut = Input.isKeyPressed(KeyCode.W);
         boolean bas = Input.isKeyPressed(KeyCode.S);
+        boolean gauche = Input.isKeyPressed(KeyCode.A);
+        boolean droite = Input.isKeyPressed(KeyCode.D);
 
         if (haut) {
             velocite = new Point2D(velocite.getX(), -VELOCITE_MAX.getY());
@@ -53,10 +54,6 @@ public class Fish extends GameObject {
         } else { //Pas de flèche appuyée
             velocite = new Point2D(velocite.getX(), 0);
         }
-    }
-    private void mouvementHorizontal() {
-        boolean gauche = Input.isKeyPressed(KeyCode.A);
-        boolean droite = Input.isKeyPressed(KeyCode.D);
 
         if (gauche) {
             velocite = new Point2D(-VELOCITE_MAX.getX(), velocite.getY());
@@ -66,11 +63,12 @@ public class Fish extends GameObject {
             velocite = new Point2D(0, velocite.getY());
         }
     }
+
     private void tirerBalle() {
         boolean space = Input.isKeyPressed(KeyCode.SPACE);
 
         if (space && !inCooldown) {
-            projectiles.add(new Projectile(new Point2D(position.getX()+taille.getX(), position.getY())));
+            controller.addObject(new Projectile(new Point2D(position.getX()+taille.getX(), position.getY())));
             firedTime = lifespan;
             inCooldown = true;
         }
@@ -80,21 +78,23 @@ public class Fish extends GameObject {
         }
     }
 
+    @Override
     public void draw(GraphicsContext gc) {
-        double x = position.getX();
-        double y = position.getY();
-        double w = taille.getX();
-        double h = taille.getY();
+        double currentX = position.getX();
+        double currentY = position.getY();
+        double width = taille.getX();
+        double height = taille.getY();
         gc.setFill(color);
-        gc.fillPolygon(new double[]{x, x + 2*w/3, x+w, x + 2*w/3, x}, new double[]{y, y+h, y+h/2, y, y+h}, 5);
+        gc.fillPolygon(new double[]{
+                currentX, currentX + 2*width/3, currentX+width, currentX + 2*width/3, currentX},
+                new double[]{currentY, currentY+height, currentY+height/2, currentY, currentY+height},
+                5
+        );
         /*gc.fillOval(
                 position.getX(),
                 position.getY(),
                 taille.getX(),
                 taille.getY()
         );*/
-        for (int i = 0; i < projectiles.size(); i++) {
-            projectiles.get(i).draw(gc);
-        }
     }
 }
