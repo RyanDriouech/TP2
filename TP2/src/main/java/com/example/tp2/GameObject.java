@@ -1,0 +1,20 @@
+package com.example.tp2;
+
+import javafx.geometry.Point2D;
+import javafx.scene.paint.Color;
+
+public class GameObject {
+    protected Point2D position;
+    protected Point2D velocite;
+    protected Point2D VELOCITE_MAX = new Point2D(-1, -1);
+    protected Point2D acceleration;
+
+    protected Point2D taille;
+    protected Color color;
+
+    protected void updatePhysics(double deltaTemps) {
+        velocite = velocite.add(acceleration.multiply(deltaTemps));
+        velocite = new Point2D(VELOCITE_MAX.getX() != -1 ? Math.clamp(velocite.getX(), -VELOCITE_MAX.getX(), VELOCITE_MAX.getX()) : velocite.getX(), VELOCITE_MAX.getY() != -1 ? Math.clamp(velocite.getY(), -VELOCITE_MAX.getY(), VELOCITE_MAX.getY()) : velocite.getY());
+        position = position.add(velocite.multiply(deltaTemps));
+    }
+}
