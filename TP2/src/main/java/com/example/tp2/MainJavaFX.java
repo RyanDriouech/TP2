@@ -13,18 +13,18 @@ import javafx.stage.Stage;
 
 import java.io.IOException;
 
-//Hi
 public class MainJavaFX extends Application {
     public static final double WIDTH = 1000, HEIGHT = 750;
+    public Pane root = new Pane();
+    public Scene scene = new Scene(root, 1000, 750);
+    public Canvas bgCanvas = new Canvas(WIDTH, HEIGHT);
+    public Canvas actionCanvas = new Canvas(WIDTH, HEIGHT);
+    public GraphicsContext bgContext = bgCanvas.getGraphicsContext2D();
+    public GraphicsContext actionContext = actionCanvas.getGraphicsContext2D();
 
-    //TEMP
     @Override
     public void start(Stage stage) throws IOException {
-        Pane root = new Pane();
-        Scene scene = new Scene(root, 1000, 750);
-        Canvas canvas = new Canvas(WIDTH, HEIGHT);
-        root.getChildren().add(canvas);
-        GraphicsContext gc = canvas.getGraphicsContext2D();
+        addAll();
         Fish fish = new Fish();
 
         AnimationTimer timer = new AnimationTimer() {
@@ -35,10 +35,9 @@ public class MainJavaFX extends Application {
                 double deltaTemps = (now - lastTime) * 1e-9;
                 fish.update(deltaTemps);
 
-                gc.setFill(Color.color(0, 0.5, 0.9d));
-                gc.fillRect(0, 0, WIDTH, HEIGHT);
+                actionContext.clearRect(0, 0, WIDTH, HEIGHT);
 
-                fish.draw(gc);
+                fish.draw(actionContext);
                 lastTime = now;
             }
         };
@@ -61,5 +60,17 @@ public class MainJavaFX extends Application {
         stage.setTitle("Hello!");
         stage.setScene(scene);
         stage.show();
+    }
+
+    /**
+     * Ajoute tous les composants à la fenêtre
+     */
+    public void addAll() {
+        root.getChildren().add(bgCanvas);
+        root.getChildren().add(actionCanvas);
+
+        bgContext.setFill(Color.BLUE);
+        bgContext.fillRect(0, 0, WIDTH, HEIGHT);
+        //ImageView background = new ImageView(new Image(""));
     }
 }
