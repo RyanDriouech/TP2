@@ -20,11 +20,17 @@ public class GameController {
         TEMP_OBJ.add(object);
     }
 
-    void nextTick(double deltaTime, GraphicsContext graphicsContext) {
-        for (GameObject object : OBJECTS) {
-            object.update(deltaTime);
-            object.draw(graphicsContext);
+    void nextTick(double deltaTime, GraphicsContext graphicsContext, String plan) {
+        switch (plan) {
+            case "menu":
+                break;
+            case "plan":
+                for (GameObject object : OBJECTS) {
+                    object.update(deltaTime);
+                    object.draw(graphicsContext);
+                }
+                OBJECTS.addAll(TEMP_OBJ);
+                break;
         }
-        OBJECTS.addAll(TEMP_OBJ);
     }
 }

@@ -3,12 +3,20 @@ package com.example.tp2;
 import javafx.animation.AnimationTimer;
 import javafx.application.Application;
 import javafx.application.Platform;
+import javafx.geometry.Pos;
 import javafx.scene.Scene;
 import javafx.scene.canvas.Canvas;
 import javafx.scene.canvas.GraphicsContext;
+import javafx.scene.control.Button;
+import javafx.scene.control.Label;
+import javafx.scene.image.Image;
+import javafx.scene.image.ImageView;
 import javafx.scene.input.KeyCode;
+import javafx.scene.layout.HBox;
 import javafx.scene.layout.Pane;
+import javafx.scene.layout.VBox;
 import javafx.scene.paint.Color;
+import javafx.scene.shape.Rectangle;
 import javafx.stage.Stage;
 
 import java.io.IOException;
@@ -23,7 +31,8 @@ public class MainJavaFX extends Application {
     public GraphicsContext actionContext = actionCanvas.getGraphicsContext2D();
     public GameController controller = new GameController();
 
-    public String[] plans = {"menu", "gameplay"};
+    //public String[] plans = {"accueil", "gameplay", "infos};
+    public String cuurentPlan = "accueil";
 
     @Override
     public void start(Stage stage) throws IOException {
@@ -38,7 +47,7 @@ public class MainJavaFX extends Application {
 
                 actionContext.clearRect(0, 0, WIDTH, HEIGHT);
                 
-                controller.nextTick(deltaTemps, actionContext);
+                controller.nextTick(deltaTemps, actionContext, cuurentPlan);
                 
                 lastTime = now;
             }
@@ -65,9 +74,49 @@ public class MainJavaFX extends Application {
     }
 
     /**
-     * Ajoute tous les composants à la fenêtre
+     * Ajoute tous les composants du plan à la fenêtre
      */
     public void addAll() {
+        root.getChildren().clear();
+        switch (cuurentPlan) {
+            case "accueil":
+                addMenu();
+                break;
+            case "gameplay":
+                addGameplay();
+                break;
+        }
+    }
+
+    public void addMenu() {
+        Rectangle background = new Rectangle(WIDTH, HEIGHT, Color.color((double) 42 /255, (double) 127 /255, 1));
+        root.getChildren().add(background);
+
+        //Permet de recentrer l'accueil
+        HBox hBox = new HBox();
+        hBox.setPrefSize(WIDTH, HEIGHT);
+        hBox.setAlignment(Pos.CENTER);
+
+        VBox accueil = new VBox(10);
+        //hBox.setPrefHeight(HEIGHT);
+        accueil.setAlignment(Pos.CENTER);
+
+        ImageView logo = new ImageView(new Image("logo.png"));
+
+        HBox buttons = new HBox(10);
+        //hBox.setAlignment(Pos.CENTER);
+
+        Button btnJouer = new Button("Jouer !");
+        Button btnInfos = new Button("Infos");
+
+        buttons.getChildren().addAll(btnJouer, btnInfos);
+
+        accueil.getChildren().addAll(logo, buttons);
+        hBox.getChildren().add(accueil);
+        root.getChildren().add(hBox);
+    }
+
+    public void addGameplay() {
         root.getChildren().add(bgCanvas);
         root.getChildren().add(actionCanvas);
 
