@@ -17,14 +17,21 @@ import javafx.scene.layout.Pane;
 import javafx.scene.layout.VBox;
 import javafx.scene.paint.Color;
 import javafx.scene.shape.Rectangle;
+import javafx.scene.text.Font;
+import javafx.scene.text.FontWeight;
 import javafx.stage.Stage;
 
+import java.io.File;
 import java.io.IOException;
+import java.net.URISyntaxException;
+import java.net.URL;
+import java.nio.file.Path;
+import java.util.Random;
 
 public class MainJavaFX extends Application {
-    public static final double WIDTH = 1000, HEIGHT = 750;
+    public static final double WIDTH = 900, HEIGHT = 520;
     public Pane root = new Pane();
-    public Scene scene = new Scene(root, 1000, 750);
+    public Scene scene = new Scene(root, WIDTH, HEIGHT);
     public Canvas bgCanvas = new Canvas(WIDTH, HEIGHT);
     public Canvas actionCanvas = new Canvas(WIDTH, HEIGHT);
     public GraphicsContext bgContext = bgCanvas.getGraphicsContext2D();
@@ -33,6 +40,8 @@ public class MainJavaFX extends Application {
 
     public enum Plan {ACCUEIL, GAMEPLAY, INFOS};
     public Plan cuurentPlan = Plan.ACCUEIL;
+
+    public Random random = new Random();
 
     @Override
     public void start(Stage stage) throws IOException {
@@ -56,11 +65,15 @@ public class MainJavaFX extends Application {
 
         scene.setOnKeyPressed((e)->{
             if(e.getCode()== KeyCode.ESCAPE){
-                //Ferme JavaFX
-                Platform.exit();
+                switch (cuurentPlan) {
+                    case Plan.ACCUEIL:
+                        Platform.exit(); //Ferme JavaFX
+                    default :
+                        cuurentPlan = Plan.ACCUEIL;
+                        addAll();
+                }
             } else{
                 Input.setKeyPressed(e.getCode(), true);
-                //System.out.println(e.getCode());
             }
         });
 
@@ -68,7 +81,7 @@ public class MainJavaFX extends Application {
             Input.setKeyPressed(e.getCode(),false);
         });
 
-        stage.setTitle("Hello!");
+        stage.setTitle("Gontrand le Flétan");
         stage.setScene(scene);
         stage.show();
     }
@@ -101,13 +114,14 @@ public class MainJavaFX extends Application {
         hBox.setAlignment(Pos.CENTER);
 
         VBox accueil = new VBox(10);
-        //hBox.setPrefHeight(HEIGHT);
         accueil.setAlignment(Pos.CENTER);
 
         ImageView logo = new ImageView(new Image("logo.png"));
+        logo.setPreserveRatio(true);
+        logo.setFitHeight(450);
 
         HBox buttons = new HBox(10);
-        //hBox.setAlignment(Pos.CENTER);
+        buttons.setAlignment(Pos.CENTER);
 
         Button btnJouer = new Button("Jouer !");
         Button btnInfos = new Button("Infos");
@@ -139,23 +153,55 @@ public class MainJavaFX extends Application {
     }
 
     public void addInfos() {
-        VBox vBox = new VBox(10);
+        Rectangle background = new Rectangle(WIDTH, HEIGHT, Color.color((double) 42 /255, (double) 127 /255, 1));
+        root.getChildren().add(background);
 
-        Label titre = new Label("Gordon Ramsey");
+        //Permet de recentrer l'accueil
+        HBox hBox = new HBox();
+        hBox.setPrefSize(WIDTH, HEIGHT);
+        hBox.setAlignment(Pos.CENTER);
 
-        ImageView poisson = new ImageView(new Image("poissons\\poisson1"));
+        VBox infos = new VBox(15);
+        infos.setAlignment(Pos.CENTER);
 
-        Label nom1 = new Label("1");
-        Label nom2 = new Label("2");
-        Label desc = new Label("Gordon Ramsey");
+        Label titre = new Label("Gontrand le Flétan");
+        titre.setFont(Font.font("Arial", 52));
 
-        Button button = new Button("3");
-        button.setOnAction(event -> {
+        int nbpoissons = 1;
+        try {
+            URL url = getClass().getResource("/poissons");
+            Path path = java.nio.file.Paths.get(url.toURI());
+
+            int len = (int) java.nio.file.Files.list(path).count();
+            nbpoissons = new java.util.Random().nextInt(1, len + 1);
+        } catch (NullPointerException | IOException e) {
+            e.printStackTrace();
+        } catch (URISyntaxException e) {
+            throw new RuntimeException(e);
+        }
+        ImageView poisson = new ImageView(new Image(getClass().getResourceAsStream("/poissons/poisson"+nbpoissons+".png")));
+        poisson.setPreserveRatio(true);
+        poisson.setFitHeight(165);
+
+        Label nom1 = new Label("Par Oliver");
+        nom1.setFont(Font.font("Arial", 36));
+
+        Label nom2 = new Label("Et Ryan Driouech");
+        nom2.setFont(Font.font("Arial", 36));
+
+        Label desc = new Label("Travail remis à Nicolas Hurtubise et Raouf Babari. Graphismes adaptés de https://game-icons.net/ et de https://openclipart.org/. Développé dans le cadre du cours 420-SF3-RE - Développement d'applications dans un environnement graphique, au Collège de Bois-de-Boulogne.");
+        desc.setFont(Font.font("Arial"));
+        desc.setWrapText(true);
+        desc.setMaxWidth(WIDTH*0.75);
+
+        Button btnRetour = new Button("Retour");
+        btnRetour.setOnAction(event -> {
             cuurentPlan = Plan.ACCUEIL;
             addAll();
         });
 
-        vBox.getChildren().addAll(titre, poisson, button, nom1, nom2, desc);
-        root.getChildren().add(vBox);
+        infos.getChildren().addAll(titre, poisson, nom1, nom2, desc, btnRetour);
+        hBox.getChildren().add(infos);
+        root.getChildren().add(hBox);
     }
 }
