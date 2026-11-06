@@ -8,10 +8,11 @@ import javafx.scene.paint.Color;
 import java.util.ArrayList;
 
 public class Fish extends GameObject {
+    private double healthpoints = 100;
     private double lifespan = 0;
     private double firedTime = 0;
     private final double COOLDOWN = 0.33;
-    private ArrayList<Balle> balles = new ArrayList<>();
+    private ArrayList<Projectile> projectiles = new ArrayList<>();
 
     //booleans
     private boolean inCooldown = false;
@@ -32,8 +33,8 @@ public class Fish extends GameObject {
         //System.out.println(lifespan+", "+firedTime+", "+inCooldown);
 
         updatePhysics(deltaTemps);
-        for (int i = 0; i < balles.size(); i++) {
-            balles.get(i).update(deltaTemps);
+        for (int i = 0; i < projectiles.size(); i++) {
+            projectiles.get(i).update(deltaTemps);
         }
 
         mouvementHorizontal();
@@ -69,7 +70,7 @@ public class Fish extends GameObject {
         boolean space = Input.isKeyPressed(KeyCode.SPACE);
 
         if (space && !inCooldown) {
-            balles.add(new Balle(new Point2D(position.getX()+taille.getX(), position.getY())));
+            projectiles.add(new Projectile(new Point2D(position.getX()+taille.getX(), position.getY())));
             firedTime = lifespan;
             inCooldown = true;
         }
@@ -92,8 +93,8 @@ public class Fish extends GameObject {
                 taille.getX(),
                 taille.getY()
         );*/
-        for (int i = 0; i < balles.size(); i++) {
-            balles.get(i).draw(gc);
+        for (int i = 0; i < projectiles.size(); i++) {
+            projectiles.get(i).draw(gc);
         }
     }
 }

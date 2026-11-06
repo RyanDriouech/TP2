@@ -22,6 +22,8 @@ public class MainJavaFX extends Application {
     public GraphicsContext bgContext = bgCanvas.getGraphicsContext2D();
     public GraphicsContext actionContext = actionCanvas.getGraphicsContext2D();
 
+    public String[] plans = {"menu", "gameplay"};
+
     @Override
     public void start(Stage stage) throws IOException {
         addAll();
@@ -33,11 +35,13 @@ public class MainJavaFX extends Application {
             @Override
             public void handle(long now) {
                 double deltaTemps = (now - lastTime) * 1e-9;
+
                 fish.update(deltaTemps);
 
                 actionContext.clearRect(0, 0, WIDTH, HEIGHT);
 
                 fish.draw(actionContext);
+
                 lastTime = now;
             }
         };
