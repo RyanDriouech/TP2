@@ -1,0 +1,99 @@
+package com.example.tp2;
+
+import javafx.geometry.Point2D;
+import javafx.scene.canvas.GraphicsContext;
+import javafx.scene.image.Image;
+import javafx.scene.input.KeyCode;
+import javafx.scene.paint.Color;
+
+public class Joueur extends GameObject {
+    private double healthpoints = 100;
+    private double lifespan = 0;
+    private double firedTime = 0;
+    private final double COOLDOWN = 0.33;
+    private GameController controller;
+
+    //booleans
+    private boolean inCooldown = false;
+    private boolean isMoving = false;
+    private boolean isFacingRight = true;
+
+    public Joueur(GameController controller) {
+        this(new Point2D(20, 20), new Point2D(40, 20), Color.RED, controller);
+    }
+
+    public Joueur(Point2D position, Point2D taille, Color color, GameController controller) {
+        this.position = position;
+        this.velocite = new Point2D(0, 0);
+        this.VELOCITE_MAX = new Point2D(300, 300);
+        this.acceleration = new Point2D(0, 0);
+        this.taille = taille;
+        this.color = color;
+        this.controller = controller;
+    }
+
+    @Override
+    public void update(double deltaTemps) {
+        lifespan += deltaTemps;
+        //System.out.println(lifespan+", "+firedTime+", "+inCooldown);
+
+        super.update(deltaTemps);
+        mouvement();
+        tirerBalle();
+    }
+
+    private void mouvement() {
+        boolean haut = Input.isKeyPressed(KeyCode.W);
+        boolean bas = Input.isKeyPressed(KeyCode.S);
+        boolean gauche = Input.isKeyPressed(KeyCode.A);
+        boolean droite = Input.isKeyPressed(KeyCode.D);
+
+        if (haut) {
+            velocite = new Point2D(velocite.getX(), -VELOCITE_MAX.getY());
+        } else if (bas) {
+            velocite = new Point2D(velocite.getX(), +VELOCITE_MAX.getY());
+        } else { //Pas de flèche appuyée
+            velocite = new Point2D(velocite.getX(), 0);
+        }
+
+        if (gauche) {
+            velocite = new Point2D(-VELOCITE_MAX.getX(), velocite.getY());
+            isFacingRight = false;
+            isMoving = true;
+        } else if (droite) {
+            velocite = new Point2D(+VELOCITE_MAX.getX(), velocite.getY());
+            isFacingRight = true;
+            isMoving = true;
+        } else { //Pas de flèche appuyée
+            velocite = new Point2D(0, velocite.getY());
+            isMoving = false;
+        }
+    }
+
+    private void tirerBalle() {
+        boolean space = Input.isKeyPressed(KeyCode.SPACE);
+
+        if (space && !inCooldown) {
+            controller.addObject(new Projectile(new Point2D(position.getX()+taille.getX(), position.getY())));
+            firedTime = lifespan;
+            inCooldown = true;
+        }
+
+        if (lifespan-firedTime > COOLDOWN) {
+            inCooldown = false;
+        }
+    }
+
+    @Override
+    public void draw(GraphicsContext gc) {
+        if (isMoving) {
+            if (isFacingRight) {
+                gc.drawImage(new Image(getClass().getResourceAsStream("/gontrand/gontrand-avant.png")), position.getX(), position.getY());
+            } else {
+                gc.drawImage(new Image(getClass().getResourceAsStream("/gontrand/gontrand-arriere.png")), position.getX(), position.getY());
+            }
+        } else {
+            gc.drawImage(new Image(getClass().getResourceAsStream("/gontrand/gontrand.png")), position.getX(), position.getY());
+        }
+    }
+}

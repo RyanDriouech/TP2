@@ -3,7 +3,6 @@ package com.example.tp2;
 import javafx.scene.canvas.GraphicsContext;
 
 import java.util.ArrayList;
-import java.util.Objects;
 
 import static com.example.tp2.MainJavaFX.Plan;
 
@@ -16,7 +15,7 @@ public class GameController {
     }
 
     void init() {
-        OBJECTS.add(new Fish(this));
+        OBJECTS.add(new Joueur(this));
     }
 
     void addObject(GameObject object) {
