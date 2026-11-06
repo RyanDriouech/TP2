@@ -31,8 +31,8 @@ public class MainJavaFX extends Application {
     public GraphicsContext actionContext = actionCanvas.getGraphicsContext2D();
     public GameController controller = new GameController();
 
-    //public String[] plans = {"accueil", "gameplay", "infos};
-    public String cuurentPlan = "accueil";
+    public enum Plan {ACCUEIL, GAMEPLAY, INFOS};
+    public Plan cuurentPlan = Plan.ACCUEIL;
 
     @Override
     public void start(Stage stage) throws IOException {
@@ -74,16 +74,19 @@ public class MainJavaFX extends Application {
     }
 
     /**
-     * Ajoute tous les composants du plan à la fenêtre
+     * Réintialise la fenêtre puis ajoute tous les composants du plan à la fenêtre
      */
     public void addAll() {
         root.getChildren().clear();
         switch (cuurentPlan) {
-            case "accueil":
+            case Plan.ACCUEIL:
                 addMenu();
                 break;
-            case "gameplay":
+            case Plan.GAMEPLAY:
                 addGameplay();
+                break;
+            case Plan.INFOS:
+                addInfos();
                 break;
         }
     }
@@ -109,6 +112,16 @@ public class MainJavaFX extends Application {
         Button btnJouer = new Button("Jouer !");
         Button btnInfos = new Button("Infos");
 
+        btnJouer.setOnAction(event -> {
+            cuurentPlan = Plan.GAMEPLAY;
+            addAll();
+        });
+
+        btnInfos.setOnAction(event -> {
+            cuurentPlan = Plan.INFOS;
+            addAll();
+        });
+
         buttons.getChildren().addAll(btnJouer, btnInfos);
 
         accueil.getChildren().addAll(logo, buttons);
@@ -123,5 +136,26 @@ public class MainJavaFX extends Application {
         bgContext.setFill(Color.BLUE);
         bgContext.fillRect(0, 0, WIDTH, HEIGHT);
         //ImageView background = new ImageView(new Image(""));
+    }
+
+    public void addInfos() {
+        VBox vBox = new VBox(10);
+
+        Label titre = new Label("Gordon Ramsey");
+
+        ImageView poisson = new ImageView(new Image("poissons\\poisson1"));
+
+        Label nom1 = new Label("1");
+        Label nom2 = new Label("2");
+        Label desc = new Label("Gordon Ramsey");
+
+        Button button = new Button("3");
+        button.setOnAction(event -> {
+            cuurentPlan = Plan.ACCUEIL;
+            addAll();
+        });
+
+        vBox.getChildren().addAll(titre, poisson, button, nom1, nom2, desc);
+        root.getChildren().add(vBox);
     }
 }
