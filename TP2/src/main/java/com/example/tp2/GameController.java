@@ -1,6 +1,7 @@
 package com.example.tp2;
 
 import javafx.scene.canvas.GraphicsContext;
+import javafx.scene.input.KeyCode;
 
 import java.util.ArrayList;
 
@@ -10,8 +11,30 @@ public class GameController {
     private final ArrayList<GameObject> OBJECTS = new ArrayList<>();
     private final ArrayList<GameObject> TEMP_OBJ = new ArrayList<>();
 
+    public int currentLevel = 1;
+    public enum projectileType {EtoileDeMer, TrioHippocampes, BoiteSardines}
+    public projectileType currentProjectileType = projectileType.EtoileDeMer;
+
     public GameController() {
         this.init();
+    }
+
+    public void inputController() {
+        if (Input.isKeyPressed(KeyCode.Q)) {
+            currentProjectileType = projectileType.EtoileDeMer;
+        }
+        if (Input.isKeyPressed(KeyCode.W)) {
+            currentProjectileType = projectileType.TrioHippocampes;
+        }
+        if (Input.isKeyPressed(KeyCode.E)) {
+            currentProjectileType = projectileType.BoiteSardines;
+        }
+        if (Input.isKeyPressed(KeyCode.R)) {
+            ((Joueur) OBJECTS.get(0)).setHealthpoints(100);
+        }
+        if (Input.isKeyPressed(KeyCode.T)) {
+            currentLevel++;
+        }
     }
 
     void init() {

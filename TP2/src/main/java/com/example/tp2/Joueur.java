@@ -18,6 +18,10 @@ public class Joueur extends GameObject {
     private boolean isMoving = false;
     private boolean isFacingRight = true;
 
+    public void setHealthpoints(double healthpoints) {
+        this.healthpoints = healthpoints;
+    }
+
     public Joueur(GameController controller) {
         this(new Point2D(20, 20), new Point2D(40, 20), Color.RED, controller);
     }
