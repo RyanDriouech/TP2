@@ -18,9 +18,9 @@ public class Projectile extends GameObject {
         this.color = color;
     }
 
-    public void draw(GraphicsContext gc) {
-        gc.setFill(color);
-        gc.fillOval(
+    public void draw(GraphicsContext context) {
+        context.setFill(color);
+        context.fillOval(
                 position.getX(),
                 position.getY(),
                 taille.getX(),

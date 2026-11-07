@@ -11,6 +11,7 @@ import static com.example.tp2.MainJavaFX.*;
 public class GameController {
     private final ArrayList<GameObject> OBJECTS = new ArrayList<>();
     private final ArrayList<GameObject> TEMP_OBJ = new ArrayList<>();
+    private Joueur joueur;
 
     public int currentLevel = 1;
     public enum projectileType {EtoileDeMer, TrioHippocampes, BoiteSardines}
@@ -18,6 +19,22 @@ public class GameController {
 
     public GameController() {
         this.init();
+    }
+
+    void init() {
+        this.joueur = new Joueur(this);
+        OBJECTS.add(this.joueur);
+    }
+
+    void addObject(GameObject object) {
+        TEMP_OBJ.add(object);
+    }
+
+    void nextTick(double deltaTime, GraphicsContext graphicsContext) {
+        for (GameObject object : OBJECTS) {
+            object.update(deltaTime, graphicsContext);
+        }
+        OBJECTS.addAll(TEMP_OBJ);
     }
 
     public void inputController() {
@@ -31,27 +48,11 @@ public class GameController {
             currentProjectileType = projectileType.BoiteSardines;
         }
         if (Input.isKeyPressed(KeyCode.R)) {
-            ((Joueur) OBJECTS.getFirst()).setHealthpoints(100);
+            joueur.setHealthPoints(100);
         }
         if (Input.isKeyPressed(KeyCode.T)) {
             currentLevel++;
         }
-    }
-
-    void init() {
-        OBJECTS.add(new Joueur(this));
-    }
-
-    void addObject(GameObject object) {
-        TEMP_OBJ.add(object);
-    }
-
-    void nextTick(double deltaTime, GraphicsContext graphicsContext) {
-        for (GameObject object : OBJECTS) {
-            object.update(deltaTime);
-            object.draw(graphicsContext);
-        }
-        OBJECTS.addAll(TEMP_OBJ);
     }
 
     public void nextLevel(GraphicsContext context) {

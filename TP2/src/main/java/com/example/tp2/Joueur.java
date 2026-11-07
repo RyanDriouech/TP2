@@ -7,19 +7,18 @@ import javafx.scene.input.KeyCode;
 import javafx.scene.paint.Color;
 
 public class Joueur extends GameObject {
-    private double healthpoints = 100;
+    private double healthPoints = 100;
     private double lifespan = 0;
     private double firedTime = 0;
     private final double COOLDOWN = 0.33;
+    private final double MAX_HEALTH = 100;
     private GameController controller;
 
     //booleans
     private boolean inCooldown = false;
-    private boolean isMoving = false;
-    private boolean isFacingRight = true;
 
-    public void setHealthpoints(double healthpoints) {
-        this.healthpoints = healthpoints;
+    public void setHealthPoints(double newHealthPoints) {
+        this.healthPoints = Math.min(newHealthPoints, MAX_HEALTH);
     }
 
     public Joueur(GameController controller) {
@@ -37,11 +36,11 @@ public class Joueur extends GameObject {
     }
 
     @Override
-    public void update(double deltaTemps) {
+    public void update(double deltaTemps, GraphicsContext graphicsContext) {
         lifespan += deltaTemps;
         //System.out.println(lifespan+", "+firedTime+", "+inCooldown);
 
-        super.update(deltaTemps);
+        super.update(deltaTemps, graphicsContext);
         mouvement();
         tirerBalle();
     }
@@ -62,15 +61,10 @@ public class Joueur extends GameObject {
 
         if (gauche) {
             velocite = new Point2D(-VELOCITE_MAX.getX(), velocite.getY());
-            isFacingRight = false;
-            isMoving = true;
         } else if (droite) {
             velocite = new Point2D(+VELOCITE_MAX.getX(), velocite.getY());
-            isFacingRight = true;
-            isMoving = true;
         } else { //Pas de flèche appuyée
             velocite = new Point2D(0, velocite.getY());
-            isMoving = false;
         }
     }
 
@@ -89,15 +83,18 @@ public class Joueur extends GameObject {
     }
 
     @Override
-    public void draw(GraphicsContext gc) {
-        if (isMoving) {
-            if (isFacingRight) {
-                gc.drawImage(new Image(getClass().getResourceAsStream("/gontrand/gontrand-avant.png")), position.getX(), position.getY());
-            } else {
-                gc.drawImage(new Image(getClass().getResourceAsStream("/gontrand/gontrand-arriere.png")), position.getX(), position.getY());
-            }
-        } else {
-            gc.drawImage(new Image(getClass().getResourceAsStream("/gontrand/gontrand.png")), position.getX(), position.getY());
-        }
+    public void draw(GraphicsContext context) {
+        StringBuilder imageURL = new StringBuilder();
+        imageURL.append("gontrand/");
+
+        if (Input.isKeyPressed(KeyCode.A))
+            imageURL.append("gontrand-arriere");
+        else if (Input.isKeyPressed(KeyCode.D))
+            imageURL.append("gontrand-avant");
+        else
+            imageURL.append("gontrand");
+
+        imageURL.append(".png");
+        context.drawImage(new Image(imageURL.toString()), position.getX(), position.getY());
     }
 }

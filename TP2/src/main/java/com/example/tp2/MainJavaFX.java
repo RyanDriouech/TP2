@@ -20,15 +20,13 @@ import javafx.scene.text.Font;
 import javafx.stage.Stage;
 
 import java.io.IOException;
-import java.net.URISyntaxException;
-import java.net.URL;
 import java.nio.file.Files;
 import java.nio.file.Path;
-import java.nio.file.Paths;
 import java.util.Random;
 
 public class MainJavaFX extends Application {
     public static final double WIDTH = 900, HEIGHT = 520;
+
     public Pane root = new Pane();
     public Scene scene = new Scene(root, WIDTH, HEIGHT);
     public Canvas bgCanvas = new Canvas(WIDTH, HEIGHT);
@@ -45,8 +43,8 @@ public class MainJavaFX extends Application {
     public Random random = new Random();
 
     @Override
-    public void start(Stage stage) throws IOException {
-        loadScreen(currentPlan);
+    public void start(Stage stage) {
+        loadNewScreen(currentPlan);
 
         AnimationTimer timer = new AnimationTimer() {
             long lastTime = System.nanoTime();
@@ -69,7 +67,7 @@ public class MainJavaFX extends Application {
             switch (e.getCode()) {
                 case ESCAPE -> {
                     if (currentPlan == Plan.ACCUEIL) Platform.exit();
-                    loadScreen(Plan.ACCUEIL);
+                    loadNewScreen(Plan.ACCUEIL);
                     controller.inputController();
                 }
                 case ENTER -> {
@@ -79,9 +77,7 @@ public class MainJavaFX extends Application {
             }
         });
 
-        scene.setOnKeyReleased((e) -> {
-            Input.setKeyPressed(e.getCode(), false);
-        });
+        scene.setOnKeyReleased(e -> Input.setKeyPressed(e.getCode(), false));
 
         stage.setTitle("Gontrand le Flétan");
         stage.setScene(scene);
@@ -91,7 +87,7 @@ public class MainJavaFX extends Application {
     /**
      * Réintialise la fenêtre puis ajoute tous les composants du plan à la fenêtre
      */
-    public void loadScreen(Plan selectedPlan) {
+    public void loadNewScreen(Plan selectedPlan) {
         currentPlan = selectedPlan;
         root.getChildren().clear();
         switch (selectedPlan) {
@@ -123,8 +119,8 @@ public class MainJavaFX extends Application {
         Button btnJouer = new Button("Jouer !");
         Button btnInfos = new Button("Infos");
 
-        btnJouer.setOnAction(_ -> loadScreen(Plan.GAMEPLAY));
-        btnInfos.setOnAction(_ -> loadScreen(Plan.INFOS));
+        btnJouer.setOnAction(_ -> loadNewScreen(Plan.GAMEPLAY));
+        btnInfos.setOnAction(_ -> loadNewScreen(Plan.INFOS));
 
         buttons.getChildren().addAll(btnJouer, btnInfos);
 
@@ -157,20 +153,19 @@ public class MainJavaFX extends Application {
         Label titre = new Label("Gontrand le Flétan");
         titre.setFont(Font.font("Arial", 52));
 
-        int nbpoissons = 1;
-        try {
-            //Calcule un nombre aléatoire selon le nombre de poissons dans le fichier poissons
-            URL url = getClass().getResource("/poissons");
-            Path path = Paths.get(url.toURI());
+        int nbrePoissons = 1;
 
-            int len = (int) Files.list(path).count();
-            nbpoissons = random.nextInt(1, len + 1);
+        //Compte le nbre de fichiers .png dans le fichier src/main/resources/possions
+        try (var stream = Files.list(
+                Path.of("src", "main", "resources", "poissons")
+        )) {
+            nbrePoissons = (int) stream.filter(path -> path.getFileName().toString().endsWith(".png")).count();
         } catch (NullPointerException | IOException e) {
-            e.printStackTrace();
-        } catch (URISyntaxException e) {
-            throw new RuntimeException(e);
+            System.out.println(e.getMessage());
         }
-        ImageView poisson = new ImageView(new Image(getClass().getResourceAsStream("/poissons/poisson" + nbpoissons + ".png")));
+
+        int poissonChoisi = random.nextInt(1, nbrePoissons + 1);
+        ImageView poisson = new ImageView(new Image("poissons/poisson" + poissonChoisi + ".png"));
         poisson.setPreserveRatio(true);
         poisson.setFitHeight(165);
 
@@ -186,7 +181,7 @@ public class MainJavaFX extends Application {
         desc.setMaxWidth(WIDTH * 0.75);
 
         Button btnRetour = new Button("Retour");
-        btnRetour.setOnAction(_ -> loadScreen(Plan.ACCUEIL));
+        btnRetour.setOnAction(_ -> loadNewScreen(Plan.ACCUEIL));
 
         infos.getChildren().addAll(titre, poisson, nom1, nom2, desc, btnRetour);
         hBox.getChildren().add(infos);

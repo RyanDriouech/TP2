@@ -13,7 +13,7 @@ public abstract class GameObject {
     protected Point2D taille;
     protected Color color;
 
-    protected void update(double deltaTemps) {
+    protected void update(double deltaTemps, GraphicsContext graphicsContext) {
         velocite = velocite.add(acceleration.multiply(deltaTemps));
         velocite = new Point2D(
                 VELOCITE_MAX.getX() != -1 ?
@@ -32,7 +32,8 @@ public abstract class GameObject {
                         ) :
                         velocite.getY());
         position = position.add(velocite.multiply(deltaTemps));
+        this.draw(graphicsContext);
     }
 
-    protected abstract void draw(GraphicsContext gc);
+    protected abstract void draw(GraphicsContext context);
 }
