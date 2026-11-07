@@ -35,6 +35,7 @@ public class GameController {
             object.update(deltaTime, graphicsContext);
         }
         OBJECTS.addAll(TEMP_OBJ);
+        TEMP_OBJ.clear();
     }
 
     public void inputController() {
