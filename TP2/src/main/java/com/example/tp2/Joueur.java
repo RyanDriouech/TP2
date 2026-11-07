@@ -91,7 +91,7 @@ public class Joueur extends GameObject {
     @Override
     public void draw(GraphicsContext context) {
         StringBuilder imageURL = new StringBuilder();
-        imageURL.append("gontrand/");
+        imageURL.append("/gontrand/");
 
         if (Input.isKeyPressed(KeyCode.A))
             imageURL.append("gontrand-arriere");

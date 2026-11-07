@@ -63,12 +63,11 @@ public class MainJavaFX extends Application {
         };
         timer.start();
 
-        scene.setOnKeyPressed((e) -> {
+        scene.setOnKeyPressed(e -> {
             switch (e.getCode()) {
                 case ESCAPE -> {
                     if (currentPlan == Plan.ACCUEIL) Platform.exit();
                     loadNewScreen(Plan.ACCUEIL);
-                    controller.inputController();
                 }
                 case ENTER -> {
                     if (currentPlan == Plan.GAMEPLAY) paused = !paused;
@@ -153,7 +152,7 @@ public class MainJavaFX extends Application {
         Label titre = new Label("Gontrand le Flétan");
         titre.setFont(Font.font("Arial", 52));
 
-        int nbrePoissons = 1;
+        int nbrePoissons = 2;
 
         //Compte le nbre de fichiers .png dans le fichier src/main/resources/possions
         try (var stream = Files.list(
@@ -165,7 +164,7 @@ public class MainJavaFX extends Application {
         }
 
         int poissonChoisi = random.nextInt(1, nbrePoissons + 1);
-        ImageView poisson = new ImageView(new Image("poissons/poisson" + poissonChoisi + ".png"));
+        ImageView poisson = new ImageView(new Image("/poissons/poisson" + poissonChoisi + ".png"));
         poisson.setPreserveRatio(true);
         poisson.setFitHeight(165);
 

@@ -31,6 +31,7 @@ public class GameController {
     }
 
     void nextTick(double deltaTime, GraphicsContext graphicsContext) {
+        inputController();
         for (GameObject object : OBJECTS) {
             object.update(deltaTime, graphicsContext);
         }
