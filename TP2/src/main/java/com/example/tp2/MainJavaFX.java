@@ -89,7 +89,9 @@ public class MainJavaFX extends Application {
                 }
             } else {
                 Input.setKeyPressed(e.getCode(), true);
-                controller.inputController();
+                if (curentPlan == Plan.GAMEPLAY) {
+                    controller.inputController();
+                }
             }
         });
 
@@ -98,6 +100,9 @@ public class MainJavaFX extends Application {
         });
 
         stage.setTitle("Gontrand le Flétan");
+        Image icone = new Image(getClass().getResourceAsStream("/gontrand/gontrand.png"));
+        stage.getIcons().add(icone);
+        stage.setResizable(false);
         stage.setScene(scene);
         stage.show();
     }
