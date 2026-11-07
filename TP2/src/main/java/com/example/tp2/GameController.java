@@ -43,7 +43,7 @@ public class GameController {
     }
 
     void addObject(GameObject object) {
-        OBJECTS.add(object);
+        TEMP_OBJ.add(object);
     }
 
     void nextTick(double deltaTime, GraphicsContext graphicsContext, Plan plan) {
@@ -52,11 +52,15 @@ public class GameController {
                 object.update(deltaTime);
                 object.draw(graphicsContext);
             }
+            for (GameObject object : TEMP_OBJ) {
+                object.update(deltaTime);
+                object.draw(graphicsContext);
+            }
         }
     }
 
     public void nextLevel(GraphicsContext gc) {
-        gc.setFill(Color.RED);
+        gc.setFill(Color.WHITE);
         gc.fillText("LEVEL "+currentLevel, WIDTH/2, HEIGHT/2);
     }
 }

@@ -96,11 +96,11 @@ public class MainJavaFX extends Application {
         root.getChildren().clear();
         switch (cuurentPlan) {
             case Plan.ACCUEIL:
-                controller.nextLevel(actionContext);
                 addMenu();
                 break;
             case Plan.GAMEPLAY:
                 addGameplay();
+                controller.nextLevel(actionContext);
                 break;
             case Plan.INFOS:
                 addInfos();

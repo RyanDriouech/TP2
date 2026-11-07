@@ -10,6 +10,6 @@ public class TrioHippocampes extends Projectile {
     }
 
     public TrioHippocampes(Point2D position, Point2D taille, Color color) {
-        super(position, taille, color);
+        super(position, taille);
     }
 }

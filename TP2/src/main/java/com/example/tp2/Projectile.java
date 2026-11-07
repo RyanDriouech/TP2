@@ -5,15 +5,15 @@ import javafx.scene.canvas.GraphicsContext;
 import javafx.scene.paint.Color;
 
 public class Projectile extends GameObject{
-    public Projectile(Point2D position) {this(position, new Point2D(20, 20), Color.YELLOW);}
+    public Projectile(Point2D position) {this(position, new Point2D(20, 20));}
 
-    public Projectile(Point2D position, Point2D taille, Color color) {
+    public Projectile(Point2D position, Point2D taille) {
+        this.taille = taille;
         this.position = position;
         this.velocite = new Point2D(300, 0);
         this.VELOCITE_MAX = new Point2D(300, 300);
         this.acceleration = new Point2D(0, 0);
-        this.taille = taille;
-        this.color = color;
+        this.color = Color.YELLOW;
     }
 
     public static Projectile getProjectile(Point2D position, GameController.projectileType projectileType) {

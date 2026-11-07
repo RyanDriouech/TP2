@@ -6,6 +6,9 @@ import javafx.scene.image.Image;
 import javafx.scene.input.KeyCode;
 import javafx.scene.paint.Color;
 
+import static com.example.tp2.MainJavaFX.HEIGHT;
+import static com.example.tp2.MainJavaFX.WIDTH;
+
 public class Joueur extends GameObject {
     private double healthpoints = 100;
     private double lifespan = 0;
@@ -23,16 +26,12 @@ public class Joueur extends GameObject {
     }
 
     public Joueur(GameController controller) {
-        this(new Point2D(20, 20), new Point2D(102, 90), Color.RED, controller);
-    }
-
-    public Joueur(Point2D position, Point2D taille, Color color, GameController controller) {
-        this.position = position;
+        this.taille = new Point2D(102, 90);
+        this.position = new Point2D(0, (HEIGHT-taille.getY())/2);
         this.velocite = new Point2D(0, 0);
         this.VELOCITE_MAX = new Point2D(300, 300);
         this.acceleration = new Point2D(0, 0);
-        this.taille = taille;
-        this.color = color;
+        this.color = Color.RED;
         this.controller = controller;
     }
 
