@@ -18,10 +18,8 @@ import javafx.scene.layout.VBox;
 import javafx.scene.paint.Color;
 import javafx.scene.shape.Rectangle;
 import javafx.scene.text.Font;
-import javafx.scene.text.FontWeight;
 import javafx.stage.Stage;
 
-import java.io.File;
 import java.io.IOException;
 import java.net.URISyntaxException;
 import java.net.URL;
@@ -40,8 +38,8 @@ public class MainJavaFX extends Application {
     public GraphicsContext actionContext = actionCanvas.getGraphicsContext2D();
     public GameController controller = new GameController();
 
-    public enum Plan {ACCUEIL, GAMEPLAY, INFOS};
-    public Plan cuurentPlan = Plan.ACCUEIL;
+    public enum Plan {ACCUEIL, GAMEPLAY, INFOS, PAUSED};
+    public Plan curentPlan = Plan.ACCUEIL;
 
     public Random random = new Random();
 
@@ -56,25 +54,40 @@ public class MainJavaFX extends Application {
             public void handle(long now) {
                 double deltaTemps = (now - lastTime) * 1e-9;
 
-                actionContext.clearRect(0, 0, WIDTH, HEIGHT);
-                
-                controller.nextTick(deltaTemps, actionContext, cuurentPlan);
-                
+                if (curentPlan == Plan.GAMEPLAY) {
+                    actionContext.clearRect(0, 0, WIDTH, HEIGHT);
+                    controller.nextTick(deltaTemps, actionContext, curentPlan);
+                }
+
                 lastTime = now;
             }
         };
         timer.start();
 
         scene.setOnKeyPressed((e)->{
-            if(e.getCode()== KeyCode.ESCAPE){
-                switch (cuurentPlan) {
+            if(e.getCode() == KeyCode.ESCAPE){
+                switch (curentPlan) {
                     case Plan.ACCUEIL:
                         Platform.exit(); //Ferme JavaFX
                     default :
-                        cuurentPlan = Plan.ACCUEIL;
+                        curentPlan = Plan.ACCUEIL;
                         addAll();
                 }
-            } else{
+            } else if (e.getCode() == KeyCode.P) {
+                if (curentPlan == Plan.GAMEPLAY) {
+                    curentPlan = Plan.PAUSED;
+
+                    actionContext.setFill(Color.color(0, 0, 0, 0.5));
+                    actionContext.fillRect(0, 0, WIDTH, HEIGHT);
+
+                    Label paused = new Label("PAUSED");
+                    paused.setLayoutX((WIDTH - 225) / 2);
+                    paused.setLayoutY((HEIGHT - 125) / 2);
+                    paused.setFont(Font.font(64));
+                    paused.setTextFill(Color.WHITE);
+                    root.getChildren().add(paused);
+                }
+            } else {
                 Input.setKeyPressed(e.getCode(), true);
                 controller.inputController();
             }
@@ -94,7 +107,7 @@ public class MainJavaFX extends Application {
      */
     public void addAll() {
         root.getChildren().clear();
-        switch (cuurentPlan) {
+        switch (curentPlan) {
             case Plan.ACCUEIL:
                 addMenu();
                 break;
@@ -131,12 +144,12 @@ public class MainJavaFX extends Application {
         Button btnInfos = new Button("Infos");
 
         btnJouer.setOnAction(event -> {
-            cuurentPlan = Plan.GAMEPLAY;
+            curentPlan = Plan.GAMEPLAY;
             addAll();
         });
 
         btnInfos.setOnAction(event -> {
-            cuurentPlan = Plan.INFOS;
+            curentPlan = Plan.INFOS;
             addAll();
         });
 
@@ -151,7 +164,7 @@ public class MainJavaFX extends Application {
         root.getChildren().add(bgCanvas);
         root.getChildren().add(actionCanvas);
 
-        bgContext.setFill(Color.color(0, random.nextDouble(0, 256)/255, 1));
+        bgContext.setFill(Color.color(0, random.nextDouble(64, 192)/255, 1));
         bgContext.fillRect(0, 0, WIDTH, HEIGHT);
         //ImageView background = new ImageView(new Image(""));
     }
@@ -201,7 +214,7 @@ public class MainJavaFX extends Application {
 
         Button btnRetour = new Button("Retour");
         btnRetour.setOnAction(event -> {
-            cuurentPlan = Plan.ACCUEIL;
+            curentPlan = Plan.ACCUEIL;
             addAll();
         });
 

@@ -52,19 +52,17 @@ public class GameController {
     }
 
     void nextTick(double deltaTime, GraphicsContext graphicsContext, Plan plan) {
-        if (plan == Plan.GAMEPLAY) {
-            for (GameObject object : OBJECTS) {
-                object.update(deltaTime);
-                object.draw(graphicsContext);
-            }
-            for (GameObject object : TEMP_OBJ) {
-                object.update(deltaTime);
-                object.draw(graphicsContext);
-            }
-            if (debugging) {
-                graphicsContext.setFill(Color.RED);
-                graphicsContext.fillRect(WIDTH/5, 0, 10, HEIGHT);
-            }
+        for (GameObject object : OBJECTS) {
+            object.update(deltaTime);
+            object.draw(graphicsContext);
+        }
+        for (GameObject object : TEMP_OBJ) {
+            object.update(deltaTime);
+            object.draw(graphicsContext);
+        }
+        if (debugging) {
+            graphicsContext.setFill(Color.RED);
+            graphicsContext.fillRect(WIDTH/5, 0, 10, HEIGHT);
         }
     }
 
