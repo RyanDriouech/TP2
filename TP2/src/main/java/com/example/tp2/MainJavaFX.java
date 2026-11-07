@@ -151,7 +151,7 @@ public class MainJavaFX extends Application {
         root.getChildren().add(bgCanvas);
         root.getChildren().add(actionCanvas);
 
-        bgContext.setFill(Color.BLUE);
+        bgContext.setFill(Color.color(0, random.nextDouble(0, 256)/255, 1));
         bgContext.fillRect(0, 0, WIDTH, HEIGHT);
         //ImageView background = new ImageView(new Image(""));
     }

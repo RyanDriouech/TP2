@@ -13,7 +13,7 @@ public class Joueur extends GameObject {
     private double healthpoints = 100;
     private double lifespan = 0;
     private double firedTime = 0;
-    private final double COOLDOWN = 0.33;
+    private final double COOLDOWN = 0.5;
     private GameController controller;
 
     //booleans

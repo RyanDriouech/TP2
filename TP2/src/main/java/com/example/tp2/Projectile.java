@@ -10,8 +10,8 @@ public class Projectile extends GameObject{
     public Projectile(Point2D position, Point2D taille) {
         this.taille = taille;
         this.position = position;
-        this.velocite = new Point2D(300, 0);
-        this.VELOCITE_MAX = new Point2D(300, 300);
+        this.velocite = new Point2D(500, 0);
+        this.VELOCITE_MAX = new Point2D(500, -1);
         this.acceleration = new Point2D(0, 0);
         this.color = Color.YELLOW;
     }
