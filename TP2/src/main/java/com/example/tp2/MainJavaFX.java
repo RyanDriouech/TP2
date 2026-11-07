@@ -73,10 +73,10 @@ public class MainJavaFX extends Application {
                     default :
                         cuurentPlan = Plan.ACCUEIL;
                         addAll();
-                        controller.inputController();
                 }
             } else{
                 Input.setKeyPressed(e.getCode(), true);
+                controller.inputController();
             }
         });
 

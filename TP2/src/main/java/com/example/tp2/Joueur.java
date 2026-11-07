@@ -98,5 +98,9 @@ public class Joueur extends GameObject {
         } else {
             gc.drawImage(new Image(getClass().getResourceAsStream("/gontrand/gontrand.png")), position.getX(), position.getY());
         }
+        if (controller.debugging) {
+            gc.setFill(Color.YELLOW);
+            gc.strokeRect(position.getX(), position.getY(), taille.getX(), taille.getY());
+        }
     }
 }

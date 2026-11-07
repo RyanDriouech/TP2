@@ -16,15 +16,20 @@ public class GameController {
     public enum projectileType {EtoileDeMer, TrioHippocampes, BoiteSardines}
     public projectileType currentProjectileType = projectileType.EtoileDeMer;
 
+    public boolean debugging = false;
+
     public GameController() {
         this.init();
     }
 
     public void inputController() {
+        if (Input.isKeyPressed(KeyCode.X)) {//D
+            debugging = !debugging;
+        }
         if (Input.isKeyPressed(KeyCode.Q)) {
             currentProjectileType = projectileType.EtoileDeMer;
         }
-        if (Input.isKeyPressed(KeyCode.W)) {
+        if (Input.isKeyPressed(KeyCode.F)) {//W
             currentProjectileType = projectileType.TrioHippocampes;
         }
         if (Input.isKeyPressed(KeyCode.E)) {
@@ -55,6 +60,10 @@ public class GameController {
             for (GameObject object : TEMP_OBJ) {
                 object.update(deltaTime);
                 object.draw(graphicsContext);
+            }
+            if (debugging) {
+                graphicsContext.setFill(Color.RED);
+                graphicsContext.fillRect(WIDTH/5, 0, 10, HEIGHT);
             }
         }
     }
