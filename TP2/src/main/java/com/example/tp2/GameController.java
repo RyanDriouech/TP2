@@ -43,7 +43,7 @@ public class GameController {
     }
 
     void addObject(GameObject object) {
-        TEMP_OBJ.add(object);
+        OBJECTS.add(object);
     }
 
     void nextTick(double deltaTime, GraphicsContext graphicsContext, Plan plan) {
@@ -52,7 +52,6 @@ public class GameController {
                 object.update(deltaTime);
                 object.draw(graphicsContext);
             }
-            OBJECTS.addAll(TEMP_OBJ);
         }
     }
 

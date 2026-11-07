@@ -78,7 +78,7 @@ public class Joueur extends GameObject {
         boolean space = Input.isKeyPressed(KeyCode.SPACE);
 
         if (space && !inCooldown) {
-            controller.addObject(new Projectile(new Point2D(position.getX()+taille.getX(), position.getY())));
+            controller.addObject(Projectile.getProjectile(new Point2D(position.getX()+taille.getX(), position.getY()), controller.currentProjectileType));
             firedTime = lifespan;
             inCooldown = true;
         }

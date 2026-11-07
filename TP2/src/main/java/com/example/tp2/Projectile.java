@@ -16,6 +16,23 @@ public class Projectile extends GameObject{
         this.color = color;
     }
 
+    public static Projectile getProjectile(Point2D position, GameController.projectileType projectileType) {
+        switch (projectileType) {
+            case EtoileDeMer -> {
+                return new EtoileDeMer(position);
+            }
+            case TrioHippocampes -> {
+                return new TrioHippocampes(position);
+            }
+            case BoiteSardines -> {
+                return new BoiteSardines(position);
+            }
+            default -> {
+                return new Projectile(position);
+            }
+        }
+    }
+
     public void draw(GraphicsContext gc) {
         gc.setFill(color);
         gc.fillOval(
