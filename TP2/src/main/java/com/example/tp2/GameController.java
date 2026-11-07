@@ -13,9 +13,7 @@ public class GameController {
     private final ArrayList<GameObject> TEMP_OBJ = new ArrayList<>();
 
     public int currentLevel = 1;
-
     public enum projectileType {EtoileDeMer, TrioHippocampes, BoiteSardines}
-
     public projectileType currentProjectileType = projectileType.EtoileDeMer;
 
     public GameController() {

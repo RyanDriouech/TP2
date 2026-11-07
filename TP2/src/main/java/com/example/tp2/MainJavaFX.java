@@ -11,7 +11,6 @@ import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
-import javafx.scene.input.KeyCode;
 import javafx.scene.layout.HBox;
 import javafx.scene.layout.Pane;
 import javafx.scene.layout.VBox;
@@ -39,7 +38,6 @@ public class MainJavaFX extends Application {
     public GameController controller = new GameController();
 
     public enum Plan {ACCUEIL, GAMEPLAY, INFOS}
-
     public Plan currentPlan = Plan.ACCUEIL;
 
     public boolean paused = false;
@@ -48,7 +46,7 @@ public class MainJavaFX extends Application {
 
     @Override
     public void start(Stage stage) throws IOException {
-        addAll();
+        loadScreen(currentPlan);
 
         AnimationTimer timer = new AnimationTimer() {
             long lastTime = System.nanoTime();
@@ -71,8 +69,7 @@ public class MainJavaFX extends Application {
             switch (e.getCode()) {
                 case ESCAPE -> {
                     if (currentPlan == Plan.ACCUEIL) Platform.exit();
-                    currentPlan = Plan.ACCUEIL;
-                    addAll();
+                    loadScreen(Plan.ACCUEIL);
                     controller.inputController();
                 }
                 case ENTER -> {
@@ -94,19 +91,17 @@ public class MainJavaFX extends Application {
     /**
      * Réintialise la fenêtre puis ajoute tous les composants du plan à la fenêtre
      */
-    public void addAll() {
+    public void loadScreen(Plan selectedPlan) {
+        currentPlan = selectedPlan;
         root.getChildren().clear();
-        switch (currentPlan) {
-            case Plan.ACCUEIL -> {
-                controller.nextLevel(actionContext);
-                addMenu();
-            }
-            case Plan.GAMEPLAY -> addGameplay();
-            case Plan.INFOS -> addInfos();
+        switch (selectedPlan) {
+            case Plan.ACCUEIL -> loadMainMenu();
+            case Plan.GAMEPLAY -> loadGameplay();
+            case Plan.INFOS -> loadInfos();
         }
     }
 
-    public void addMenu() {
+    public void loadMainMenu() {
         Rectangle background = new Rectangle(WIDTH, HEIGHT, Color.color((double) 42 / 255, (double) 127 / 255, 1));
         root.getChildren().add(background);
 
@@ -128,15 +123,8 @@ public class MainJavaFX extends Application {
         Button btnJouer = new Button("Jouer !");
         Button btnInfos = new Button("Infos");
 
-        btnJouer.setOnAction(_ -> {
-            currentPlan = Plan.GAMEPLAY;
-            addAll();
-        });
-
-        btnInfos.setOnAction(_ -> {
-            currentPlan = Plan.INFOS;
-            addAll();
-        });
+        btnJouer.setOnAction(_ -> loadScreen(Plan.GAMEPLAY));
+        btnInfos.setOnAction(_ -> loadScreen(Plan.INFOS));
 
         buttons.getChildren().addAll(btnJouer, btnInfos);
 
@@ -145,7 +133,7 @@ public class MainJavaFX extends Application {
         root.getChildren().add(hBox);
     }
 
-    public void addGameplay() {
+    public void loadGameplay() {
         root.getChildren().add(bgCanvas);
         root.getChildren().add(actionCanvas);
 
@@ -154,7 +142,7 @@ public class MainJavaFX extends Application {
         //ImageView background = new ImageView(new Image(""));
     }
 
-    public void addInfos() {
+    public void loadInfos() {
         Rectangle background = new Rectangle(WIDTH, HEIGHT, Color.color((double) 42 / 255, (double) 127 / 255, 1));
         root.getChildren().add(background);
 
@@ -198,10 +186,7 @@ public class MainJavaFX extends Application {
         desc.setMaxWidth(WIDTH * 0.75);
 
         Button btnRetour = new Button("Retour");
-        btnRetour.setOnAction(_ -> {
-            currentPlan = Plan.ACCUEIL;
-            addAll();
-        });
+        btnRetour.setOnAction(_ -> loadScreen(Plan.ACCUEIL));
 
         infos.getChildren().addAll(titre, poisson, nom1, nom2, desc, btnRetour);
         hBox.getChildren().add(infos);
