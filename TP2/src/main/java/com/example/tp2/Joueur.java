@@ -2,36 +2,34 @@ package com.example.tp2;
 
 import javafx.geometry.Point2D;
 import javafx.scene.canvas.GraphicsContext;
-import javafx.scene.image.Image;
 import javafx.scene.input.KeyCode;
 import javafx.scene.paint.Color;
 
+import static com.example.tp2.MainJavaFX.HEIGHT;
+
 public class Joueur extends GameObject {
+    private final double COOLDOWN = 0.5;
+    private final double MAX_HEALTH = 100;
+
     private double healthPoints = 100;
     private double lifespan = 0;
     private double firedTime = 0;
-    private final double COOLDOWN = 0.33;
-    private final double MAX_HEALTH = 100;
     private GameController controller;
 
     //booleans
-    private boolean inCooldown = false;
+    private boolean inCooldown = false, isMoving = false, isMovingRight = false;
 
     public void setHealthPoints(double newHealthPoints) {
         this.healthPoints = Math.min(newHealthPoints, MAX_HEALTH);
     }
 
     public Joueur(GameController controller) {
-        this(new Point2D(20, 20), new Point2D(102, 90), Color.RED, controller);
-    }
-
-    public Joueur(Point2D position, Point2D taille, Color color, GameController controller) {
-        this.position = position;
+        this.taille = new Point2D(102, 90);
+        this.position = new Point2D(0, (HEIGHT - taille.getY()) / 2);
         this.velocite = new Point2D(0, 0);
         this.VELOCITE_MAX = new Point2D(300, 300);
         this.acceleration = new Point2D(0, 0);
-        this.taille = taille;
-        this.color = color;
+        this.color = Color.RED;
         this.controller = controller;
     }
 
@@ -59,11 +57,16 @@ public class Joueur extends GameObject {
             velocite = new Point2D(velocite.getX(), 0);
         }
 
+        isMoving = true;
+        isMovingRight = false;
+
         if (gauche) {
             velocite = new Point2D(-VELOCITE_MAX.getX(), velocite.getY());
         } else if (droite) {
+            isMovingRight = true;
             velocite = new Point2D(+VELOCITE_MAX.getX(), velocite.getY());
         } else { //Pas de flèche appuyée
+            isMoving = false;
             velocite = new Point2D(0, velocite.getY());
         }
     }
@@ -72,13 +75,13 @@ public class Joueur extends GameObject {
         boolean space = Input.isKeyPressed(KeyCode.SPACE);
 
         if (space && !inCooldown) {
-            controller.addObject(new Projectile(
-                    new Point2D(
-                            position.getX() + taille.getX(),
-                            position.getY() + taille.getY() / 2.0
-                    )
-            ));
-
+            controller.addObject(Projectile.getProjectile
+                    (new Point2D(
+                                    position.getX() + taille.getX(),
+                                    position.getY() + taille.getY() / 2.0
+                            ),
+                            controller.currentProjectileType)
+            );
             firedTime = lifespan;
             inCooldown = true;
         }
@@ -90,17 +93,21 @@ public class Joueur extends GameObject {
 
     @Override
     public void draw(GraphicsContext context) {
-        StringBuilder imageURL = new StringBuilder();
-        imageURL.append("/gontrand/");
+        String URL;
 
-        if (Input.isKeyPressed(KeyCode.A))
-            imageURL.append("gontrand-arriere");
-        else if (Input.isKeyPressed(KeyCode.D))
-            imageURL.append("gontrand-avant");
-        else
-            imageURL.append("gontrand");
+        if (isMoving && isMovingRight) {
+            URL = "/gontrand/gontrand-avant.png";
+        } else if (isMoving) {
+            URL = "/gontrand/gontrand-arriere.png";
+        } else {
+            URL = "/gontrand/gontrand.png";
+        }
 
-        imageURL.append(".png");
-        context.drawImage(new Image(imageURL.toString()), position.getX(), position.getY());
+        context.drawImage(ResourcesManager.getImageFromPackage((URL)), position.getX(), position.getY());
+
+        if (controller.debugging) {
+            context.setFill(Color.YELLOW);
+            context.strokeRect(position.getX(), position.getY(), taille.getX(), taille.getY());
+        }
     }
 }

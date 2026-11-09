@@ -4,6 +4,7 @@ import javafx.animation.AnimationTimer;
 import javafx.application.Application;
 import javafx.application.Platform;
 import javafx.geometry.Pos;
+import javafx.scene.Node;
 import javafx.scene.Scene;
 import javafx.scene.canvas.Canvas;
 import javafx.scene.canvas.GraphicsContext;
@@ -35,8 +36,7 @@ public class MainJavaFX extends Application {
     public GraphicsContext actionContext = actionCanvas.getGraphicsContext2D();
     public GameController controller = new GameController();
 
-    public enum Plan {ACCUEIL, GAMEPLAY, INFOS}
-    public Plan currentPlan = Plan.ACCUEIL;
+    public GAME.PLAN currentPlan = GAME.PLAN.ACCUEIL;
 
     public boolean paused = false;
 
@@ -44,7 +44,7 @@ public class MainJavaFX extends Application {
 
     @Override
     public void start(Stage stage) {
-        loadNewScreen(currentPlan);
+        loadMainMenu();
 
         AnimationTimer timer = new AnimationTimer() {
             long lastTime = System.nanoTime();
@@ -53,7 +53,7 @@ public class MainJavaFX extends Application {
             public void handle(long now) {
                 double deltaTemps = (now - lastTime) * 1e-9;
 
-                if (currentPlan == Plan.GAMEPLAY && !paused) {
+                if (currentPlan == GAME.PLAN.GAMEPLAY && !paused) {
                     actionContext.clearRect(0, 0, WIDTH, HEIGHT);
                     controller.nextTick(deltaTemps, actionContext);
                 }
@@ -66,19 +66,48 @@ public class MainJavaFX extends Application {
         scene.setOnKeyPressed(e -> {
             switch (e.getCode()) {
                 case ESCAPE -> {
-                    if (currentPlan == Plan.ACCUEIL) Platform.exit();
-                    loadNewScreen(Plan.ACCUEIL);
+                    if (currentPlan == GAME.PLAN.ACCUEIL) {
+                        Platform.exit();
+                        return;
+                    }
+                    loadNewScreen(GAME.PLAN.ACCUEIL);
                 }
                 case ENTER -> {
-                    if (currentPlan == Plan.GAMEPLAY) paused = !paused;
+                    if (currentPlan == GAME.PLAN.GAMEPLAY) {
+                        paused = !paused;
+
+                        actionContext.setFill(Color.color(0, 0, 0, 0.5));
+                        actionContext.fillRect(0, 0, WIDTH, HEIGHT);
+
+                        if (!paused) {
+                            String deletionTarget = "PauseScreen";
+                            root.getChildren().removeIf(node -> deletionTarget.equals(node.getUserData()));
+                        } else {
+                            Label paused = new Label("PAUSED");
+                            paused.setUserData("PauseScreen");
+                            paused.setLayoutX((WIDTH - 225) / 2);
+                            paused.setLayoutY((HEIGHT - 125) / 2);
+                            paused.setFont(Font.font(64));
+                            paused.setTextFill(Color.WHITE);
+                            root.getChildren().add(paused);
+                        }
+                    }
                 }
-                default -> Input.setKeyPressed(e.getCode(), true);
+                default -> {
+                    Input.setKeyPressed(e.getCode(), true);
+                    if (currentPlan == GAME.PLAN.GAMEPLAY) {
+                        controller.inputController();
+                    }
+                }
             }
         });
 
         scene.setOnKeyReleased(e -> Input.setKeyPressed(e.getCode(), false));
 
         stage.setTitle("Gontrand le Flétan");
+        Image icone = ResourcesManager.getImageFromPackage("/gontrand/gontrand.png");
+        stage.getIcons().add(icone);
+        stage.setResizable(false);
         stage.setScene(scene);
         stage.show();
     }
@@ -86,13 +115,16 @@ public class MainJavaFX extends Application {
     /**
      * Réintialise la fenêtre puis ajoute tous les composants du plan à la fenêtre
      */
-    public void loadNewScreen(Plan selectedPlan) {
+    public void loadNewScreen(GAME.PLAN selectedPlan) {
         currentPlan = selectedPlan;
         root.getChildren().clear();
         switch (selectedPlan) {
-            case Plan.ACCUEIL -> loadMainMenu();
-            case Plan.GAMEPLAY -> loadGameplay();
-            case Plan.INFOS -> loadInfos();
+            case ACCUEIL -> loadMainMenu();
+            case GAMEPLAY -> {
+                loadGameplay();
+                controller.nextLevel(actionContext);
+            }
+            case INFOS -> loadInfos();
         }
     }
 
@@ -118,8 +150,8 @@ public class MainJavaFX extends Application {
         Button btnJouer = new Button("Jouer !");
         Button btnInfos = new Button("Infos");
 
-        btnJouer.setOnAction(_ -> loadNewScreen(Plan.GAMEPLAY));
-        btnInfos.setOnAction(_ -> loadNewScreen(Plan.INFOS));
+        btnJouer.setOnAction(_ -> loadNewScreen(GAME.PLAN.GAMEPLAY));
+        btnInfos.setOnAction(_ -> loadNewScreen(GAME.PLAN.INFOS));
 
         buttons.getChildren().addAll(btnJouer, btnInfos);
 
@@ -132,7 +164,7 @@ public class MainJavaFX extends Application {
         root.getChildren().add(bgCanvas);
         root.getChildren().add(actionCanvas);
 
-        bgContext.setFill(Color.BLUE);
+        bgContext.setFill(Color.color(0, random.nextDouble(64, 192) / 255, 1));
         bgContext.fillRect(0, 0, WIDTH, HEIGHT);
         //ImageView background = new ImageView(new Image(""));
     }
@@ -152,19 +184,10 @@ public class MainJavaFX extends Application {
         Label titre = new Label("Gontrand le Flétan");
         titre.setFont(Font.font("Arial", 52));
 
-        int nbrePoissons = 2;
+        int len = ResourcesManager.getPackageLength("/poissons", 1);
+        int nbpoissons = random.nextInt(1, len + 1);
+        ImageView poisson = new ImageView(ResourcesManager.getImageFromPackage("/poissons/poisson" + nbpoissons + ".png"));
 
-        //Compte le nbre de fichiers .png dans le fichier src/main/resources/possions
-        try (var stream = Files.list(
-                Path.of("src", "main", "resources", "poissons")
-        )) {
-            nbrePoissons = (int) stream.filter(path -> path.getFileName().toString().endsWith(".png")).count();
-        } catch (NullPointerException | IOException e) {
-            System.out.println(e.getMessage());
-        }
-
-        int poissonChoisi = random.nextInt(1, nbrePoissons + 1);
-        ImageView poisson = new ImageView(new Image("/poissons/poisson" + poissonChoisi + ".png"));
         poisson.setPreserveRatio(true);
         poisson.setFitHeight(165);
 
@@ -180,7 +203,8 @@ public class MainJavaFX extends Application {
         desc.setMaxWidth(WIDTH * 0.75);
 
         Button btnRetour = new Button("Retour");
-        btnRetour.setOnAction(_ -> loadNewScreen(Plan.ACCUEIL));
+
+        btnRetour.setOnAction(_ -> loadNewScreen(GAME.PLAN.ACCUEIL));
 
         infos.getChildren().addAll(titre, poisson, nom1, nom2, desc, btnRetour);
         hBox.getChildren().add(infos);

@@ -14,8 +14,10 @@ public class GameController {
     private Joueur joueur;
 
     public int currentLevel = 1;
-    public enum projectileType {EtoileDeMer, TrioHippocampes, BoiteSardines}
-    public projectileType currentProjectileType = projectileType.EtoileDeMer;
+
+    public GAME.PROJECTILES currentProjectileType = GAME.PROJECTILES.EtoileDeMer;
+
+    public boolean debugging = false;
 
     public GameController() {
         this.init();
@@ -31,23 +33,34 @@ public class GameController {
     }
 
     void nextTick(double deltaTime, GraphicsContext graphicsContext) {
-        inputController();
         for (GameObject object : OBJECTS) {
             object.update(deltaTime, graphicsContext);
         }
-        OBJECTS.addAll(TEMP_OBJ);
-        TEMP_OBJ.clear();
+
+        if (TEMP_OBJ.isEmpty()) {
+            OBJECTS.addAll(TEMP_OBJ);
+            TEMP_OBJ.clear();
+        }
+
+        if (debugging) {
+            graphicsContext.setFill(Color.RED);
+            graphicsContext.fillRect(WIDTH / 5, 0, 10, HEIGHT);
+        }
     }
 
+
     public void inputController() {
-        if (Input.isKeyPressed(KeyCode.Q)) {
-            currentProjectileType = projectileType.EtoileDeMer;
+        if (Input.isKeyPressed(KeyCode.X)) {//D
+            debugging = !debugging;
         }
-        if (Input.isKeyPressed(KeyCode.W)) {
-            currentProjectileType = projectileType.TrioHippocampes;
+        if (Input.isKeyPressed(KeyCode.Q)) {
+            currentProjectileType = GAME.PROJECTILES.EtoileDeMer;
+        }
+        if (Input.isKeyPressed(KeyCode.F)) {//W
+            currentProjectileType = GAME.PROJECTILES.TrioHippocampes;
         }
         if (Input.isKeyPressed(KeyCode.E)) {
-            currentProjectileType = projectileType.BoiteSardines;
+            currentProjectileType = GAME.PROJECTILES.BoiteSardines;
         }
         if (Input.isKeyPressed(KeyCode.R)) {
             joueur.setHealthPoints(100);
@@ -58,7 +71,7 @@ public class GameController {
     }
 
     public void nextLevel(GraphicsContext context) {
-        context.setFill(Color.RED);
+        context.setFill(Color.WHITE);
         context.fillText("LEVEL " + currentLevel, WIDTH / 2, HEIGHT / 2);
     }
 }
