@@ -37,7 +37,7 @@ public class GameController {
             object.update(deltaTime, graphicsContext);
         }
 
-        if (TEMP_OBJ.isEmpty()) {
+        if (!TEMP_OBJ.isEmpty()) {
             OBJECTS.addAll(TEMP_OBJ);
             TEMP_OBJ.clear();
         }

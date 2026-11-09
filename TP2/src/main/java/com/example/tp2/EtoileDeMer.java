@@ -11,7 +11,7 @@ public class EtoileDeMer extends Projectile {
     public EtoileDeMer(Point2D position) {
         super(position);
         taille = new Point2D(image.getWidth(), image.getWidth());
-        this.position = new Point2D(position.getX(), position.getY()+taille.getY()/2);
+        this.position = new Point2D(position.getX(), position.getY() - taille.getY() / 2);
     }
 
     @Override
