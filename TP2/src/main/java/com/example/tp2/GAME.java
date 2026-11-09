@@ -4,7 +4,7 @@ public enum GAME {
     ;
 
     public enum PLAN {
-        ACCUEIL, GAMEPLAY, INFOS, PAUSED
+        ACCUEIL, GAMEPLAY, INFOS
     }
 
     public enum PROJECTILES {
