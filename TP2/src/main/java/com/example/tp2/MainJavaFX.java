@@ -29,6 +29,7 @@ public class MainJavaFX extends Application {
     public Canvas actionCanvas = new Canvas(WIDTH, HEIGHT);
     public GraphicsContext bgContext = bgCanvas.getGraphicsContext2D();
     public GraphicsContext actionContext = actionCanvas.getGraphicsContext2D();
+    public Label lpaused = new Label("PAUSED");
     public GameController controller = new GameController();
 
     public GAME.PLAN currentPlan = GAME.PLAN.ACCUEIL;
@@ -75,16 +76,13 @@ public class MainJavaFX extends Application {
                         actionContext.fillRect(0, 0, WIDTH, HEIGHT);
 
                         if (!paused) {
-                            String deletionTarget = "PauseScreen";
-                            root.getChildren().removeIf(node -> deletionTarget.equals(node.getUserData()));
+                            root.getChildren().remove(lpaused);
                         } else {
-                            Label paused = new Label("PAUSED");
-                            paused.setUserData("PauseScreen");
-                            paused.setLayoutX((WIDTH - 225) / 2);
-                            paused.setLayoutY((HEIGHT - 125) / 2);
-                            paused.setFont(Font.font(64));
-                            paused.setTextFill(Color.WHITE);
-                            root.getChildren().add(paused);
+                            lpaused.setLayoutX((WIDTH - 225) / 2);
+                            lpaused.setLayoutY((HEIGHT - 125) / 2);
+                            lpaused.setFont(Font.font(64));
+                            lpaused.setTextFill(Color.WHITE);
+                            root.getChildren().add(lpaused);
                         }
                     }
                 }
