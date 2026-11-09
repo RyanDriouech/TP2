@@ -91,12 +91,12 @@ public class Joueur extends GameObject {
     public void draw(GraphicsContext gc) {
         if (isMoving) {
             if (isFacingRight) {
-                gc.drawImage(new Image(getClass().getResourceAsStream("/gontrand/gontrand-avant.png")), position.getX(), position.getY());
+                gc.drawImage(ResourcesManager.getImageFromPackage(("/gontrand/gontrand-avant.png")), position.getX(), position.getY());
             } else {
-                gc.drawImage(new Image(getClass().getResourceAsStream("/gontrand/gontrand-arriere.png")), position.getX(), position.getY());
+                gc.drawImage(ResourcesManager.getImageFromPackage(("/gontrand/gontrand-arriere.png")), position.getX(), position.getY());
             }
         } else {
-            gc.drawImage(new Image(getClass().getResourceAsStream("/gontrand/gontrand.png")), position.getX(), position.getY());
+            gc.drawImage(ResourcesManager.getImageFromPackage(("/gontrand/gontrand.png")), position.getX(), position.getY());
         }
         if (controller.debugging) {
             gc.setFill(Color.YELLOW);

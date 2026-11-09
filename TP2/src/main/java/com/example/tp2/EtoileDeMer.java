@@ -6,7 +6,7 @@ import javafx.scene.image.Image;
 import javafx.scene.paint.Color;
 
 public class EtoileDeMer extends Projectile {
-    private Image image = new Image(getClass().getResourceAsStream("/projectiles/etoile.png"));
+    private Image image = ResourcesManager.getImageFromPackage(("/projectiles/etoile.png"));
 
     public EtoileDeMer(Point2D position) {
         super(position);

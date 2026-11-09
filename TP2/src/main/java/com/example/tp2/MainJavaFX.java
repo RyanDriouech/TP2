@@ -100,7 +100,7 @@ public class MainJavaFX extends Application {
         });
 
         stage.setTitle("Gontrand le Flétan");
-        Image icone = new Image(getClass().getResourceAsStream("/gontrand/gontrand.png"));
+        Image icone = ResourcesManager.getImageFromPackage("/gontrand/gontrand.png");
         stage.getIcons().add(icone);
         stage.setResizable(false);
         stage.setScene(scene);
@@ -189,20 +189,9 @@ public class MainJavaFX extends Application {
         Label titre = new Label("Gontrand le Flétan");
         titre.setFont(Font.font("Arial", 52));
 
-        int nbpoissons = 1;
-        try {
-            //Calcule un nombre aléatoire selon le nombre de poissons dans le fichier poissons
-            URL url = getClass().getResource("/poissons");
-            Path path = Paths.get(url.toURI());
-
-            int len = (int) Files.list(path).count();
-            nbpoissons = random.nextInt(1, len + 1);
-        } catch (NullPointerException | IOException e) {
-            e.printStackTrace();
-        } catch (URISyntaxException e) {
-            throw new RuntimeException(e);
-        }
-        ImageView poisson = new ImageView(new Image(getClass().getResourceAsStream("/poissons/poisson"+nbpoissons+".png")));
+        int len = ResourcesManager.getPackageLength("/poissons", 1);
+        int nbpoissons = random.nextInt(1, len + 1);
+        ImageView poisson = new ImageView(ResourcesManager.getImageFromPackage("/poissons/poisson"+nbpoissons+".png"));
         poisson.setPreserveRatio(true);
         poisson.setFitHeight(165);
 
