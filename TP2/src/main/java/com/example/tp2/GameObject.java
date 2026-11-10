@@ -13,16 +13,6 @@ public abstract class GameObject {
     protected Point2D taille;
     protected Color color;
 
-    protected void nextTick(double deltaTime, GraphicsContext gContext, boolean debugMode) {
-        updatePhysics(deltaTime);
-
-        if (debugMode) {
-            this.debugDraw(gContext);
-        } else {
-            this.draw(gContext);
-        }
-    }
-
     protected void updatePhysics(double deltaTemps) {
         velocite = velocite.add(acceleration.multiply(deltaTemps));
 

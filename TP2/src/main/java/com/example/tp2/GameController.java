@@ -35,7 +35,13 @@ public class GameController {
 
     void nextTick(double deltaTime, GraphicsContext graphicsContext) {
         for (GameObject object : OBJECTS) {
-            object.nextTick(deltaTime, graphicsContext, debugging);
+            object.updatePhysics(deltaTime);
+
+            if (debugging) {
+                object.debugDraw(graphicsContext);
+            } else {
+                object.draw(graphicsContext);
+            }
         }
 
         if (!TEMP_OBJ.isEmpty()) {
