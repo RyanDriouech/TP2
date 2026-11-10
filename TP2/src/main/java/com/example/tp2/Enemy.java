@@ -1,6 +1,5 @@
 package com.example.tp2;
 
-import com.sun.tools.javac.Main;
 import javafx.geometry.Point2D;
 import javafx.scene.canvas.GraphicsContext;
 import javafx.scene.image.Image;
@@ -16,10 +15,10 @@ public class Enemy extends GameObject {
     public Enemy() {
         var rng = new Random();
 
-        var tailleX =  rng.nextDouble(MIN_HEIGHT, MAX_HEIGHT);
+        var tailleY =  rng.nextDouble(MIN_HEIGHT, MAX_HEIGHT);
         this.taille = new Point2D(
-                tailleX,
-                tailleX * WIDTH_TO_HEIGHT_RATIO
+                tailleY * WIDTH_TO_HEIGHT_RATIO,
+                tailleY
         );
 
         this.position = new Point2D(
@@ -30,7 +29,7 @@ public class Enemy extends GameObject {
         this.velocite = new Point2D(-100,0);
         this.acceleration = new Point2D(0,0);
 
-        this.sprite = ResourcesManager.getFish();
+        this.sprite = ResourcesManager.getFish(tailleY, taille.getY());
     }
 
     public double getDAMAGE() {

@@ -24,22 +24,36 @@ public class ResourcesManager {
         }
     }
 
+    private static InputStream getInputStream(String resourceName) throws NullPointerException {
+        InputStream inputStream = ResourcesManager.class.getResourceAsStream(resourceName);
+        if (inputStream == null) {
+            throw new NullPointerException("No image to be found in " + resourceName);
+        }
+        return inputStream;
+    }
+
     public static Image getImageFromPackage(String resourceName) throws NullPointerException {
         try {
-            InputStream inputStream = ResourcesManager.class.getResourceAsStream(resourceName);
-            if (inputStream == null) {
-                throw new NullPointerException("No image to be found in " + resourceName);
-            }
+            var inputStream = getInputStream(resourceName);
             return new Image(inputStream);
         } catch (Exception e) {
             return new Image("null.png");
         }
     }
 
-    public static Image getFish() {
+    public static Image getResizedImageFromPackage(String resourceName, double xSize, double ySize) {
+        try {
+            var inputStream = getInputStream(resourceName);
+            return new Image(inputStream, xSize, ySize, false, false);
+        } catch (Exception e) {
+            return new Image("null.png", xSize, ySize, false, false);
+        }
+    }
+
+    public static Image getFish(double xSize, double ySize) {
         var rng = new Random();
         int len = getPackageLength("/poissons", 1);
         int nbpoissons = rng.nextInt(1, len + 1);
-        return getImageFromPackage("/poissons/poisson" + nbpoissons + ".png");
+        return getResizedImageFromPackage("/poissons/poisson" + nbpoissons + ".png", xSize, ySize);
     }
 }

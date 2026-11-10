@@ -18,6 +18,7 @@ import javafx.scene.paint.Color;
 import javafx.scene.shape.Rectangle;
 import javafx.scene.text.Font;
 import javafx.stage.Stage;
+
 import java.util.Random;
 
 public class MainJavaFX extends Application {
@@ -177,7 +178,7 @@ public class MainJavaFX extends Application {
         Label titre = new Label("Gontrand le Flétan");
         titre.setFont(Font.font("Arial", 52));
 
-        ImageView poisson = new ImageView(ResourcesManager.getFish());
+        ImageView poisson = new ImageView(ResourcesManager.getFish(120, 104));
 
         poisson.setPreserveRatio(true);
         poisson.setFitHeight(165);
