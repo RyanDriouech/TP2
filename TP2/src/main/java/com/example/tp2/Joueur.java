@@ -10,6 +10,7 @@ import static com.example.tp2.MainJavaFX.HEIGHT;
 public class Joueur extends GameObject {
     private final double COOLDOWN = 0.5;
     private final double MAX_HEALTH = 100;
+    private final double ACCELERATION_RATE = 300;
 
     private double healthPoints = 100;
     private double lifespan = 0;
@@ -39,36 +40,41 @@ public class Joueur extends GameObject {
         //System.out.println(lifespan+", "+firedTime+", "+inCooldown);
 
         super.update(deltaTemps, graphicsContext);
-        mouvement();
+        mouvement(deltaTemps);
         tirerBalle();
     }
 
-    private void mouvement() {
+    private void mouvement(double deltaTemps) {
         boolean haut = Input.isKeyPressed(KeyCode.W);
         boolean bas = Input.isKeyPressed(KeyCode.S);
         boolean gauche = Input.isKeyPressed(KeyCode.A);
         boolean droite = Input.isKeyPressed(KeyCode.D);
 
         if (haut) {
-            velocite = new Point2D(velocite.getX(), -VELOCITE_MAX.getY());
+            acceleration = new Point2D(acceleration.getX(), -ACCELERATION_RATE);
         } else if (bas) {
-            velocite = new Point2D(velocite.getX(), +VELOCITE_MAX.getY());
+            acceleration = new Point2D(acceleration.getX(), ACCELERATION_RATE);
         } else { //Pas de flèche appuyée
-            velocite = new Point2D(velocite.getX(), 0);
+            acceleration = new Point2D(acceleration.getX(), -ACCELERATION_RATE * 0.75 * Math.signum(velocite.getY()));
         }
 
         isMoving = true;
         isMovingRight = false;
 
         if (gauche) {
-            velocite = new Point2D(-VELOCITE_MAX.getX(), velocite.getY());
+            acceleration = new Point2D(-ACCELERATION_RATE, acceleration.getY());
         } else if (droite) {
             isMovingRight = true;
-            velocite = new Point2D(+VELOCITE_MAX.getX(), velocite.getY());
+            acceleration = new Point2D(ACCELERATION_RATE, acceleration.getY());
         } else { //Pas de flèche appuyée
             isMoving = false;
-            velocite = new Point2D(0, velocite.getY());
+            acceleration = new Point2D(-ACCELERATION_RATE * 0.75 * Math.signum(velocite.getX()), acceleration.getY());
         }
+
+        velocite = new Point2D(
+                Math.clamp(velocite.getX() + acceleration.getX() * deltaTemps, -VELOCITE_MAX.getX(), VELOCITE_MAX.getX()),
+                Math.clamp(velocite.getY() + acceleration.getY() * deltaTemps, -VELOCITE_MAX.getY(), VELOCITE_MAX.getY())
+        );
     }
 
     private void tirerBalle() {
