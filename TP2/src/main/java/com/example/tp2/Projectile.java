@@ -19,6 +19,7 @@ public class Projectile extends GameObject {
         this.VELOCITE_MAX = new Point2D(500, -1);
         this.acceleration = new Point2D(0, 0);
         this.color = Color.YELLOW;
+        this.camera = controller.getCamera();
     }
 
     public static Projectile getProjectile(Point2D position, Type.Projectiles projectileType) {
@@ -39,12 +40,6 @@ public class Projectile extends GameObject {
     }
 
     public void draw(GraphicsContext context) {
-        context.setFill(color);
-        context.fillOval(
-                position.getX(),
-                position.getY(),
-                taille.getX(),
-                taille.getY()
-        );
+        context.drawImage(image, camera.getX(position.getX()), camera.getY(position.getY()));
     }
 }

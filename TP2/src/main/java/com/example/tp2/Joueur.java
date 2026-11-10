@@ -54,6 +54,7 @@ public class Joueur extends GameObject {
         this.acceleration = new Point2D(0, 0);
         this.color = Color.RED;
         this.controller = controller;
+        this.camera = controller.getCamera();
         this.xLimit = xLimit;
     }
 
@@ -101,10 +102,12 @@ public class Joueur extends GameObject {
     }
 
     private void adjustPosition() {
-        position = new Point2D(
-                Math.clamp(this.position.getX(), 0, xLimit),
-                Math.clamp(this.position.getY(), 0, SCREEN_HEIGHT - this.taille.getY())
-        );
+        double dx = camera.getX(position.getX())-xLimit < 0 ? 0 : camera.getX(position.getX())-xLimit;
+        controller.getCamera().adjustPositionX(dx);
+        //position = new Point2D(
+        //        Math.clamp(this.position.getX(), 0, xLimit),
+        //        Math.clamp(this.position.getY(), 0, SCREEN_HEIGHT - this.taille.getY())
+        //);
     }
 
     private void tirerBalle() {
@@ -141,6 +144,6 @@ public class Joueur extends GameObject {
             URL = "/gontrand/gontrand-flotter-arriere.png";
         }
 
-        context.drawImage(ResourcesManager.getImageFromPackage((URL)), position.getX(), position.getY());
+        context.drawImage(ResourcesManager.getImageFromPackage((URL)), camera.getX(position.getX()), camera.getX(position.getY()));
     }
 }

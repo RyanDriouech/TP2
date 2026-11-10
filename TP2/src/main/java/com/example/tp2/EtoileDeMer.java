@@ -12,9 +12,4 @@ public class EtoileDeMer extends Projectile {
         taille = new Point2D(image.getWidth(), image.getWidth());
         this.position = new Point2D(position.getX(), position.getY() - taille.getY() / 2);
     }
-
-    @Override
-    public void draw(GraphicsContext gc) {
-        gc.drawImage(image, position.getX(), position.getY());
-    }
 }

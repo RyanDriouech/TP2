@@ -9,13 +9,14 @@ import java.util.ArrayList;
 import static com.example.tp2.MainJavaFX.*;
 
 public class GameController {
+    private final double LIMIT_LINE_X = SCREEN_WIDTH / 4;
     private final double START_LEVEL_TIME_PERIOD = 4;
     private final ArrayList<GameObject> OBJECTS = new ArrayList<>();
     private final ArrayList<GameObject> TEMP_OBJ = new ArrayList<>();
     private final ArrayList<GameObject> TRASH_LIST = new ArrayList<>();
-    private final double LIMIT_LINE_X = SCREEN_WIDTH / 4;
     private MainJavaFX vue;
     private Joueur joueur;
+    private Camera camera;
 
     public int currentLevel = 1;
     public double time = 0;
@@ -31,6 +32,7 @@ public class GameController {
     }
 
     void init() {
+        this.camera = new Camera(this, LIMIT_LINE_X);
         this.joueur = new Joueur(this, LIMIT_LINE_X);
         OBJECTS.add(this.joueur);
         OBJECTS.add(new Enemy(currentLevel));
@@ -40,7 +42,15 @@ public class GameController {
         return joueur;
     }
 
+    Camera getCamera() {
+        return camera;
+    }
+
     Type.Projectiles getCurrentProjectileType() {return currentProjectileType;}
+
+    void refreshCamera() {
+        vue.loadBackground();
+    }
 
     void addObject(GameObject object) {
         TEMP_OBJ.add(object);

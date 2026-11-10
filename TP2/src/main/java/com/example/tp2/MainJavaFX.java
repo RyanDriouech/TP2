@@ -36,12 +36,17 @@ public class MainJavaFX extends Application {
     public GraphicsContext GUIContext = GUICanvas.getGraphicsContext2D();
     public Label lpaused = new Label("PAUSED");
     public GameController controller = new GameController(this);
+    public Camera camera = controller.getCamera();
 
     public Type.Plan currentPlan = Type.Plan.ACCUEIL;
 
     public boolean paused = false;
 
     public Random random = new Random();
+
+    //to change later
+    public double randomgreen;
+    public Image randomimage;
 
     @Override
     public void start(Stage stage) {
@@ -55,7 +60,7 @@ public class MainJavaFX extends Application {
                 double deltaTemps = (now - lastTime) * 1e-9;
 
                 if (currentPlan == Type.Plan.GAMEPLAY && !paused) {
-                    actionContext.clearRect(0, 0, SCREEN_WIDTH, SCREEN_HEIGHT);
+                    actionContext.clearRect(camera.getX(0), camera.getY(0), SCREEN_WIDTH, SCREEN_HEIGHT);
                     controller.nextTick(deltaTemps, actionContext);
                     loadGUI();
                 }
@@ -163,15 +168,8 @@ public class MainJavaFX extends Application {
         root.getChildren().add(actionCanvas);
         root.getChildren().add(GUICanvas);
 
-        //eau
-        bgContext.setFill(Color.color(0, random.nextDouble(64, 192) / 255, 1));
-        bgContext.fillRect(0, 0, SCREEN_WIDTH, SCREEN_HEIGHT);
-
-        //Decor
-        for (int i = 0; i*120 < LEVEL_WIDTH; i++) {
-            bgContext.drawImage(ResourcesManager.getDecor(-1, -1), i*120, LEVEL_HEIGHT-119);
-        }
-
+        loadRandom();
+        loadBackground();
         loadGUI();
     }
 
@@ -179,6 +177,24 @@ public class MainJavaFX extends Application {
         actionContext.setFill(Color.WHITE);
         actionContext.setFont(Font.font(64));
         actionContext.fillText("LEVEL " + currentLevel, (SCREEN_WIDTH - 225) / 2, (SCREEN_HEIGHT) / 2);
+    }
+
+    public void loadRandom() {
+        randomgreen = random.nextDouble(64, 192) / 255;
+        randomimage = ResourcesManager.getDecor(-1, -1);
+    }
+
+    public void loadBackground() {
+        bgContext.translate(camera.getX(0), camera.getY(0));
+
+        //eau
+        bgContext.setFill(Color.color(0, randomgreen, 1));
+        bgContext.fillRect(camera.getX(0), camera.getY(0), LEVEL_WIDTH, LEVEL_HEIGHT);
+
+        //Decor
+        for (int i = 0; i*120 < LEVEL_WIDTH; i++) {
+            bgContext.drawImage(randomimage, camera.getX(i*120), camera.getY(LEVEL_HEIGHT-119));
+        }
     }
 
     public void loadGUI() {
