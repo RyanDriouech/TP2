@@ -3,7 +3,6 @@ package com.example.tp2;
 import javafx.animation.AnimationTimer;
 import javafx.application.Application;
 import javafx.application.Platform;
-import javafx.event.ActionEvent;
 import javafx.geometry.Pos;
 import javafx.scene.Scene;
 import javafx.scene.canvas.Canvas;
@@ -28,8 +27,9 @@ public class MainJavaFX extends Application {
 
     public Pane root = new Pane();
     public Scene scene = new Scene(root, SCREEN_WIDTH, SCREEN_HEIGHT);
-    public Canvas bgCanvas = new Canvas(SCREEN_WIDTH, SCREEN_HEIGHT);
-    public Canvas actionCanvas = new Canvas(SCREEN_WIDTH, SCREEN_HEIGHT);
+    public Pane camera = new Pane();
+    public Canvas bgCanvas = new Canvas(LEVEL_WIDTH, LEVEL_HEIGHT);
+    public Canvas actionCanvas = new Canvas(LEVEL_WIDTH, LEVEL_HEIGHT);
     public Canvas GUICanvas = new Canvas(SCREEN_WIDTH, SCREEN_HEIGHT);
     public GraphicsContext bgContext = bgCanvas.getGraphicsContext2D();
     public GraphicsContext actionContext = actionCanvas.getGraphicsContext2D();
@@ -55,7 +55,7 @@ public class MainJavaFX extends Application {
                 double deltaTemps = (now - lastTime) * 1e-9;
 
                 if (currentPlan == Type.Plan.GAMEPLAY && !paused) {
-                    actionContext.clearRect(0, 0, SCREEN_WIDTH, SCREEN_HEIGHT);
+                    actionContext.clearRect(0, 0, LEVEL_WIDTH, LEVEL_HEIGHT);
                     controller.nextTick(deltaTemps, actionContext);
                     loadGUI();
                 }
@@ -111,6 +111,11 @@ public class MainJavaFX extends Application {
         stage.show();
     }
 
+    public void refreshCamera(double x, double y) {
+        camera.setLayoutX(-x);
+        camera.setLayoutY(-y);
+    }
+
     /**
      * Réintialise la fenêtre puis ajoute tous les composants du plan à la fenêtre
      */
@@ -159,13 +164,14 @@ public class MainJavaFX extends Application {
     }
 
     public void loadGameplay() {
-        root.getChildren().add(bgCanvas);
-        root.getChildren().add(actionCanvas);
+        camera.getChildren().add(bgCanvas);
+        camera.getChildren().add(actionCanvas);
+        root.getChildren().add(camera);
         root.getChildren().add(GUICanvas);
 
         //eau
         bgContext.setFill(Color.color(0, random.nextDouble(64, 192) / 255, 1));
-        bgContext.fillRect(0, 0, SCREEN_WIDTH, SCREEN_HEIGHT);
+        bgContext.fillRect(0, 0, LEVEL_WIDTH, LEVEL_HEIGHT);
 
         //Decor
         for (int i = 0; i*120 < LEVEL_WIDTH; i++) {

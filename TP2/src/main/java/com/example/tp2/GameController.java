@@ -15,6 +15,7 @@ public class GameController {
     private final ArrayList<GameObject> TRASH_LIST = new ArrayList<>();
     private final double LIMIT_LINE_X = SCREEN_WIDTH / 4;
     private MainJavaFX vue;
+    private Camera camera;
     private Joueur joueur;
 
     public int currentLevel = 1;
@@ -31,9 +32,14 @@ public class GameController {
     }
 
     void init() {
+        this.camera = new Camera(this, LIMIT_LINE_X);
         this.joueur = new Joueur(this, LIMIT_LINE_X);
         OBJECTS.add(this.joueur);
         OBJECTS.add(new Enemy(currentLevel));
+    }
+
+    Camera getCamera() {
+        return camera;
     }
 
     Joueur getJoueur() {
@@ -44,6 +50,10 @@ public class GameController {
 
     void addObject(GameObject object) {
         TEMP_OBJ.add(object);
+    }
+
+    void refreshCamera() {
+        vue.refreshCamera(camera.getX(), camera.getY());
     }
 
     void nextTick(double deltaTime, GraphicsContext graphicsContext) {
