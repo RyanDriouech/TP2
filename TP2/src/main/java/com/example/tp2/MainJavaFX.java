@@ -3,7 +3,6 @@ package com.example.tp2;
 import javafx.animation.AnimationTimer;
 import javafx.application.Application;
 import javafx.application.Platform;
-import javafx.event.ActionEvent;
 import javafx.geometry.Pos;
 import javafx.scene.Scene;
 import javafx.scene.canvas.Canvas;
@@ -28,25 +27,21 @@ public class MainJavaFX extends Application {
 
     public Pane root = new Pane();
     public Scene scene = new Scene(root, SCREEN_WIDTH, SCREEN_HEIGHT);
-    public Canvas bgCanvas = new Canvas(SCREEN_WIDTH, SCREEN_HEIGHT);
-    public Canvas actionCanvas = new Canvas(SCREEN_WIDTH, SCREEN_HEIGHT);
+    public Pane camera = new Pane();
+    public Canvas bgCanvas = new Canvas(LEVEL_WIDTH, LEVEL_HEIGHT);
+    public Canvas actionCanvas = new Canvas(LEVEL_WIDTH, LEVEL_HEIGHT);
     public Canvas GUICanvas = new Canvas(SCREEN_WIDTH, SCREEN_HEIGHT);
     public GraphicsContext bgContext = bgCanvas.getGraphicsContext2D();
     public GraphicsContext actionContext = actionCanvas.getGraphicsContext2D();
     public GraphicsContext GUIContext = GUICanvas.getGraphicsContext2D();
     public Label lpaused = new Label("PAUSED");
     public GameController controller = new GameController(this);
-    public Camera camera = controller.getCamera();
 
     public Type.Plan currentPlan = Type.Plan.ACCUEIL;
 
     public boolean paused = false;
 
     public Random random = new Random();
-
-    //to change later
-    public double randomgreen;
-    public Image randomimage;
 
     @Override
     public void start(Stage stage) {
@@ -60,7 +55,7 @@ public class MainJavaFX extends Application {
                 double deltaTemps = (now - lastTime) * 1e-9;
 
                 if (currentPlan == Type.Plan.GAMEPLAY && !paused) {
-                    actionContext.clearRect(camera.getX(0), camera.getY(0), SCREEN_WIDTH, SCREEN_HEIGHT);
+                    actionContext.clearRect(0, 0, LEVEL_WIDTH, LEVEL_HEIGHT);
                     controller.nextTick(deltaTemps, actionContext);
                     loadGUI();
                 }
@@ -116,6 +111,11 @@ public class MainJavaFX extends Application {
         stage.show();
     }
 
+    public void refreshCamera(double x, double y) {
+        camera.setLayoutX(-x);
+        camera.setLayoutY(-y);
+    }
+
     /**
      * Réintialise la fenêtre puis ajoute tous les composants du plan à la fenêtre
      */
@@ -164,12 +164,20 @@ public class MainJavaFX extends Application {
     }
 
     public void loadGameplay() {
-        root.getChildren().add(bgCanvas);
-        root.getChildren().add(actionCanvas);
+        camera.getChildren().add(bgCanvas);
+        camera.getChildren().add(actionCanvas);
+        root.getChildren().add(camera);
         root.getChildren().add(GUICanvas);
 
-        loadRandom();
-        loadBackground();
+        //eau
+        bgContext.setFill(Color.color(0, random.nextDouble(64, 192) / 255, 1));
+        bgContext.fillRect(0, 0, LEVEL_WIDTH, LEVEL_HEIGHT);
+
+        //Decor
+        for (int i = 0; i*120 < LEVEL_WIDTH; i++) {
+            bgContext.drawImage(ResourcesManager.getDecor(-1, -1), i*120, LEVEL_HEIGHT-119);
+        }
+
         loadGUI();
     }
 
@@ -177,24 +185,6 @@ public class MainJavaFX extends Application {
         actionContext.setFill(Color.WHITE);
         actionContext.setFont(Font.font(64));
         actionContext.fillText("LEVEL " + currentLevel, (SCREEN_WIDTH - 225) / 2, (SCREEN_HEIGHT) / 2);
-    }
-
-    public void loadRandom() {
-        randomgreen = random.nextDouble(64, 192) / 255;
-        randomimage = ResourcesManager.getDecor(-1, -1);
-    }
-
-    public void loadBackground() {
-        bgContext.translate(camera.getX(0), camera.getY(0));
-
-        //eau
-        bgContext.setFill(Color.color(0, randomgreen, 1));
-        bgContext.fillRect(camera.getX(0), camera.getY(0), LEVEL_WIDTH, LEVEL_HEIGHT);
-
-        //Decor
-        for (int i = 0; i*120 < LEVEL_WIDTH; i++) {
-            bgContext.drawImage(randomimage, camera.getX(i*120), camera.getY(LEVEL_HEIGHT-119));
-        }
     }
 
     public void loadGUI() {

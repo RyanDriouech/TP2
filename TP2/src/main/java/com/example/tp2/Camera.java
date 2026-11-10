@@ -7,12 +7,12 @@ public class Camera {
     private double xLimit;
     private GameController controller;
 
-    public double getX(double x) {
-        return x-position.getX();
+    public double getX() {
+        return position.getX();
     }
 
-    public double getY(double y) {
-        return y-position.getY();
+    public double getY() {
+        return position.getY();
     }
 
     public Camera(GameController controller, double xLimit) {

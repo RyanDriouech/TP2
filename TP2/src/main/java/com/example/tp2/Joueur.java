@@ -19,6 +19,8 @@ public class Joueur extends GameObject {
     private double firedTime = 0;
     private double timeSinceLastHit = 0;
 
+    private Camera camera;
+
     //booleans
     private boolean inCooldown = false, isMoving = false, isFacingRight = true, invincible = false;
 
@@ -102,8 +104,9 @@ public class Joueur extends GameObject {
     }
 
     private void adjustPosition() {
-        double dx = camera.getX(position.getX())-xLimit < 0 ? 0 : camera.getX(position.getX())-xLimit;
-        controller.getCamera().adjustPositionX(dx);
+        double dx = position.getX()-camera.getX()-xLimit < 0 ? 0 : position.getX()-camera.getX()-xLimit;
+        camera.adjustPositionX(dx);
+        //System.out.println(dx);
         //position = new Point2D(
         //        Math.clamp(this.position.getX(), 0, xLimit),
         //        Math.clamp(this.position.getY(), 0, SCREEN_HEIGHT - this.taille.getY())
@@ -144,6 +147,6 @@ public class Joueur extends GameObject {
             URL = "/gontrand/gontrand-flotter-arriere.png";
         }
 
-        context.drawImage(ResourcesManager.getImageFromPackage((URL)), camera.getX(position.getX()), camera.getX(position.getY()));
+        context.drawImage(ResourcesManager.getImageFromPackage((URL)), position.getX(), position.getY());
     }
 }

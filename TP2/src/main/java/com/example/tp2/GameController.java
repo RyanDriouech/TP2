@@ -15,6 +15,7 @@ public class GameController {
     private final ArrayList<GameObject> TEMP_OBJ = new ArrayList<>();
     private final ArrayList<GameObject> TRASH_LIST = new ArrayList<>();
     private MainJavaFX vue;
+    private Camera camera;
     private Joueur joueur;
     private Camera camera;
 
@@ -38,6 +39,10 @@ public class GameController {
         OBJECTS.add(new Enemy(currentLevel));
     }
 
+    Camera getCamera() {
+        return camera;
+    }
+
     Joueur getJoueur() {
         return joueur;
     }
@@ -54,6 +59,10 @@ public class GameController {
 
     void addObject(GameObject object) {
         TEMP_OBJ.add(object);
+    }
+
+    void refreshCamera() {
+        vue.refreshCamera(camera.getX(), camera.getY());
     }
 
     void nextTick(double deltaTime, GraphicsContext graphicsContext) {
