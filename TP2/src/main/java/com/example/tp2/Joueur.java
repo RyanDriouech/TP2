@@ -6,12 +6,14 @@ import javafx.scene.input.KeyCode;
 import javafx.scene.paint.Color;
 
 import static com.example.tp2.MainJavaFX.HEIGHT;
+import static com.example.tp2.MainJavaFX.WIDTH;
 
 public class Joueur extends GameObject {
     private final double COOLDOWN = 0.5;
     private final double MAX_HEALTH = 100;
-    private final double ACCELERATION_RATE = 300;
+    private final double ACCELERATION_RATE = 1000;
 
+    private double xLimit;
     private double healthPoints = 100;
     private double lifespan = 0;
     private double firedTime = 0;
@@ -24,23 +26,24 @@ public class Joueur extends GameObject {
         this.healthPoints = Math.min(newHealthPoints, MAX_HEALTH);
     }
 
-    public Joueur(GameController controller) {
+    public Joueur(GameController controller, double xLimit) {
         this.taille = new Point2D(102, 90);
-        this.position = new Point2D(0, (HEIGHT - taille.getY()) / 2);
+        this.position = new Point2D(0, HEIGHT / 2 - this.taille.getY() / 2);
         this.velocite = new Point2D(0, 0);
         this.VELOCITE_MAX = new Point2D(300, 300);
         this.acceleration = new Point2D(0, 0);
         this.color = Color.RED;
         this.controller = controller;
+        this.xLimit = xLimit;
     }
 
     @Override
-    public void update(double deltaTemps, GraphicsContext graphicsContext) {
+    public void update(double deltaTemps, GraphicsContext graphicsContext, boolean debugMode) {
         lifespan += deltaTemps;
         //System.out.println(lifespan+", "+firedTime+", "+inCooldown);
 
-        super.update(deltaTemps, graphicsContext);
         mouvement(deltaTemps);
+        super.update(deltaTemps, graphicsContext, debugMode);
         tirerBalle();
     }
 
@@ -50,30 +53,34 @@ public class Joueur extends GameObject {
         boolean gauche = Input.isKeyPressed(KeyCode.A);
         boolean droite = Input.isKeyPressed(KeyCode.D);
 
+        double newAccelerationX, newAccelerationY;
+
         if (haut) {
-            acceleration = new Point2D(acceleration.getX(), -ACCELERATION_RATE);
+            newAccelerationY = -ACCELERATION_RATE;
         } else if (bas) {
-            acceleration = new Point2D(acceleration.getX(), ACCELERATION_RATE);
+            newAccelerationY = ACCELERATION_RATE;
         } else { //Pas de flèche appuyée
-            acceleration = new Point2D(acceleration.getX(), -ACCELERATION_RATE * 0.75 * Math.signum(velocite.getY()));
+            newAccelerationY = -ACCELERATION_RATE * 0.5 * Math.signum(velocite.getY());
         }
 
         isMoving = true;
         isMovingRight = false;
 
         if (gauche) {
-            acceleration = new Point2D(-ACCELERATION_RATE, acceleration.getY());
+            newAccelerationX = -ACCELERATION_RATE;
         } else if (droite) {
             isMovingRight = true;
-            acceleration = new Point2D(ACCELERATION_RATE, acceleration.getY());
+            newAccelerationX = ACCELERATION_RATE;
         } else { //Pas de flèche appuyée
             isMoving = false;
-            acceleration = new Point2D(-ACCELERATION_RATE * 0.75 * Math.signum(velocite.getX()), acceleration.getY());
+            newAccelerationX = -ACCELERATION_RATE * 0.5 * Math.signum(velocite.getX());
         }
 
-        velocite = new Point2D(
-                Math.clamp(velocite.getX() + acceleration.getX() * deltaTemps, -VELOCITE_MAX.getX(), VELOCITE_MAX.getX()),
-                Math.clamp(velocite.getY() + acceleration.getY() * deltaTemps, -VELOCITE_MAX.getY(), VELOCITE_MAX.getY())
+        acceleration = new Point2D(newAccelerationX, newAccelerationY);
+
+        position = new Point2D(
+                Math.clamp(this.position.getX(), 0, xLimit),
+                Math.clamp(this.position.getY(), 0, HEIGHT - this.taille.getY())
         );
     }
 
@@ -110,10 +117,5 @@ public class Joueur extends GameObject {
         }
 
         context.drawImage(ResourcesManager.getImageFromPackage((URL)), position.getX(), position.getY());
-
-        if (controller.debugging) {
-            context.setFill(Color.YELLOW);
-            context.strokeRect(position.getX(), position.getY(), taille.getX(), taille.getY());
-        }
     }
 }

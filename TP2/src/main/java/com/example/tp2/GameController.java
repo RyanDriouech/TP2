@@ -11,6 +11,7 @@ import static com.example.tp2.MainJavaFX.*;
 public class GameController {
     private final ArrayList<GameObject> OBJECTS = new ArrayList<>();
     private final ArrayList<GameObject> TEMP_OBJ = new ArrayList<>();
+    private final double LIMIT_LINE_X = WIDTH / 4;
     private Joueur joueur;
 
     public int currentLevel = 1;
@@ -24,7 +25,7 @@ public class GameController {
     }
 
     void init() {
-        this.joueur = new Joueur(this);
+        this.joueur = new Joueur(this, LIMIT_LINE_X);
         OBJECTS.add(this.joueur);
     }
 
@@ -34,7 +35,7 @@ public class GameController {
 
     void nextTick(double deltaTime, GraphicsContext graphicsContext) {
         for (GameObject object : OBJECTS) {
-            object.update(deltaTime, graphicsContext);
+            object.update(deltaTime, graphicsContext, debugging);
         }
 
         if (!TEMP_OBJ.isEmpty()) {
@@ -44,7 +45,7 @@ public class GameController {
 
         if (debugging) {
             graphicsContext.setFill(Color.RED);
-            graphicsContext.fillRect(WIDTH / 5, 0, 10, HEIGHT);
+            graphicsContext.fillRect(LIMIT_LINE_X, 0, 5, HEIGHT);
         }
     }
 

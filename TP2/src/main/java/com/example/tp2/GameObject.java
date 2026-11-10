@@ -13,8 +13,9 @@ public abstract class GameObject {
     protected Point2D taille;
     protected Color color;
 
-    protected void update(double deltaTemps, GraphicsContext graphicsContext) {
+    protected void update(double deltaTemps, GraphicsContext graphicsContext, boolean debugMode) {
         velocite = velocite.add(acceleration.multiply(deltaTemps));
+
         velocite = new Point2D(
                 VELOCITE_MAX.getX() != -1 ?
                         Math.clamp(
@@ -31,9 +32,22 @@ public abstract class GameObject {
                                 VELOCITE_MAX.getY()
                         ) :
                         velocite.getY());
+
         position = position.add(velocite.multiply(deltaTemps));
-        this.draw(graphicsContext);
+
+        if (debugMode) {
+            this.debugDraw(graphicsContext);
+        } else {
+            this.draw(graphicsContext);
+        }
     }
 
     protected abstract void draw(GraphicsContext context);
+
+    protected void debugDraw(GraphicsContext context) {
+        this.draw(context);
+        context.setStroke(Color.YELLOW);
+        context.setLineWidth(2);
+        context.strokeRect(position.getX(), position.getY(), taille.getX(), taille.getY());
+    }
 }
