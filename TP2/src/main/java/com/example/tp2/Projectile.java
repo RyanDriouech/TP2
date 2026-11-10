@@ -40,6 +40,6 @@ public class Projectile extends GameObject {
     }
 
     public void draw(GraphicsContext context) {
-        context.drawImage(image, camera.getX(position.getX()), camera.getY(position.getY()));
+        context.drawImage(image, position.getX(), position.getY());
     }
 }

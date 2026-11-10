@@ -17,7 +17,6 @@ public class GameController {
     private MainJavaFX vue;
     private Camera camera;
     private Joueur joueur;
-    private Camera camera;
 
     public int currentLevel = 1;
     public double time = 0;
@@ -47,15 +46,7 @@ public class GameController {
         return joueur;
     }
 
-    Camera getCamera() {
-        return camera;
-    }
-
     Type.Projectiles getCurrentProjectileType() {return currentProjectileType;}
-
-    void refreshCamera() {
-        vue.loadBackground();
-    }
 
     void addObject(GameObject object) {
         TEMP_OBJ.add(object);
