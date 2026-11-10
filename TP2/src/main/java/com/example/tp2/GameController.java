@@ -11,6 +11,7 @@ import static com.example.tp2.MainJavaFX.*;
 public class GameController {
     private final ArrayList<GameObject> OBJECTS = new ArrayList<>();
     private final ArrayList<GameObject> TEMP_OBJ = new ArrayList<>();
+    private final ArrayList<GameObject> TRASH_LIST = new ArrayList<>();
     private final double LIMIT_LINE_X = SCREEN_WIDTH / 4;
     private MainJavaFX vue;
     private Joueur joueur;
@@ -29,7 +30,7 @@ public class GameController {
     void init() {
         this.joueur = new Joueur(this, LIMIT_LINE_X);
         OBJECTS.add(this.joueur);
-        OBJECTS.add(new Enemy());
+        OBJECTS.add(new Enemy(currentLevel));
     }
 
     Joueur getJoueur() {
@@ -45,6 +46,7 @@ public class GameController {
     void nextTick(double deltaTime, GraphicsContext graphicsContext) {
         for (GameObject object : OBJECTS) {
             object.updatePhysics(deltaTime);
+            checkCollisions(object);
 
             if (debugging) {
                 object.debugDraw(graphicsContext);
@@ -58,12 +60,34 @@ public class GameController {
             TEMP_OBJ.clear();
         }
 
+        if (!TRASH_LIST.isEmpty()) {
+            OBJECTS.removeAll(TRASH_LIST);
+            TRASH_LIST.clear();
+        }
+
         if (debugging) {
             graphicsContext.setFill(Color.RED);
             graphicsContext.fillRect(LIMIT_LINE_X, 0, 5, SCREEN_HEIGHT);
         }
     }
 
+    public void checkCollisions(GameObject object) {
+        if (!(object instanceof Enemy)) return;
+
+        for (GameObject otherObject : OBJECTS) {
+            if (object == otherObject) continue;
+
+            var isColliding = object.checkCollisions(otherObject);
+
+            if (!isColliding) continue;
+
+            if (otherObject instanceof Projectile) {
+                TRASH_LIST.add(object);
+            } else {
+                joueur.takeDamage(((Enemy) object).getDAMAGE());
+            }
+        }
+    }
 
     public void inputController() {
         if (Input.isKeyPressed(KeyCode.X)) {//D
@@ -71,26 +95,21 @@ public class GameController {
         }
         if (Input.isKeyPressed(KeyCode.Q)) {
             currentProjectileType = Type.Projectiles.EtoileDeMer;
-            vue.loadGUI();
         }
         if (Input.isKeyPressed(KeyCode.F)) {//W
             currentProjectileType = Type.Projectiles.TrioHippocampes;
-            vue.loadGUI();
         }
         if (Input.isKeyPressed(KeyCode.E)) {
             currentProjectileType = Type.Projectiles.BoiteSardines;
-            vue.loadGUI();
         }
         if (Input.isKeyPressed(KeyCode.R)) {
             joueur.setHealthPoints(100);
-            vue.loadGUI();
         }
         if (Input.isKeyPressed(KeyCode.T)) {
             currentLevel++;
         }
         if (Input.isKeyPressed(KeyCode.BACK_SPACE)) {
-            joueur.takeDamage(new Enemy().getDAMAGE());
-            vue.loadGUI();
+            joueur.takeDamage(25);
             System.out.println(joueur.getPercentageHealth());
         }
     }

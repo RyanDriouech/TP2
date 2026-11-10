@@ -56,6 +56,7 @@ public class MainJavaFX extends Application {
                 if (currentPlan == Type.Plan.GAMEPLAY && !paused) {
                     actionContext.clearRect(0, 0, SCREEN_WIDTH, SCREEN_HEIGHT);
                     controller.nextTick(deltaTemps, actionContext);
+                    loadGUI();
                 }
 
                 lastTime = now;

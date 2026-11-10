@@ -36,6 +36,15 @@ public abstract class GameObject {
         position = position.add(velocite.multiply(deltaTemps));
     }
 
+    protected boolean checkCollisions(GameObject otherObject) {
+        return (
+                this.position.getX() + this.taille.getX() >= otherObject.position.getX() &&
+                this.position.getX() <= otherObject.position.getX() + otherObject.taille.getX() &&
+                this.position.getY() + this.taille.getY() >= otherObject.position.getY() &&
+                this.position.getY() <= otherObject.position.getY() + otherObject.taille.getY()
+        );
+    }
+
     protected abstract void draw(GraphicsContext context);
 
     protected void debugDraw(GraphicsContext context) {
