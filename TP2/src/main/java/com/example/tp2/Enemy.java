@@ -22,8 +22,8 @@ public class Enemy extends GameObject {
         );
 
         this.position = new Point2D(
-                MainJavaFX.WIDTH - 10,
-                rng.nextDouble(MainJavaFX.HEIGHT / 5, MainJavaFX.HEIGHT * 4 / 5)
+                MainJavaFX.SCREEN_WIDTH - 10,
+                rng.nextDouble(MainJavaFX.SCREEN_HEIGHT / 5, MainJavaFX.SCREEN_HEIGHT * 4 / 5)
         );
 
         this.velocite = new Point2D(-100,0);

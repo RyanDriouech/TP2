@@ -87,4 +87,17 @@ public class ResourcesManager {
         int nbpoissons = rng.nextInt(1, len + 1);
         return getResizedImageFromPackage("/poissons/poisson" + nbpoissons + ".png", xSize, ySize);
     }
+
+    /**
+     * Gets a random decor with the researched size
+     * @param xSize The researched width
+     * @param ySize The researched height
+     * @return a decor from decor.png
+     */
+    public static Image getDecor(double xSize, double ySize) {
+        var rng = new Random();
+        int len = getPackageLength("/decor", 1);
+        int nbdecors = rng.nextInt(1, len + 1);
+        return getResizedImageFromPackage("/decor/decor" + nbdecors + ".png", xSize, ySize);
+    }
 }

@@ -11,7 +11,7 @@ import static com.example.tp2.MainJavaFX.*;
 public class GameController {
     private final ArrayList<GameObject> OBJECTS = new ArrayList<>();
     private final ArrayList<GameObject> TEMP_OBJ = new ArrayList<>();
-    private final double LIMIT_LINE_X = WIDTH / 4;
+    private final double LIMIT_LINE_X = SCREEN_WIDTH / 4;
     private MainJavaFX vue;
     private Joueur joueur;
 
@@ -60,7 +60,7 @@ public class GameController {
 
         if (debugging) {
             graphicsContext.setFill(Color.RED);
-            graphicsContext.fillRect(LIMIT_LINE_X, 0, 5, HEIGHT);
+            graphicsContext.fillRect(LIMIT_LINE_X, 0, 5, SCREEN_HEIGHT);
         }
     }
 
@@ -97,6 +97,6 @@ public class GameController {
 
     public void nextLevel(GraphicsContext context) {
         context.setFill(Color.WHITE);
-        context.fillText("LEVEL " + currentLevel, WIDTH / 2, HEIGHT / 2);
+        context.fillText("LEVEL " + currentLevel, SCREEN_WIDTH / 2, SCREEN_HEIGHT / 2);
     }
 }

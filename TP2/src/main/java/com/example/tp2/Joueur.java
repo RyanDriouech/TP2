@@ -5,7 +5,7 @@ import javafx.scene.canvas.GraphicsContext;
 import javafx.scene.input.KeyCode;
 import javafx.scene.paint.Color;
 
-import static com.example.tp2.MainJavaFX.HEIGHT;
+import static com.example.tp2.MainJavaFX.SCREEN_HEIGHT;
 
 public class Joueur extends GameObject {
     private final double COOLDOWN = 0.5;
@@ -39,7 +39,7 @@ public class Joueur extends GameObject {
 
     public Joueur(GameController controller, double xLimit) {
         this.taille = new Point2D(102, 90);
-        this.position = new Point2D(0, HEIGHT / 2 - this.taille.getY() / 2);
+        this.position = new Point2D(0, SCREEN_HEIGHT / 2 - this.taille.getY() / 2);
         this.velocite = new Point2D(0, 0);
         this.VELOCITE_MAX = new Point2D(300, 300);
         this.acceleration = new Point2D(0, 0);
@@ -94,7 +94,7 @@ public class Joueur extends GameObject {
     private void adjustPosition() {
         position = new Point2D(
                 Math.clamp(this.position.getX(), 0, xLimit),
-                Math.clamp(this.position.getY(), 0, HEIGHT - this.taille.getY())
+                Math.clamp(this.position.getY(), 0, SCREEN_HEIGHT - this.taille.getY())
         );
     }
 

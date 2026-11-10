@@ -22,13 +22,14 @@ import javafx.stage.Stage;
 import java.util.Random;
 
 public class MainJavaFX extends Application {
-    public static final double WIDTH = 900, HEIGHT = 520;
+    public static final double SCREEN_WIDTH = 900, SCREEN_HEIGHT = 520;
+    public static final double LEVEL_WIDTH = SCREEN_WIDTH*8, LEVEL_HEIGHT = 520;
 
     public Pane root = new Pane();
-    public Scene scene = new Scene(root, WIDTH, HEIGHT);
-    public Canvas bgCanvas = new Canvas(WIDTH, HEIGHT);
-    public Canvas actionCanvas = new Canvas(WIDTH, HEIGHT);
-    public Canvas GUICanvas = new Canvas(WIDTH, HEIGHT);
+    public Scene scene = new Scene(root, SCREEN_WIDTH, SCREEN_HEIGHT);
+    public Canvas bgCanvas = new Canvas(SCREEN_WIDTH, SCREEN_HEIGHT);
+    public Canvas actionCanvas = new Canvas(SCREEN_WIDTH, SCREEN_HEIGHT);
+    public Canvas GUICanvas = new Canvas(SCREEN_WIDTH, SCREEN_HEIGHT);
     public GraphicsContext bgContext = bgCanvas.getGraphicsContext2D();
     public GraphicsContext actionContext = actionCanvas.getGraphicsContext2D();
     public GraphicsContext GUIContext = GUICanvas.getGraphicsContext2D();
@@ -53,7 +54,7 @@ public class MainJavaFX extends Application {
                 double deltaTemps = (now - lastTime) * 1e-9;
 
                 if (currentPlan == Type.Plan.GAMEPLAY && !paused) {
-                    actionContext.clearRect(0, 0, WIDTH, HEIGHT);
+                    actionContext.clearRect(0, 0, SCREEN_WIDTH, SCREEN_HEIGHT);
                     controller.nextTick(deltaTemps, actionContext);
                 }
 
@@ -76,13 +77,13 @@ public class MainJavaFX extends Application {
                         paused = !paused;
 
                         GUIContext.setFill(Color.color(0, 0, 0, 0.5));
-                        GUIContext.fillRect(0, 0, WIDTH, HEIGHT);
+                        GUIContext.fillRect(0, 0, SCREEN_WIDTH, SCREEN_HEIGHT);
 
                         if (!paused) {
                             root.getChildren().remove(lpaused);
                         } else {
-                            lpaused.setLayoutX((WIDTH - 225) / 2);
-                            lpaused.setLayoutY((HEIGHT - 125) / 2);
+                            lpaused.setLayoutX((SCREEN_WIDTH - 225) / 2);
+                            lpaused.setLayoutY((SCREEN_HEIGHT - 125) / 2);
                             lpaused.setFont(Font.font(64));
                             lpaused.setTextFill(Color.WHITE);
                             root.getChildren().add(lpaused);
@@ -125,12 +126,12 @@ public class MainJavaFX extends Application {
     }
 
     public void loadMainMenu() {
-        Rectangle background = new Rectangle(WIDTH, HEIGHT, Color.color((double) 42 / 255, (double) 127 / 255, 1));
+        Rectangle background = new Rectangle(SCREEN_WIDTH, SCREEN_HEIGHT, Color.color((double) 42 / 255, (double) 127 / 255, 1));
         root.getChildren().add(background);
 
         //Permet de recentrer l'accueil
         HBox hBox = new HBox();
-        hBox.setPrefSize(WIDTH, HEIGHT);
+        hBox.setPrefSize(SCREEN_WIDTH, SCREEN_HEIGHT);
         hBox.setAlignment(Pos.CENTER);
 
         VBox accueil = new VBox(10);
@@ -163,13 +164,18 @@ public class MainJavaFX extends Application {
 
         //eau
         bgContext.setFill(Color.color(0, random.nextDouble(64, 192) / 255, 1));
-        bgContext.fillRect(0, 0, WIDTH, HEIGHT);
+        bgContext.fillRect(0, 0, SCREEN_WIDTH, SCREEN_HEIGHT);
+
+        //Decor
+        for (int i = 0; i*120 < LEVEL_WIDTH; i++) {
+            bgContext.drawImage(ResourcesManager.getDecor(-1, -1), i*120, LEVEL_HEIGHT-119);
+        }
 
         loadGUI();
     }
 
     public void loadGUI() {
-        GUIContext.clearRect(0, 0, WIDTH, HEIGHT);
+        GUIContext.clearRect(0, 0, SCREEN_WIDTH, SCREEN_HEIGHT);
 
         //Health Bar
         GUIContext.setStroke(Color.WHITE);
@@ -182,12 +188,12 @@ public class MainJavaFX extends Application {
     }
 
     public void loadInfos() {
-        Rectangle background = new Rectangle(WIDTH, HEIGHT, Color.color((double) 42 / 255, (double) 127 / 255, 1));
+        Rectangle background = new Rectangle(SCREEN_WIDTH, SCREEN_HEIGHT, Color.color((double) 42 / 255, (double) 127 / 255, 1));
         root.getChildren().add(background);
 
         //Permet de recentrer l'accueil
         HBox hBox = new HBox();
-        hBox.setPrefSize(WIDTH, HEIGHT);
+        hBox.setPrefSize(SCREEN_WIDTH, SCREEN_HEIGHT);
         hBox.setAlignment(Pos.CENTER);
 
         VBox infos = new VBox(15);
@@ -210,7 +216,7 @@ public class MainJavaFX extends Application {
         Label desc = new Label("Travail remis à Nicolas Hurtubise et Raouf Babari. Graphismes adaptés de https://game-icons.net/ et de https://openclipart.org/. Développé dans le cadre du cours 420-SF3-RE - Développement d'applications dans un environnement graphique, au Collège de Bois-de-Boulogne.");
         desc.setFont(Font.font("Arial"));
         desc.setWrapText(true);
-        desc.setMaxWidth(WIDTH * 0.75);
+        desc.setMaxWidth(SCREEN_WIDTH * 0.75);
 
         Button btnRetour = new Button("Retour");
 
