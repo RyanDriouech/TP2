@@ -29,7 +29,7 @@ public class Enemy extends GameObject {
         this.velocite = new Point2D(-100,0);
         this.acceleration = new Point2D(0,0);
 
-        this.sprite = ResourcesManager.getFish(tailleY, taille.getY());
+        this.sprite = ResourcesManager.getFish(taille.getX(), tailleY);
     }
 
     public double getDAMAGE() {
