@@ -2,9 +2,12 @@ package com.example.tp2;
 
 import javafx.geometry.Point2D;
 import javafx.scene.canvas.GraphicsContext;
+import javafx.scene.image.Image;
 import javafx.scene.paint.Color;
 
 public class Projectile extends GameObject {
+    protected Image image;
+
     public Projectile(Point2D position) {
         this(position, new Point2D(20, 20));
     }
@@ -18,7 +21,7 @@ public class Projectile extends GameObject {
         this.color = Color.YELLOW;
     }
 
-    public static Projectile getProjectile(Point2D position, GAME.PROJECTILES projectileType) {
+    public static Projectile getProjectile(Point2D position, Type.Projectiles projectileType) {
         switch (projectileType) {
             case EtoileDeMer -> {
                 return new EtoileDeMer(position);

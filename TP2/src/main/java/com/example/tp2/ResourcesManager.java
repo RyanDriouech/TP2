@@ -24,7 +24,7 @@ public class ResourcesManager {
         }
     }
 
-    public static Image getImageFromPackage(String resourceName) throws NullPointerException {
+    public static Image getImageFromPackage(String resourceName) {
         try {
             InputStream inputStream = ResourcesManager.class.getResourceAsStream(resourceName);
             if (inputStream == null) {

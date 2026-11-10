@@ -12,16 +12,18 @@ public class GameController {
     private final ArrayList<GameObject> OBJECTS = new ArrayList<>();
     private final ArrayList<GameObject> TEMP_OBJ = new ArrayList<>();
     private final double LIMIT_LINE_X = WIDTH / 4;
+    private MainJavaFX vue;
     private Joueur joueur;
 
     public int currentLevel = 1;
 
-    public GAME.PROJECTILES currentProjectileType = GAME.PROJECTILES.EtoileDeMer;
+    public Type.Projectiles currentProjectileType = Type.Projectiles.EtoileDeMer;
 
     public boolean debugging = false;
 
-    public GameController() {
+    public GameController(MainJavaFX vue) {
         this.init();
+        this.vue = vue;
     }
 
     void init() {
@@ -29,6 +31,12 @@ public class GameController {
         OBJECTS.add(this.joueur);
         OBJECTS.add(new Enemy());
     }
+
+    Joueur getJoueur() {
+        return joueur;
+    }
+
+    Type.Projectiles getCurrentProjectileType() {return currentProjectileType;}
 
     void addObject(GameObject object) {
         TEMP_OBJ.add(object);
@@ -62,19 +70,28 @@ public class GameController {
             debugging = !debugging;
         }
         if (Input.isKeyPressed(KeyCode.Q)) {
-            currentProjectileType = GAME.PROJECTILES.EtoileDeMer;
+            currentProjectileType = Type.Projectiles.EtoileDeMer;
+            vue.loadGUI();
         }
         if (Input.isKeyPressed(KeyCode.F)) {//W
-            currentProjectileType = GAME.PROJECTILES.TrioHippocampes;
+            currentProjectileType = Type.Projectiles.TrioHippocampes;
+            vue.loadGUI();
         }
         if (Input.isKeyPressed(KeyCode.E)) {
-            currentProjectileType = GAME.PROJECTILES.BoiteSardines;
+            currentProjectileType = Type.Projectiles.BoiteSardines;
+            vue.loadGUI();
         }
         if (Input.isKeyPressed(KeyCode.R)) {
             joueur.setHealthPoints(100);
+            vue.loadGUI();
         }
         if (Input.isKeyPressed(KeyCode.T)) {
             currentLevel++;
+        }
+        if (Input.isKeyPressed(KeyCode.BACK_SPACE)) {
+            joueur.takeDamage(new Enemy().getDAMAGE());
+            vue.loadGUI();
+            System.out.println(joueur.getPercentageHealth());
         }
     }
 

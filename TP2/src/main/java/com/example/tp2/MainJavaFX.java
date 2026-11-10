@@ -27,12 +27,14 @@ public class MainJavaFX extends Application {
     public Scene scene = new Scene(root, WIDTH, HEIGHT);
     public Canvas bgCanvas = new Canvas(WIDTH, HEIGHT);
     public Canvas actionCanvas = new Canvas(WIDTH, HEIGHT);
+    public Canvas GUICanvas = new Canvas(WIDTH, HEIGHT);
     public GraphicsContext bgContext = bgCanvas.getGraphicsContext2D();
     public GraphicsContext actionContext = actionCanvas.getGraphicsContext2D();
+    public GraphicsContext GUIContext = GUICanvas.getGraphicsContext2D();
     public Label lpaused = new Label("PAUSED");
-    public GameController controller = new GameController();
+    public GameController controller = new GameController(this);
 
-    public GAME.PLAN currentPlan = GAME.PLAN.ACCUEIL;
+    public Type.Plan currentPlan = Type.Plan.ACCUEIL;
 
     public boolean paused = false;
 
@@ -49,7 +51,7 @@ public class MainJavaFX extends Application {
             public void handle(long now) {
                 double deltaTemps = (now - lastTime) * 1e-9;
 
-                if (currentPlan == GAME.PLAN.GAMEPLAY && !paused) {
+                if (currentPlan == Type.Plan.GAMEPLAY && !paused) {
                     actionContext.clearRect(0, 0, WIDTH, HEIGHT);
                     controller.nextTick(deltaTemps, actionContext);
                 }
@@ -62,18 +64,18 @@ public class MainJavaFX extends Application {
         scene.setOnKeyPressed(e -> {
             switch (e.getCode()) {
                 case ESCAPE -> {
-                    if (currentPlan == GAME.PLAN.ACCUEIL) {
+                    if (currentPlan == Type.Plan.ACCUEIL) {
                         Platform.exit();
                         return;
                     }
-                    loadNewScreen(GAME.PLAN.ACCUEIL);
+                    loadNewScreen(Type.Plan.ACCUEIL);
                 }
-                case ENTER -> {
-                    if (currentPlan == GAME.PLAN.GAMEPLAY) {
+                case P -> {
+                    if (currentPlan == Type.Plan.GAMEPLAY) {
                         paused = !paused;
 
-                        actionContext.setFill(Color.color(0, 0, 0, 0.5));
-                        actionContext.fillRect(0, 0, WIDTH, HEIGHT);
+                        GUIContext.setFill(Color.color(0, 0, 0, 0.5));
+                        GUIContext.fillRect(0, 0, WIDTH, HEIGHT);
 
                         if (!paused) {
                             root.getChildren().remove(lpaused);
@@ -88,7 +90,7 @@ public class MainJavaFX extends Application {
                 }
                 default -> {
                     Input.setKeyPressed(e.getCode(), true);
-                    if (currentPlan == GAME.PLAN.GAMEPLAY) {
+                    if (currentPlan == Type.Plan.GAMEPLAY) {
                         controller.inputController();
                     }
                 }
@@ -108,7 +110,7 @@ public class MainJavaFX extends Application {
     /**
      * Réintialise la fenêtre puis ajoute tous les composants du plan à la fenêtre
      */
-    public void loadNewScreen(GAME.PLAN selectedPlan) {
+    public void loadNewScreen(Type.Plan selectedPlan) {
         currentPlan = selectedPlan;
         root.getChildren().clear();
         switch (selectedPlan) {
@@ -143,8 +145,8 @@ public class MainJavaFX extends Application {
         Button btnJouer = new Button("Jouer !");
         Button btnInfos = new Button("Infos");
 
-        btnJouer.setOnAction(_ -> loadNewScreen(GAME.PLAN.GAMEPLAY));
-        btnInfos.setOnAction(_ -> loadNewScreen(GAME.PLAN.INFOS));
+        btnJouer.setOnAction(_ -> loadNewScreen(Type.Plan.GAMEPLAY));
+        btnInfos.setOnAction(_ -> loadNewScreen(Type.Plan.INFOS));
 
         buttons.getChildren().addAll(btnJouer, btnInfos);
 
@@ -156,10 +158,26 @@ public class MainJavaFX extends Application {
     public void loadGameplay() {
         root.getChildren().add(bgCanvas);
         root.getChildren().add(actionCanvas);
+        root.getChildren().add(GUICanvas);
 
+        //eau
         bgContext.setFill(Color.color(0, random.nextDouble(64, 192) / 255, 1));
         bgContext.fillRect(0, 0, WIDTH, HEIGHT);
-        //ImageView background = new ImageView(new Image(""));
+
+        loadGUI();
+    }
+
+    public void loadGUI() {
+        GUIContext.clearRect(0, 0, WIDTH, HEIGHT);
+
+        //Health Bar
+        GUIContext.setStroke(Color.WHITE);
+        GUIContext.strokeRect(20, 20, 150, 40);
+        GUIContext.setFill(Color.WHITE);
+        GUIContext.fillRect(20, 20, controller.getJoueur().getPercentageHealth()*150, 40);
+
+        //Icon Projectile
+        GUIContext.drawImage(ResourcesManager.getImageFromPackage(controller.getCurrentProjectileType().getImagePath()), 180, 20);
     }
 
     public void loadInfos() {
@@ -195,7 +213,7 @@ public class MainJavaFX extends Application {
 
         Button btnRetour = new Button("Retour");
 
-        btnRetour.setOnAction(_ -> loadNewScreen(GAME.PLAN.ACCUEIL));
+        btnRetour.setOnAction(_ -> loadNewScreen(Type.Plan.ACCUEIL));
 
         infos.getChildren().addAll(titre, poisson, nom1, nom2, desc, btnRetour);
         hBox.getChildren().add(infos);
