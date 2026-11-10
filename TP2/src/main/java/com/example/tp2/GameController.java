@@ -27,6 +27,7 @@ public class GameController {
     void init() {
         this.joueur = new Joueur(this, LIMIT_LINE_X);
         OBJECTS.add(this.joueur);
+        OBJECTS.add(new Enemy());
     }
 
     void addObject(GameObject object) {

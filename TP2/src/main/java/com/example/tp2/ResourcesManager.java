@@ -9,6 +9,7 @@ import java.net.URL;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.nio.file.Paths;
+import java.util.Random;
 
 public class ResourcesManager {
     public static int getPackageLength(String packageName, int nbError) {
@@ -33,5 +34,12 @@ public class ResourcesManager {
         } catch (Exception e) {
             return new Image("null.png");
         }
+    }
+
+    public static Image getFish() {
+        var rng = new Random();
+        int len = getPackageLength("/poissons", 1);
+        int nbpoissons = rng.nextInt(1, len + 1);
+        return getImageFromPackage("/poissons/poisson" + nbpoissons + ".png");
     }
 }

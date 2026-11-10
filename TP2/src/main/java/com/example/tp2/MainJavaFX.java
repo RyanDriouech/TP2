@@ -177,9 +177,7 @@ public class MainJavaFX extends Application {
         Label titre = new Label("Gontrand le Flétan");
         titre.setFont(Font.font("Arial", 52));
 
-        int len = ResourcesManager.getPackageLength("/poissons", 1);
-        int nbpoissons = random.nextInt(1, len + 1);
-        ImageView poisson = new ImageView(ResourcesManager.getImageFromPackage("/poissons/poisson" + nbpoissons + ".png"));
+        ImageView poisson = new ImageView(ResourcesManager.getFish());
 
         poisson.setPreserveRatio(true);
         poisson.setFitHeight(165);
