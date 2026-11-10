@@ -9,6 +9,7 @@ public abstract class GameObject {
     protected Point2D velocite;
     protected Point2D VELOCITE_MAX = new Point2D(-1, -1);
     protected Point2D acceleration;
+    protected GameController controller;
 
     protected Point2D taille;
     protected Color color;

@@ -11,15 +11,16 @@ public class Joueur extends GameObject {
     private final double COOLDOWN = 0.5;
     private final double MAX_HEALTH = 100;
     private final double ACCELERATION_RATE = 1000;
+    private final double SECONDS_OF_INVUL = 2;
 
     private double xLimit;
     private double healthPoints = 100;
     private double lifespan = 0;
     private double firedTime = 0;
-    private GameController controller;
+    private double timeSinceLastHit = 0;
 
     //booleans
-    private boolean inCooldown = false, isMoving = false, isFacingRight = true;
+    private boolean inCooldown = false, isMoving = false, isFacingRight = true, invincible = false;
 
     public void setHealthPoints(double healthPoints) {
         this.healthPoints = healthPoints;
@@ -30,7 +31,15 @@ public class Joueur extends GameObject {
     }
 
     public void takeDamage(double damage) {
-        this.healthPoints = Math.max(0, healthPoints-damage);
+        if (!invincible) {
+            timeSinceLastHit = lifespan;
+            this.healthPoints = Math.max(0, healthPoints - damage);
+            invincible = true;
+        }
+
+        if (lifespan - timeSinceLastHit > SECONDS_OF_INVUL) {
+            invincible = false;
+        }
     }
 
     public double getPercentageHealth() {

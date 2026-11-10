@@ -74,7 +74,7 @@ public class GameController {
             graphicsContext.fillRect(LIMIT_LINE_X, 0, 5, SCREEN_HEIGHT);
         }
 
-        if (time<START_LEVEL_TIME_PERIOD) {
+        if (time < START_LEVEL_TIME_PERIOD) {
             vue.loadLevel(currentLevel);
         }
     }
