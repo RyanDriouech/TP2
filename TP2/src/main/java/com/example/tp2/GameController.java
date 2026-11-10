@@ -9,6 +9,7 @@ import java.util.ArrayList;
 import static com.example.tp2.MainJavaFX.*;
 
 public class GameController {
+    private final double START_LEVEL_TIME_PERIOD = 4;
     private final ArrayList<GameObject> OBJECTS = new ArrayList<>();
     private final ArrayList<GameObject> TEMP_OBJ = new ArrayList<>();
     private final ArrayList<GameObject> TRASH_LIST = new ArrayList<>();
@@ -17,6 +18,8 @@ public class GameController {
     private Joueur joueur;
 
     public int currentLevel = 1;
+    public double time = 0;
+    //public double timeStartLevel;
 
     public Type.Projectiles currentProjectileType = Type.Projectiles.EtoileDeMer;
 
@@ -44,6 +47,7 @@ public class GameController {
     }
 
     void nextTick(double deltaTime, GraphicsContext graphicsContext) {
+        time += deltaTime;
         for (GameObject object : OBJECTS) {
             object.updatePhysics(deltaTime);
             checkCollisions(object);
@@ -68,6 +72,10 @@ public class GameController {
         if (debugging) {
             graphicsContext.setFill(Color.RED);
             graphicsContext.fillRect(LIMIT_LINE_X, 0, 5, SCREEN_HEIGHT);
+        }
+
+        if (time<START_LEVEL_TIME_PERIOD) {
+            vue.loadLevel(currentLevel);
         }
     }
 
@@ -112,10 +120,5 @@ public class GameController {
             joueur.takeDamage(25);
             System.out.println(joueur.getPercentageHealth());
         }
-    }
-
-    public void nextLevel(GraphicsContext context) {
-        context.setFill(Color.WHITE);
-        context.fillText("LEVEL " + currentLevel, SCREEN_WIDTH / 2, SCREEN_HEIGHT / 2);
     }
 }

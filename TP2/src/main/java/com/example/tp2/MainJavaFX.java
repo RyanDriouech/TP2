@@ -3,6 +3,7 @@ package com.example.tp2;
 import javafx.animation.AnimationTimer;
 import javafx.application.Application;
 import javafx.application.Platform;
+import javafx.event.ActionEvent;
 import javafx.geometry.Pos;
 import javafx.scene.Scene;
 import javafx.scene.canvas.Canvas;
@@ -120,7 +121,6 @@ public class MainJavaFX extends Application {
             case ACCUEIL -> loadMainMenu();
             case GAMEPLAY -> {
                 loadGameplay();
-                controller.nextLevel(actionContext);
             }
             case INFOS -> loadInfos();
         }
@@ -173,6 +173,12 @@ public class MainJavaFX extends Application {
         }
 
         loadGUI();
+    }
+
+    public void loadLevel(int currentLevel) {
+        actionContext.setFill(Color.WHITE);
+        actionContext.setFont(Font.font(64));
+        actionContext.fillText("LEVEL " + currentLevel, (SCREEN_WIDTH - 225) / 2, (SCREEN_HEIGHT) / 2);
     }
 
     public void loadGUI() {
