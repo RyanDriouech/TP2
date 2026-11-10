@@ -13,7 +13,17 @@ public abstract class GameObject {
     protected Point2D taille;
     protected Color color;
 
-    protected void update(double deltaTemps, GraphicsContext graphicsContext, boolean debugMode) {
+    protected void nextTick(double deltaTime, GraphicsContext gContext, boolean debugMode) {
+        updatePhysics(deltaTime);
+
+        if (debugMode) {
+            this.debugDraw(gContext);
+        } else {
+            this.draw(gContext);
+        }
+    }
+
+    protected void updatePhysics(double deltaTemps) {
         velocite = velocite.add(acceleration.multiply(deltaTemps));
 
         velocite = new Point2D(
@@ -34,12 +44,6 @@ public abstract class GameObject {
                         velocite.getY());
 
         position = position.add(velocite.multiply(deltaTemps));
-
-        if (debugMode) {
-            this.debugDraw(graphicsContext);
-        } else {
-            this.draw(graphicsContext);
-        }
     }
 
     protected abstract void draw(GraphicsContext context);

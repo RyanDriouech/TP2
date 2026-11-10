@@ -6,7 +6,6 @@ import javafx.scene.input.KeyCode;
 import javafx.scene.paint.Color;
 
 import static com.example.tp2.MainJavaFX.HEIGHT;
-import static com.example.tp2.MainJavaFX.WIDTH;
 
 public class Joueur extends GameObject {
     private final double COOLDOWN = 0.5;
@@ -38,16 +37,17 @@ public class Joueur extends GameObject {
     }
 
     @Override
-    public void update(double deltaTemps, GraphicsContext graphicsContext, boolean debugMode) {
+    public void updatePhysics(double deltaTemps) {
         lifespan += deltaTemps;
         //System.out.println(lifespan+", "+firedTime+", "+inCooldown);
 
-        mouvement(deltaTemps);
-        super.update(deltaTemps, graphicsContext, debugMode);
+        mouvement();
+        super.updatePhysics(deltaTemps);
+        adjustPosition();
         tirerBalle();
     }
 
-    private void mouvement(double deltaTemps) {
+    private void mouvement() {
         boolean haut = Input.isKeyPressed(KeyCode.W);
         boolean bas = Input.isKeyPressed(KeyCode.S);
         boolean gauche = Input.isKeyPressed(KeyCode.A);
@@ -77,7 +77,9 @@ public class Joueur extends GameObject {
         }
 
         acceleration = new Point2D(newAccelerationX, newAccelerationY);
+    }
 
+    private void adjustPosition() {
         position = new Point2D(
                 Math.clamp(this.position.getX(), 0, xLimit),
                 Math.clamp(this.position.getY(), 0, HEIGHT - this.taille.getY())
