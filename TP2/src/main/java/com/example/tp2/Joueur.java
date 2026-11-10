@@ -21,8 +21,20 @@ public class Joueur extends GameObject {
     //booleans
     private boolean inCooldown = false, isMoving = false, isMovingRight = false;
 
-    public void setHealthPoints(double newHealthPoints) {
-        this.healthPoints = Math.min(newHealthPoints, MAX_HEALTH);
+    public void setHealthPoints(double healthPoints) {
+        this.healthPoints = healthPoints;
+    }
+
+    public double getHealthPoints() {
+        return healthPoints;
+    }
+
+    public void takeDamage(double damage) {
+        this.healthPoints = Math.max(0, healthPoints-damage);
+    }
+
+    public double getPercentageHealth() {
+        return healthPoints/MAX_HEALTH;
     }
 
     public Joueur(GameController controller, double xLimit) {
