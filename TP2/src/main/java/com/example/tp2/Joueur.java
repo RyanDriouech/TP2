@@ -19,7 +19,7 @@ public class Joueur extends GameObject {
     private GameController controller;
 
     //booleans
-    private boolean inCooldown = false, isMoving = false, isMovingRight = false;
+    private boolean inCooldown = false, isMoving = false, isFacingRight = true;
 
     public void setHealthPoints(double healthPoints) {
         this.healthPoints = healthPoints;
@@ -76,12 +76,12 @@ public class Joueur extends GameObject {
         }
 
         isMoving = true;
-        isMovingRight = false;
 
         if (gauche) {
+            isFacingRight = false;
             newAccelerationX = -ACCELERATION_RATE;
         } else if (droite) {
-            isMovingRight = true;
+            isFacingRight = true;
             newAccelerationX = ACCELERATION_RATE;
         } else { //Pas de flèche appuyée
             isMoving = false;
@@ -122,12 +122,14 @@ public class Joueur extends GameObject {
     public void draw(GraphicsContext context) {
         String URL;
 
-        if (isMoving && isMovingRight) {
+        if (isMoving && isFacingRight) {
             URL = "/gontrand/gontrand-avant.png";
         } else if (isMoving) {
             URL = "/gontrand/gontrand-arriere.png";
-        } else {
+        } else if (isFacingRight) {
             URL = "/gontrand/gontrand.png";
+        } else {
+            URL = "/gontrand/gontrand-flotter-arriere.png";
         }
 
         context.drawImage(ResourcesManager.getImageFromPackage((URL)), position.getX(), position.getY());
