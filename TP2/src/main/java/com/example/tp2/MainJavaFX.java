@@ -122,6 +122,7 @@ public class MainJavaFX extends Application {
     public void loadNewScreen(Type.Plan selectedPlan) {
         currentPlan = selectedPlan;
         root.getChildren().clear();
+        camera.getChildren().clear();
         switch (selectedPlan) {
             case ACCUEIL -> loadMainMenu();
             case GAMEPLAY -> {

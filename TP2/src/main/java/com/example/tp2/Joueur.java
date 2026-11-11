@@ -13,7 +13,6 @@ public class Joueur extends GameObject {
     private final double ACCELERATION_RATE = 1000;
     private final double SECONDS_OF_INVUL = 2;
 
-    private double xLimit;
     private double healthPoints = 100;
     private double lifespan = 0;
     private double firedTime = 0;
@@ -48,16 +47,20 @@ public class Joueur extends GameObject {
         return healthPoints/MAX_HEALTH;
     }
 
-    public Joueur(GameController controller, double xLimit) {
+    public void reset() {
+        position = new Point2D(0, SCREEN_HEIGHT / 2 - this.taille.getY() / 2);
+        velocite = new Point2D(VELOCITE_MAX.getX(), 0);
+    }
+
+    public Joueur(GameController controller) {
         this.taille = new Point2D(102, 90);
         this.position = new Point2D(0, SCREEN_HEIGHT / 2 - this.taille.getY() / 2);
-        this.velocite = new Point2D(0, 0);
         this.VELOCITE_MAX = new Point2D(300, 300);
+        this.velocite = new Point2D(VELOCITE_MAX.getX(), 0);
         this.acceleration = new Point2D(0, 0);
         this.color = Color.RED;
         this.controller = controller;
         this.camera = controller.getCamera();
-        this.xLimit = xLimit;
     }
 
     @Override
@@ -104,7 +107,12 @@ public class Joueur extends GameObject {
     }
 
     private void adjustPosition() {
-        double dx = position.getX()-camera.getX()-xLimit < 0 ? 0 : position.getX()-camera.getX()-xLimit;
+        if (position.getX() > camera.getX()+MainJavaFX.SCREEN_WIDTH-taille.getX()) {
+            controller.nextLevel();
+        }
+        position = new Point2D(Math.clamp(position.getX(), camera.getX(), camera.getX()+MainJavaFX.SCREEN_WIDTH-taille.getX()),
+                Math.clamp(position.getY(), camera.getY(), camera.getY()+ SCREEN_HEIGHT-taille.getY()));
+        double dx = position.getX()-camera.getX()-GameController.LIMIT_LINE_X < 0 ? 0 : position.getX()-camera.getX()-GameController.LIMIT_LINE_X;
         camera.adjustPositionX(dx);
         //System.out.println(dx);
         //position = new Point2D(

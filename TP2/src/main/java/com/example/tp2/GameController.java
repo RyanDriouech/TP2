@@ -1,5 +1,6 @@
 package com.example.tp2;
 
+import javafx.geometry.Point2D;
 import javafx.scene.canvas.GraphicsContext;
 import javafx.scene.input.KeyCode;
 import javafx.scene.paint.Color;
@@ -9,7 +10,7 @@ import java.util.ArrayList;
 import static com.example.tp2.MainJavaFX.*;
 
 public class GameController {
-    private final double LIMIT_LINE_X = SCREEN_WIDTH / 4;
+    public static final double LIMIT_LINE_X = SCREEN_WIDTH / 4;
     private final double START_LEVEL_TIME_PERIOD = 4;
     private final ArrayList<GameObject> OBJECTS = new ArrayList<>();
     private final ArrayList<GameObject> TEMP_OBJ = new ArrayList<>();
@@ -32,8 +33,8 @@ public class GameController {
     }
 
     void init() {
-        this.camera = new Camera(this, LIMIT_LINE_X);
-        this.joueur = new Joueur(this, LIMIT_LINE_X);
+        this.camera = new Camera(this);
+        this.joueur = new Joueur(this);
         OBJECTS.add(this.joueur);
         OBJECTS.add(new Enemy(currentLevel));
     }
@@ -54,6 +55,14 @@ public class GameController {
 
     void refreshCamera() {
         vue.refreshCamera(camera.getX(), camera.getY());
+    }
+
+    void nextLevel() {
+        camera.reset();
+        joueur.reset();
+        time = 0;
+        currentLevel++;
+        vue.loadNewScreen(Type.Plan.GAMEPLAY);
     }
 
     void nextTick(double deltaTime, GraphicsContext graphicsContext) {
@@ -124,7 +133,11 @@ public class GameController {
             joueur.setHealthPoints(100);
         }
         if (Input.isKeyPressed(KeyCode.T)) {
-            currentLevel++;
+            nextLevel();
+        }
+        if (Input.isKeyPressed(KeyCode.Y)) {
+            camera.adjustPositionX(6000-camera.getX());
+            joueur.position = new Point2D(6000, 250);
         }
         if (Input.isKeyPressed(KeyCode.BACK_SPACE)) {
             joueur.takeDamage(25);

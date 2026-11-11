@@ -4,7 +4,6 @@ import javafx.geometry.Point2D;
 
 public class Camera {
     private Point2D position = new Point2D(0, 0);
-    private double xLimit;
     private GameController controller;
 
     public double getX() {
@@ -15,9 +14,12 @@ public class Camera {
         return position.getY();
     }
 
-    public Camera(GameController controller, double xLimit) {
+    public void reset() {
+        position = new Point2D(0, 0);
+    }
+
+    public Camera(GameController controller) {
         this.controller = controller;
-        this.xLimit = xLimit;
     }
 
     public void adjustPositionX(double x) {
