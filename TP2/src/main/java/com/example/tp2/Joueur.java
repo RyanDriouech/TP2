@@ -124,21 +124,29 @@ public class Joueur extends GameObject {
     private void tirerBalle() {
         boolean space = Input.isKeyPressed(KeyCode.SPACE);
 
-        if (space && !inCooldown) {
-            controller.addObject(Projectile.getProjectile
-                    (new Point2D(
-                                    position.getX() + taille.getX(),
-                                    position.getY() + taille.getY() / 2.0
-                            ),
-                            controller.currentProjectileType)
-            );
-            firedTime = lifespan;
-            inCooldown = true;
-        }
-
         if (lifespan - firedTime > COOLDOWN) {
             inCooldown = false;
         }
+
+        if (!space || inCooldown) return;
+
+        var projectileSpawn = new Point2D(
+                position.getX() + taille.getX(),
+                position.getY() + taille.getY() / 2.0
+        );
+
+        Projectile projectile;
+        switch (controller.currentProjectileType) {
+            case EtoileDeMer -> projectile = new EtoileDeMer(projectileSpawn);
+            case TrioHippocampes -> projectile = new TrioHippocampes(projectileSpawn);
+            case BoiteSardines -> projectile = new BoiteSardines(projectileSpawn);
+            default -> projectile = new Projectile(projectileSpawn, "null");
+        }
+
+        controller.addObject(projectile);
+
+        firedTime = lifespan;
+        inCooldown = true;
     }
 
     @Override
