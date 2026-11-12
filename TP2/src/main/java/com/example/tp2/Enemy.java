@@ -7,7 +7,6 @@ import javafx.scene.image.Image;
 import java.util.Random;
 
 public class Enemy extends GameObject {
-    Image sprite;
     private final double MIN_HEIGHT = 50, MAX_HEIGHT = 120;
     private final double WIDTH_TO_HEIGHT_RATIO = 120.0 / 104;
     private final double DAMAGE = 25;
@@ -33,15 +32,10 @@ public class Enemy extends GameObject {
 
         this.acceleration = new Point2D(-500,0);
 
-        this.sprite = ResourcesManager.getFish(taille.getX(), tailleY);
+        this.image = ResourcesManager.getFish(taille.getX(), tailleY);
     }
 
     public double getDAMAGE() {
         return this.DAMAGE;
-    }
-
-    @Override
-    public void draw(GraphicsContext context) {
-        context.drawImage(sprite, position.getX(), position.getY());
     }
 }

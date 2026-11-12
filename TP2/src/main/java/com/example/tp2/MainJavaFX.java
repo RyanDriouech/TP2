@@ -125,9 +125,7 @@ public class MainJavaFX extends Application {
         camera.getChildren().clear();
         switch (selectedPlan) {
             case ACCUEIL -> loadMainMenu();
-            case GAMEPLAY -> {
-                loadGameplay();
-            }
+            case GAMEPLAY -> loadGameplay();
             case INFOS -> loadInfos();
         }
     }
@@ -198,7 +196,7 @@ public class MainJavaFX extends Application {
         GUIContext.fillRect(20, 20, controller.getJoueur().getPercentageHealth()*150, 40);
 
         //Icon Projectile
-        GUIContext.drawImage(ResourcesManager.getImageFromPackage(controller.getCurrentProjectileType().getImagePath()), 180, 20);
+        GUIContext.drawImage(ResourcesManager.getImageFromPackage(controller.currentProjectileType.getImagePath()), 180, 20);
     }
 
     public void loadInfos() {

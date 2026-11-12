@@ -2,6 +2,7 @@ package com.example.tp2;
 
 import javafx.geometry.Point2D;
 import javafx.scene.canvas.GraphicsContext;
+import javafx.scene.image.Image;
 import javafx.scene.paint.Color;
 
 public abstract class GameObject {
@@ -10,6 +11,7 @@ public abstract class GameObject {
     protected Point2D VELOCITE_MAX = new Point2D(-1, -1);
     protected Point2D acceleration;
     protected GameController controller;
+    protected Image image;
     protected Camera camera;
 
     protected Point2D taille;
@@ -47,7 +49,9 @@ public abstract class GameObject {
         );
     }
 
-    protected abstract void draw(GraphicsContext context);
+    protected void draw(GraphicsContext context) {
+        context.drawImage(image, position.getX(), position.getY());
+    }
 
     protected void debugDraw(GraphicsContext context) {
         this.draw(context);

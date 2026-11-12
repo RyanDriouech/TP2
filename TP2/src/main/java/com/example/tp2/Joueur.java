@@ -163,6 +163,7 @@ public class Joueur extends GameObject {
             URL = "/gontrand/gontrand-flotter-arriere.png";
         }
 
-        context.drawImage(ResourcesManager.getImageFromPackage((URL)), position.getX(), position.getY());
+        this.image = ResourcesManager.getImageFromPackage(URL);
+        super.draw(context);
     }
 }

@@ -6,6 +6,7 @@ import javafx.scene.input.KeyCode;
 import javafx.scene.paint.Color;
 
 import java.util.ArrayList;
+import java.util.Random;
 
 import static com.example.tp2.MainJavaFX.*;
 
@@ -18,6 +19,8 @@ public class GameController {
     private MainJavaFX vue;
     private Camera camera;
     private Joueur joueur;
+    private double lastEnemySpawn = 0;
+    private double enemyCooldown;
 
     public int currentLevel = 1;
     public double time = 0;
@@ -35,8 +38,8 @@ public class GameController {
     void init() {
         this.camera = new Camera(this);
         this.joueur = new Joueur(this);
+        updateSpawnCooldown();
         OBJECTS.add(this.joueur);
-        OBJECTS.add(new Enemy(currentLevel));
     }
 
     Camera getCamera() {
@@ -46,8 +49,6 @@ public class GameController {
     Joueur getJoueur() {
         return joueur;
     }
-
-    Type.Projectiles getCurrentProjectileType() {return currentProjectileType;}
 
     void addObject(GameObject object) {
         TEMP_OBJ.add(object);
@@ -62,7 +63,12 @@ public class GameController {
         joueur.reset();
         time = 0;
         currentLevel++;
+        updateSpawnCooldown();
         vue.loadNewScreen(Type.Plan.GAMEPLAY);
+    }
+
+    private void updateSpawnCooldown() {
+        enemyCooldown = 0.75 + 1 / Math.sqrt(currentLevel);
     }
 
     void nextTick(double deltaTime, GraphicsContext graphicsContext) {
@@ -70,6 +76,7 @@ public class GameController {
         for (GameObject object : OBJECTS) {
             object.updatePhysics(deltaTime);
             checkCollisions(object);
+            flagForDespawn(object);
 
             if (debugging) {
                 object.debugDraw(graphicsContext);
@@ -77,6 +84,8 @@ public class GameController {
                 object.draw(graphicsContext);
             }
         }
+
+        if (time > START_LEVEL_TIME_PERIOD && time > lastEnemySpawn) spawnEnemies();
 
         if (!TEMP_OBJ.isEmpty()) {
             OBJECTS.addAll(TEMP_OBJ);
@@ -90,7 +99,7 @@ public class GameController {
 
         if (debugging) {
             graphicsContext.setFill(Color.RED);
-            graphicsContext.fillRect(LIMIT_LINE_X, 0, 5, SCREEN_HEIGHT);
+            graphicsContext.fillRect(LIMIT_LINE_X + camera.getX(), 0, 5, SCREEN_HEIGHT);
         }
 
         if (time < START_LEVEL_TIME_PERIOD) {
@@ -116,6 +125,24 @@ public class GameController {
         }
     }
 
+    private void flagForDespawn(GameObject object) {
+        if (
+                object.position.getX() + object.taille.getX() < camera.getX() ||
+                object.position.getX() > camera.getX() + SCREEN_WIDTH
+        ) {
+            TRASH_LIST.add(object);
+        }
+    }
+
+    private void spawnEnemies() {
+        var rng = new Random();
+        var numEnemies = rng.nextInt(6);
+
+        for (int i = 0; i < numEnemies; i++) {
+            addObject(new Enemy(currentLevel));
+        }
+    }
+
     public void inputController() {
         if (Input.isKeyPressed(KeyCode.X)) {//D
             debugging = !debugging;
@@ -136,7 +163,7 @@ public class GameController {
             nextLevel();
         }
         if (Input.isKeyPressed(KeyCode.Y)) {
-            camera.adjustPositionX(6000-camera.getX());
+            camera.adjustPositionX(6000 - camera.getX());
             joueur.position = new Point2D(6000, 250);
         }
         if (Input.isKeyPressed(KeyCode.BACK_SPACE)) {
