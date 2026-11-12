@@ -11,7 +11,7 @@ public class Enemy extends GameObject {
     private final double WIDTH_TO_HEIGHT_RATIO = 120.0 / 104;
     private final double DAMAGE = 25;
 
-    public Enemy(double levelNumber) {
+    public Enemy(double levelNumber, double cameraPositionX) {
         var rng = new Random();
 
         var tailleY =  rng.nextDouble(MIN_HEIGHT, MAX_HEIGHT);
@@ -21,7 +21,7 @@ public class Enemy extends GameObject {
         );
 
         this.position = new Point2D(
-                MainJavaFX.SCREEN_WIDTH - 10,
+                MainJavaFX.SCREEN_WIDTH - 10 + cameraPositionX,
                 rng.nextDouble(MainJavaFX.SCREEN_HEIGHT / 5, MainJavaFX.SCREEN_HEIGHT * 4 / 5)
         );
 

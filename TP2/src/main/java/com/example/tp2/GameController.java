@@ -85,7 +85,10 @@ public class GameController {
             }
         }
 
-        if (time > START_LEVEL_TIME_PERIOD && time > lastEnemySpawn) spawnEnemies();
+        if (time > START_LEVEL_TIME_PERIOD && time > lastEnemySpawn + enemyCooldown) {
+            spawnEnemies();
+            lastEnemySpawn = time;
+        }
 
         if (!TEMP_OBJ.isEmpty()) {
             OBJECTS.addAll(TEMP_OBJ);
@@ -139,7 +142,7 @@ public class GameController {
         var numEnemies = rng.nextInt(6);
 
         for (int i = 0; i < numEnemies; i++) {
-            addObject(new Enemy(currentLevel));
+            addObject(new Enemy(currentLevel, camera.getX()));
         }
     }
 
