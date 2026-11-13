@@ -53,7 +53,7 @@ public class Joueur extends GameObject {
     public Joueur(GameController controller) {
         this.taille = new Point2D(102, 90);
         this.position = new Point2D(0, SCREEN_HEIGHT / 2 - this.taille.getY() / 2);
-        this.VELOCITE_MAX = 800;
+        this.VELOCITE_MAX = 400;
         this.velocite = new Point2D(VELOCITE_MAX, 0);
         this.acceleration = new Point2D(0, 0);
         this.color = Color.RED;

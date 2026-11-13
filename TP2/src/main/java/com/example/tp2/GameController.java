@@ -92,7 +92,7 @@ public class GameController {
     public void reset(int level) {
         camera.reset();
         joueur.reset();
-        baril.reset();
+        baril.init();
         time = 0;
         lastEnemySpawn = 0;
         currentLevel = level;
@@ -182,22 +182,21 @@ public class GameController {
 
     public void checkCollisions(GameObject object) {
         for (GameObject otherObject : OBJECTS) {
-            if (object != otherObject) {
-                boolean isColliding = object.checkCollisions(otherObject);
-                if (isColliding) {
-                    if (object instanceof Enemy enemy) {
-                        if (otherObject instanceof Projectile) {
-                            ENEMIES.remove(enemy);
-                            TRASH_LIST.add(enemy);
-                        } else if (otherObject instanceof Joueur) {
-                            joueur.takeDamage(enemy.getDAMAGE());
-                        }
-                    } else if (object instanceof Joueur joueur) {
-                        if (otherObject instanceof Baril baril) {
-                            currentProjectileType.getNewRandomProjectile();
-                        }
-                    }
+            if (object == otherObject) {continue;}
+
+            if (!object.checkCollisions(otherObject)) {continue;}
+
+            if (object instanceof Enemy enemy) {
+                if (otherObject instanceof Projectile) {
+                    ENEMIES.remove(enemy);
+                    TRASH_LIST.add(enemy);
+                } else if (otherObject instanceof Joueur) {
+                    joueur.takeDamage(enemy.getDAMAGE());
                 }
+            }
+
+            if (object instanceof Joueur && otherObject instanceof Baril baril) {
+                currentProjectileType = baril.getNewProjectile(currentProjectileType);
             }
         }
     }
