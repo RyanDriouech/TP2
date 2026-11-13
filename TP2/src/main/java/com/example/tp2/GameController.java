@@ -83,6 +83,7 @@ public class GameController {
 
             if (debugging) {
                 object.debugDraw(graphicsContext);
+                vue.debugDraw();
             } else {
                 object.draw(graphicsContext);
             }
@@ -117,11 +118,6 @@ public class GameController {
                     );
                 }
             }
-        }
-
-        if (debugging) {
-            graphicsContext.setFill(Color.RED);
-            graphicsContext.fillRect(LIMIT_LINE_X + camera.getX(), 0, 5, SCREEN_HEIGHT);
         }
 
         if (time < START_LEVEL_TIME_PERIOD) {

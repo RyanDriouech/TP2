@@ -21,6 +21,8 @@ import javafx.stage.Stage;
 
 import java.util.Random;
 
+import static com.example.tp2.GameController.LIMIT_LINE_X;
+
 public class MainJavaFX extends Application {
     public static final double SCREEN_WIDTH = 900, SCREEN_HEIGHT = 520;
     public static final double LEVEL_WIDTH = SCREEN_WIDTH*8, LEVEL_HEIGHT = 520;
@@ -56,8 +58,8 @@ public class MainJavaFX extends Application {
 
                 if (currentPlan == Type.Plan.GAMEPLAY && !paused) {
                     actionContext.clearRect(0, 0, LEVEL_WIDTH, LEVEL_HEIGHT);
-                    controller.nextTick(deltaTemps, actionContext);
                     loadGUI();
+                    controller.nextTick(deltaTemps, actionContext);
                 }
 
                 lastTime = now;
@@ -181,9 +183,14 @@ public class MainJavaFX extends Application {
     }
 
     public void loadLevel(int currentLevel) {
-        actionContext.setFill(Color.WHITE);
-        actionContext.setFont(Font.font(64));
-        actionContext.fillText("LEVEL " + currentLevel, (SCREEN_WIDTH - 225) / 2, (SCREEN_HEIGHT) / 2);
+        GUIContext.setFill(Color.WHITE);
+        GUIContext.setFont(Font.font(64));
+        GUIContext.fillText("LEVEL " + currentLevel, (SCREEN_WIDTH - 225) / 2, (SCREEN_HEIGHT) / 2);
+    }
+
+    public void debugDraw() {
+        GUIContext.setFill(Color.RED);
+        GUIContext.fillRect(LIMIT_LINE_X, 0, 5, SCREEN_HEIGHT);
     }
 
     public void loadGUI() {
