@@ -1,9 +1,12 @@
 package com.example.tp2;
 
+import com.example.tp2.GameObjects.Enemy;
+import com.example.tp2.GameObjects.GameObject;
+import com.example.tp2.GameObjects.Joueur;
+import com.example.tp2.GameObjects.Projectile;
 import javafx.geometry.Point2D;
 import javafx.scene.canvas.GraphicsContext;
 import javafx.scene.input.KeyCode;
-import javafx.scene.paint.Color;
 
 import java.util.ArrayList;
 import java.util.Random;
@@ -24,10 +27,10 @@ public class GameController {
     private double enemyCooldown;
 
     public int currentLevel = 1;
-    public double time = 0;
+    private double time = 0;
     //public double timeStartLevel;
 
-    public Type.Projectiles currentProjectileType = Type.Projectiles.EtoileDeMer;
+    private Type.Projectiles currentProjectileType = Type.Projectiles.EtoileDeMer;
 
     private boolean debugging = false;
     private boolean showingForces = false;
@@ -37,30 +40,34 @@ public class GameController {
         this.vue = vue;
     }
 
-    void init() {
+    public void init() {
         this.camera = new Camera(this);
         this.joueur = new Joueur(this);
         updateSpawnCooldown();
         OBJECTS.add(this.joueur);
     }
 
-    Camera getCamera() {
+    public Camera getCamera() {
         return camera;
     }
 
-    Joueur getJoueur() {
+    public Joueur getJoueur() {
         return joueur;
     }
 
-    void addObject(GameObject object) {
+    public Type.Projectiles getCurrentProjectileType() {
+        return currentProjectileType;
+    }
+
+    public void addObject(GameObject object) {
         TEMP_OBJ.add(object);
     }
 
-    void refreshCamera() {
+    public void refreshCamera() {
         vue.refreshCamera(camera.getX(), camera.getY());
     }
 
-    void nextLevel() {
+    public void nextLevel() {
         camera.reset();
         joueur.reset();
         time = 0;
@@ -74,7 +81,7 @@ public class GameController {
         enemyCooldown = 0.75 + 1 / Math.sqrt(currentLevel);
     }
 
-    void nextTick(double deltaTime, GraphicsContext graphicsContext) {
+    public void nextTick(double deltaTime, GraphicsContext graphicsContext) {
         time += deltaTime;
         for (GameObject object : OBJECTS) {
             object.updatePhysics(deltaTime);
@@ -149,7 +156,7 @@ public class GameController {
         Point2D res = new Point2D(0,0);
 
         for (Enemy enemy : ENEMIES) {
-            var enemyPos = enemy.position.add(enemy.taille.multiply(0.5));
+            var enemyPos = enemy.getPosition().add(enemy.getTaille().multiply(0.5));
             var charge = enemy.getCHARGE();
             var difference = objectPos.subtract(enemyPos);
             var dist = Math.max(difference.magnitude(), 1) * 10000;
@@ -164,8 +171,8 @@ public class GameController {
 
     private void flagForDespawn(GameObject object) {
         if (
-                object.position.getX() + object.taille.getX() < camera.getX() ||
-                object.position.getX() > camera.getX() + SCREEN_WIDTH
+                object.getPosition().getX() + object.getTaille().getX() < camera.getX() ||
+                object.getPosition().getX() > camera.getX() + SCREEN_WIDTH
         ) {
             TRASH_LIST.add(object);
             if (object instanceof Enemy enemy) {
@@ -204,10 +211,10 @@ public class GameController {
         if (Input.isKeyPressed(KeyCode.T)) {
             nextLevel();
         }
-        if (Input.isKeyPressed(KeyCode.Y)) {
-            camera.adjustPositionX(6000 - camera.getX());
-            joueur.position = new Point2D(6000, 250);
-        }
+        //if (Input.isKeyPressed(KeyCode.Y)) {
+        //    camera.adjustPositionX(6000 - camera.getX());
+        //    joueur.position = new Point2D(6000, 250);
+        //}
         if (Input.isKeyPressed(KeyCode.BACK_SPACE)) {
             joueur.takeDamage(25);
             System.out.println(joueur.getPercentageHealth());

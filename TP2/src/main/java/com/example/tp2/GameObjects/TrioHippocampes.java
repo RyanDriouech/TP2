@@ -1,7 +1,7 @@
-package com.example.tp2;
+package com.example.tp2.GameObjects;
 
+import com.example.tp2.GameController;
 import javafx.geometry.Point2D;
-import javafx.scene.paint.Color;
 
 import java.util.Random;
 

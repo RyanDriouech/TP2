@@ -1,8 +1,8 @@
-package com.example.tp2;
+package com.example.tp2.GameObjects;
 
+import com.example.tp2.MainJavaFX;
+import com.example.tp2.ResourcesManager;
 import javafx.geometry.Point2D;
-import javafx.scene.canvas.GraphicsContext;
-import javafx.scene.image.Image;
 
 import java.util.Random;
 

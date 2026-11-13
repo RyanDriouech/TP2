@@ -1,7 +1,7 @@
-package com.example.tp2;
+package com.example.tp2.GameObjects;
 
+import com.example.tp2.GameController;
 import javafx.geometry.Point2D;
-import javafx.scene.paint.Color;
 
 public class BoiteSardines extends Projectile {
     private final double CHARGE = 900;
@@ -19,7 +19,7 @@ public class BoiteSardines extends Projectile {
     }
 
     @Override
-    protected void updatePhysics(double deltaTemps) {
+    public void updatePhysics(double deltaTemps) {
         var elecField = controller.getElectricalField(position);
         acceleration = elecField.multiply(CHARGE);
         super.updatePhysics(deltaTemps);

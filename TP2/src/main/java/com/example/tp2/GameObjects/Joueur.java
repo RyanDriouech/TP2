@@ -1,5 +1,6 @@
-package com.example.tp2;
+package com.example.tp2.GameObjects;
 
+import com.example.tp2.*;
 import javafx.geometry.Point2D;
 import javafx.scene.canvas.GraphicsContext;
 import javafx.scene.input.KeyCode;
@@ -145,7 +146,7 @@ public class Joueur extends GameObject {
         );
 
         Projectile projectile;
-        switch (controller.currentProjectileType) {
+        switch (controller.getCurrentProjectileType()) {
             case EtoileDeMer -> projectile = new EtoileDeMer(projectileSpawn);
             case TrioHippocampes -> projectile = new TrioHippocampes(projectileSpawn, controller);
             case BoiteSardines -> projectile = new BoiteSardines(projectileSpawn, controller);
