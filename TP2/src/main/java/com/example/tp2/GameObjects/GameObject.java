@@ -23,6 +23,10 @@ public abstract class GameObject {
         return position;
     }
 
+    public void setPosition(Point2D pos) {
+        position = pos;
+    }
+
     public Point2D getTaille() {
         return taille;
     }

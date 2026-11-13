@@ -127,7 +127,10 @@ public class MainJavaFX extends Application {
         camera.getChildren().clear();
         switch (selectedPlan) {
             case ACCUEIL -> loadMainMenu();
-            case GAMEPLAY -> loadGameplay();
+            case GAMEPLAY -> {
+                loadGameplay();
+                controller.reset(1);
+            }
             case INFOS -> loadInfos();
         }
     }
@@ -165,6 +168,8 @@ public class MainJavaFX extends Application {
     }
 
     public void loadGameplay() {
+        root.getChildren().clear();
+        camera.getChildren().clear();
         camera.getChildren().add(bgCanvas);
         camera.getChildren().add(actionCanvas);
         root.getChildren().add(camera);
@@ -244,5 +249,11 @@ public class MainJavaFX extends Application {
         infos.getChildren().addAll(titre, poisson, nom1, nom2, desc, btnRetour);
         hBox.getChildren().add(infos);
         root.getChildren().add(hBox);
+    }
+
+    public void loadGameOver() {
+        GUIContext.setFill(Color.RED);
+        GUIContext.setFont(Font.font(64));
+        GUIContext.fillText("FIN DE PARTIE", (SCREEN_WIDTH - 225) / 2, (SCREEN_HEIGHT) / 2);
     }
 }

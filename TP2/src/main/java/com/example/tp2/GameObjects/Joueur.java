@@ -38,6 +38,10 @@ public class Joueur extends GameObject {
             this.healthPoints = Math.max(0, healthPoints - damage);
             invincible = true;
         }
+
+        if (healthPoints <= 0) {
+            controller.sendGameOver();
+        }
     }
 
     public void reset() {

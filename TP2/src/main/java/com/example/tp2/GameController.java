@@ -34,6 +34,7 @@ public class GameController {
 
     private boolean debugging = false;
     private boolean showingForces = false;
+    private boolean gameOver = false;
 
     public GameController(MainJavaFX vue) {
         this.init();
@@ -67,14 +68,19 @@ public class GameController {
         vue.refreshCamera(camera.getX(), camera.getY());
     }
 
-    public void nextLevel() {
+    public void reset(int level) {
         camera.reset();
         joueur.reset();
         time = 0;
         lastEnemySpawn = 0;
-        currentLevel++;
+        currentLevel = level;
+    }
+
+    public void nextLevel() {
+        reset(currentLevel+1);
         updateSpawnCooldown();
-        vue.loadNewScreen(Type.Plan.GAMEPLAY);
+        //vue.loadNewScreen(Type.Plan.GAMEPLAY);
+        vue.loadGameplay();
     }
 
     private void updateSpawnCooldown() {
@@ -90,10 +96,17 @@ public class GameController {
 
             if (debugging) {
                 object.debugDraw(graphicsContext);
-                vue.debugDraw();
             } else {
                 object.draw(graphicsContext);
             }
+        }
+
+        if (debugging) {
+            vue.debugDraw();
+        }
+
+        if (gameOver) {
+            vue.loadGameOver();
         }
 
         if (time > START_LEVEL_TIME_PERIOD && time > lastEnemySpawn + enemyCooldown) {
@@ -192,6 +205,10 @@ public class GameController {
         }
     }
 
+    public void sendGameOver() {
+
+    }
+
     public void inputController() {
         if (Input.isKeyPressed(KeyCode.X)) {//D
             debugging = !debugging;
@@ -211,10 +228,10 @@ public class GameController {
         if (Input.isKeyPressed(KeyCode.T)) {
             nextLevel();
         }
-        //if (Input.isKeyPressed(KeyCode.Y)) {
-        //    camera.adjustPositionX(6000 - camera.getX());
-        //    joueur.position = new Point2D(6000, 250);
-        //}
+        if (Input.isKeyPressed(KeyCode.Y)) {
+            camera.adjustPositionX(6000 - camera.getX());
+            joueur.setPosition(new Point2D(6000, 250));
+        }
         if (Input.isKeyPressed(KeyCode.BACK_SPACE)) {
             joueur.takeDamage(25);
             System.out.println(joueur.getPercentageHealth());
