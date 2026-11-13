@@ -82,7 +82,7 @@ public class Joueur extends GameObject {
         } else if (bas) {
             newAccelerationY = ACCELERATION_RATE;
         } else { //Pas de flèche appuyée
-            newAccelerationY = -ACCELERATION_RATE * 0.5 * Math.signum(velocite.getY());
+            newAccelerationY = -ACCELERATION_RATE * Math.signum(velocite.getY()) * velocite.magnitude() / VELOCITE_MAX;
         }
 
         isMoving = true;
@@ -95,7 +95,7 @@ public class Joueur extends GameObject {
             newAccelerationX = ACCELERATION_RATE;
         } else { //Pas de flèche appuyée
             isMoving = false;
-            newAccelerationX = -ACCELERATION_RATE * 0.5 * Math.signum(velocite.getX());
+            newAccelerationX = -ACCELERATION_RATE * Math.signum(velocite.getX()) * velocite.magnitude() / VELOCITE_MAX;
         }
 
         acceleration = new Point2D(newAccelerationX, newAccelerationY);
