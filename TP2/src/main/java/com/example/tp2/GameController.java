@@ -122,7 +122,7 @@ public class GameController {
 
             if (otherObject instanceof Projectile) {
                 TRASH_LIST.add(object);
-            } else {
+            } else if (otherObject instanceof Joueur) {
                 joueur.takeDamage(((Enemy) object).getDAMAGE());
             }
         }

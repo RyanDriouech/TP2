@@ -44,7 +44,7 @@ public class Joueur extends GameObject {
     }
 
     public double getPercentageHealth() {
-        return healthPoints/MAX_HEALTH;
+        return healthPoints / MAX_HEALTH;
     }
 
     public void reset() {
@@ -107,12 +107,26 @@ public class Joueur extends GameObject {
     }
 
     private void adjustPosition() {
-        if (position.getX() > camera.getX()+MainJavaFX.SCREEN_WIDTH-taille.getX()) {
+        if (position.getX() > camera.getX() + MainJavaFX.SCREEN_WIDTH - taille.getX()) {
             controller.nextLevel();
         }
-        position = new Point2D(Math.clamp(position.getX(), camera.getX(), camera.getX()+MainJavaFX.SCREEN_WIDTH-taille.getX()),
-                Math.clamp(position.getY(), camera.getY(), camera.getY()+ SCREEN_HEIGHT-taille.getY()));
-        double dx = position.getX()-camera.getX()-GameController.LIMIT_LINE_X < 0 ? 0 : position.getX()-camera.getX()-GameController.LIMIT_LINE_X;
+
+        position = new Point2D(
+                Math.clamp(
+                        position.getX(),
+                        camera.getX(),
+                        camera.getX() + MainJavaFX.SCREEN_WIDTH - taille.getX()
+                ),
+                Math.clamp(
+                        position.getY(),
+                        camera.getY(),
+                        camera.getY() + SCREEN_HEIGHT - taille.getY()
+                )
+        );
+        double dx = position.getX() - camera.getX() - GameController.LIMIT_LINE_X < 0 ?
+                0 :
+                position.getX() - camera.getX() - GameController.LIMIT_LINE_X;
+
         camera.adjustPositionX(dx);
         //System.out.println(dx);
         //position = new Point2D(
