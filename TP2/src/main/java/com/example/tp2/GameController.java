@@ -16,6 +16,7 @@ public class GameController {
     private final ArrayList<GameObject> OBJECTS = new ArrayList<>();
     private final ArrayList<GameObject> TEMP_OBJ = new ArrayList<>();
     private final ArrayList<GameObject> TRASH_LIST = new ArrayList<>();
+    private final ArrayList<Enemy> ENEMIES = new ArrayList<>();
     private MainJavaFX vue;
     private Camera camera;
     private Joueur joueur;
@@ -112,7 +113,7 @@ public class GameController {
     }
 
     public void checkCollisions(GameObject object) {
-        if (!(object instanceof Enemy)) return;
+        if (!(object instanceof Enemy enemy)) return;
 
         for (GameObject otherObject : OBJECTS) {
             if (object == otherObject) continue;
@@ -122,11 +123,29 @@ public class GameController {
             if (!isColliding) continue;
 
             if (otherObject instanceof Projectile) {
-                TRASH_LIST.add(object);
+                ENEMIES.remove(enemy);
             } else if (otherObject instanceof Joueur) {
-                joueur.takeDamage(((Enemy) object).getDAMAGE());
+                joueur.takeDamage(enemy.getDAMAGE());
             }
         }
+    }
+
+    public Point2D getElectricalField(Point2D objectPos) {
+        var coulombConst = 9E9;
+        Point2D res = new Point2D(0,0);
+
+        for (Enemy enemy : ENEMIES) {
+            var enemyPos = enemy.position;
+            var charge = enemy.getCHARGE();
+            var difference = objectPos.subtract(enemyPos);
+            var dist = Math.max(difference.magnitude(), 1);
+
+            var moduleField = coulombConst * charge / Math.pow(dist, 2);
+            var electricalField = difference.normalize().multiply(moduleField);
+            res = new Point2D(res.getX() + electricalField.getX(), res.getY() + electricalField.getY());
+        }
+
+        return res;
     }
 
     private void flagForDespawn(GameObject object) {
@@ -135,6 +154,9 @@ public class GameController {
                 object.position.getX() > camera.getX() + SCREEN_WIDTH
         ) {
             TRASH_LIST.add(object);
+            if (object instanceof Enemy enemy) {
+                ENEMIES.remove(enemy);
+            }
         }
     }
 
@@ -143,7 +165,9 @@ public class GameController {
         var numEnemies = rng.nextInt(1,6);
 
         for (int i = 0; i < numEnemies; i++) {
-            addObject(new Enemy(currentLevel, camera.getX()));
+            var enemy = new Enemy(currentLevel, camera.getX());
+            addObject(enemy);
+            ENEMIES.add(enemy);
         }
     }
 

@@ -10,6 +10,7 @@ public class Enemy extends GameObject {
     private final double MIN_HEIGHT = 50, MAX_HEIGHT = 120;
     private final double WIDTH_TO_HEIGHT_RATIO = 120.0 / 104;
     private final double DAMAGE = 25;
+    private final double CHARGE = -900;
 
     public Enemy(double levelNumber, double cameraPositionX) {
         var rng = new Random();
@@ -37,5 +38,9 @@ public class Enemy extends GameObject {
 
     public double getDAMAGE() {
         return this.DAMAGE;
+    }
+
+    public double getCHARGE() {
+        return this.CHARGE;
     }
 }

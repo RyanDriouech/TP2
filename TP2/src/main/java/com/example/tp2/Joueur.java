@@ -153,7 +153,7 @@ public class Joueur extends GameObject {
         switch (controller.currentProjectileType) {
             case EtoileDeMer -> projectile = new EtoileDeMer(projectileSpawn);
             case TrioHippocampes -> projectile = new TrioHippocampes(projectileSpawn, controller);
-            case BoiteSardines -> projectile = new BoiteSardines(projectileSpawn);
+            case BoiteSardines -> projectile = new BoiteSardines(projectileSpawn, controller);
             default -> projectile = new Projectile(projectileSpawn, "null");
         }
 
