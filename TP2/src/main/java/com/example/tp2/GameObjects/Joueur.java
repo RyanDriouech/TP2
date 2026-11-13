@@ -150,9 +150,7 @@ public class Joueur extends GameObject {
                 position.getY() + taille.getY() / 2.0
         );
 
-    Projectile projectile = Type.Projectiles.getProjectile(controller.getCurrentProjectileType(), projectileSpawn, controller);
-
-        controller.addObject(projectile);
+        controller.spawnProjectile(projectileSpawn);
 
         firedTime = lifespan;
         inCooldown = true;

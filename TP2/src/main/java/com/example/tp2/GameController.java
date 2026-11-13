@@ -231,6 +231,10 @@ public class GameController {
         }
     }
 
+    public void spawnProjectile(Point2D projectileSpawn) {
+        addObject(Type.Projectiles.getProjectile(currentProjectileType, projectileSpawn, this));
+    }
+
     private void spawnEnemies() {
         var rng = new Random();
         var numEnemies = rng.nextInt(1,6);
