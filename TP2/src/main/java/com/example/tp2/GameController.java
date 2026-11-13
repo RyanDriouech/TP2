@@ -153,10 +153,10 @@ public class GameController {
         Point2D res = new Point2D(0,0);
 
         for (Enemy enemy : ENEMIES) {
-            var enemyPos = enemy.position;
+            var enemyPos = enemy.position.add(enemy.taille.multiply(0.5));
             var charge = enemy.getCHARGE();
             var difference = objectPos.subtract(enemyPos);
-            var dist = Math.max(difference.magnitude(), 1);
+            var dist = Math.max(difference.magnitude(), 1) * 10000;
 
             var moduleField = coulombConst * charge / Math.pow(dist, 2);
             var electricalField = difference.normalize().multiply(moduleField);

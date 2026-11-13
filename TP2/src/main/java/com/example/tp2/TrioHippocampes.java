@@ -30,7 +30,7 @@ public class TrioHippocampes extends Projectile {
     }
 
     @Override
-    protected double updateY(double deltaTime) {
+    protected double updateYPos(double deltaTime) {
         this.lifespan += deltaTime;
         return this.amplitude * Math.sin(2 * Math.PI * this.lifespan / this.period) + this.initialY;
     }

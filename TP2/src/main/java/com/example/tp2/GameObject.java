@@ -8,7 +8,7 @@ import javafx.scene.paint.Color;
 public abstract class GameObject {
     protected Point2D position;
     protected Point2D velocite;
-    protected Point2D VELOCITE_MAX = new Point2D(-1, -1);
+    protected double VELOCITE_MAX = -1;
     protected Point2D acceleration;
     protected GameController controller;
     protected Image image;
@@ -20,40 +20,43 @@ public abstract class GameObject {
     protected void updatePhysics(double deltaTemps) {
         this.velocite = velocite.add(acceleration.multiply(deltaTemps));
 
-        var newXPos = updateX(deltaTemps);
-        var newYPos = updateY(deltaTemps);
+        var velocityDirection = this.velocite.normalize();
+        if (VELOCITE_MAX != 1 && this instanceof Joueur) {
+            var clampedVelocity = Math.clamp(velocite.magnitude(), 0, VELOCITE_MAX);
+            this.velocite = velocityDirection.multiply(clampedVelocity);
+        }
+
+        var newXPos = updateXPos(deltaTemps);
+        var newYPos = updateYPos(deltaTemps);
 
         this.position = new Point2D(newXPos, newYPos);
     }
 
-    protected double updateX(double deltaTime) {
-        var updatedXVelocity = VELOCITE_MAX.getX() != -1 ?
+    protected double updateXPos(double deltaTime) {
+        var updatedXVelocity = VELOCITE_MAX != -1 ?
                 Math.clamp(
                         velocite.getX(),
-                        -VELOCITE_MAX.getX(),
-                        VELOCITE_MAX.getX()
+                        -VELOCITE_MAX,
+                        VELOCITE_MAX
                 ) :
                 velocite.getX();
 
         velocite = new Point2D(updatedXVelocity, velocite.getY());
 
-        if (this instanceof Projectile) {
-            System.out.println(this.velocite.getX());
-        }
-
         return position.getX() + updatedXVelocity * deltaTime;
     }
 
-    protected double updateY(double deltaTime) {
-        var updatedYVelocity = VELOCITE_MAX.getY() != -1 ?
+    protected double updateYPos(double deltaTime) {
+        var updatedYVelocity = VELOCITE_MAX != -1 ?
                 Math.clamp(
                         velocite.getY(),
-                        -VELOCITE_MAX.getY(),
-                        VELOCITE_MAX.getY()
+                        -VELOCITE_MAX,
+                        VELOCITE_MAX
                 ) :
                 velocite.getY();
 
         velocite = new Point2D(velocite.getX(), updatedYVelocity);
+
         return position.getY() + updatedYVelocity * deltaTime;
     }
 
