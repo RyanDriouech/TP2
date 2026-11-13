@@ -181,23 +181,21 @@ public class GameController {
     }
 
     public void checkCollisions(GameObject object) {
-        if (object instanceof Enemy enemy) {
-            I_let_Oliver_name_that_cuz_I_need_to_take_the_bus(object, enemy);
-        } else if (object instanceof Joueur joueur) {
-            I_let_Oliver_name_that_cuz_I_need_to_take_the_bus(object, joueur);
-        }
-    }
-
-    private void I_let_Oliver_name_that_cuz_I_need_to_take_the_bus(GameObject object, Enemy enemy) {
         for (GameObject otherObject : OBJECTS) {
             if (object != otherObject) {
                 boolean isColliding = object.checkCollisions(otherObject);
                 if (isColliding) {
-                    if (otherObject instanceof Projectile) {
-                        ENEMIES.remove(enemy);
-                        TRASH_LIST.add(enemy);
-                    } else if (otherObject instanceof Joueur) {
-                        joueur.takeDamage(enemy.getDAMAGE());
+                    if (object instanceof Enemy enemy) {
+                        if (otherObject instanceof Projectile) {
+                            ENEMIES.remove(enemy);
+                            TRASH_LIST.add(enemy);
+                        } else if (otherObject instanceof Joueur) {
+                            joueur.takeDamage(enemy.getDAMAGE());
+                        }
+                    } else if (object instanceof Joueur joueur) {
+                        if (otherObject instanceof Baril baril) {
+                            currentProjectileType.getNewRandomProjectile();
+                        }
                     }
                 }
             }
