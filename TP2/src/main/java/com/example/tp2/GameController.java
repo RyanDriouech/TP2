@@ -14,7 +14,7 @@ import java.util.Random;
 import static com.example.tp2.MainJavaFX.*;
 
 public class GameController {
-    public static final double LIMIT_LINE_X = SCREEN_WIDTH / 4;
+    public static final double LIMIT_LINE_X = SCREEN_WIDTH / 5;
     private final double START_LEVEL_TIME_PERIOD = 4;
     private final double END_LEVEL_TIME_PERIOD = 3;
     private final ArrayList<GameObject> OBJECTS = new ArrayList<>();
@@ -49,6 +49,26 @@ public class GameController {
         OBJECTS.add(this.joueur);
     }
 
+    public int getNbFish () {
+        int nbPoissons = 0;
+        for (GameObject object : OBJECTS) {
+            if (object instanceof Enemy) {
+                nbPoissons++;
+            }
+        }
+        return nbPoissons;
+    }
+
+    public int getNbProjectiles () {
+        int nbProjectiles = 0;
+        for (GameObject object : OBJECTS) {
+            if (object instanceof Projectile) {
+                nbProjectiles++;
+            }
+        }
+        return nbProjectiles;
+    }
+
     public Camera getCamera() {
         return camera;
     }
@@ -77,6 +97,7 @@ public class GameController {
         currentLevel = level;
         if (level == 1) {
             gameOver = false;
+            joueur.setHealthPoints(joueur.MAX_HEALTH);
         }
     }
 
@@ -233,7 +254,7 @@ public class GameController {
             currentProjectileType = Type.Projectiles.BoiteSardines;
         }
         if (Input.isKeyPressed(KeyCode.R)) {
-            joueur.setHealthPoints(100);
+            joueur.setHealthPoints(joueur.MAX_HEALTH);
         }
         if (Input.isKeyPressed(KeyCode.T)) {
             nextLevel();

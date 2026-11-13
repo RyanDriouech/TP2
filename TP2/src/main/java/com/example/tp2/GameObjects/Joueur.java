@@ -10,7 +10,7 @@ import static com.example.tp2.MainJavaFX.SCREEN_HEIGHT;
 
 public class Joueur extends GameObject {
     private final double COOLDOWN = 0.5;
-    private final double MAX_HEALTH = 100;
+    public final double MAX_HEALTH = 100;
     private final double ACCELERATION_RATE = 1000;
     private final double SECONDS_OF_INVUL = 2;
 
@@ -47,6 +47,7 @@ public class Joueur extends GameObject {
     public void reset() {
         position = new Point2D(0, SCREEN_HEIGHT / 2 - this.taille.getY() / 2);
         velocite = new Point2D(VELOCITE_MAX, 0);
+        invincible = false;
     }
 
     public Joueur(GameController controller) {
@@ -145,7 +146,7 @@ public class Joueur extends GameObject {
         if (!space || inCooldown) return;
 
         Point2D projectileSpawn = new Point2D(
-                position.getX() + taille.getX(),
+                position.getX() + taille.getX() / 2.0,
                 position.getY() + taille.getY() / 2.0
         );
 

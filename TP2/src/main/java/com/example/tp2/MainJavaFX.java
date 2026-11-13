@@ -176,12 +176,14 @@ public class MainJavaFX extends Application {
         root.getChildren().add(GUICanvas);
 
         //eau
-        bgContext.setFill(Color.color(0, random.nextDouble(64, 192) / 255, 1));
+        bgContext.setFill(Color.hsb(random.nextInt(190, 270), 0.84, 1));
         bgContext.fillRect(0, 0, LEVEL_WIDTH, LEVEL_HEIGHT);
 
         //Decor
+        int spacing = 0;
         for (int i = 0; i*120 < LEVEL_WIDTH; i++) {
-            bgContext.drawImage(ResourcesManager.getDecor(-1, -1), i*120, LEVEL_HEIGHT-119);
+            bgContext.drawImage(ResourcesManager.getDecor(-1, -1), 80*i+spacing, LEVEL_HEIGHT-119+10);
+            spacing += random.nextInt(50, 100);
         }
 
         loadGUI();
@@ -247,7 +249,7 @@ public class MainJavaFX extends Application {
     }
 
     public void loadGameOver() {
-        GUIContext.setFill(Color.RED);
+        GUIContext.setFill(Color.DARKRED);
         GUIContext.setFont(Font.font(64));
         GUIContext.fillText("FIN DE PARTIE", (SCREEN_WIDTH - 416) / 2, (SCREEN_HEIGHT) / 2);
     }
@@ -255,5 +257,10 @@ public class MainJavaFX extends Application {
     public void debugDraw() {
         GUIContext.setFill(Color.RED);
         GUIContext.fillRect(LIMIT_LINE_X, 0, 5, SCREEN_HEIGHT);
+        GUIContext.setFill(Color.WHITE);
+        GUIContext.setFont(Font.font(12));
+        GUIContext.fillText("NB Poissons: "+controller.getNbFish(), 20, 80);
+        GUIContext.fillText("NB Projectiles:  "+controller.getNbProjectiles(), 20, 100);
+        GUIContext.fillText("Position Gontrand: "+(controller.getJoueur().getPosition().getX()*100/LEVEL_WIDTH)+"%", 20, 120);
     }
 }
