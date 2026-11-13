@@ -1,9 +1,6 @@
 package com.example.tp2;
 
-import com.example.tp2.GameObjects.Enemy;
-import com.example.tp2.GameObjects.GameObject;
-import com.example.tp2.GameObjects.Joueur;
-import com.example.tp2.GameObjects.Projectile;
+import com.example.tp2.GameObjects.*;
 import javafx.geometry.Point2D;
 import javafx.scene.canvas.GraphicsContext;
 import javafx.scene.input.KeyCode;
@@ -24,6 +21,7 @@ public class GameController {
     private MainJavaFX vue;
     private Camera camera;
     private Joueur joueur;
+    private Baril baril;
     private double lastEnemySpawn = 0;
     private double enemyCooldown;
 
@@ -45,8 +43,10 @@ public class GameController {
     public void init() {
         this.camera = new Camera(this);
         this.joueur = new Joueur(this);
+        this.baril = new Baril();
         updateSpawnCooldown();
         OBJECTS.add(this.joueur);
+        OBJECTS.add(this.baril);
     }
 
     public int getNbFish () {
@@ -92,6 +92,7 @@ public class GameController {
     public void reset(int level) {
         camera.reset();
         joueur.reset();
+        baril.reset();
         time = 0;
         lastEnemySpawn = 0;
         currentLevel = level;
@@ -104,6 +105,7 @@ public class GameController {
     public void nextLevel() {
         reset(currentLevel+1);
         updateSpawnCooldown();
+        System.out.println("x : "+this.baril.getPosition().getX()+", y : "+this.baril.getPosition().getY());
         //vue.loadNewScreen(Type.Plan.GAMEPLAY);
         vue.loadGameplay();
     }
@@ -115,9 +117,13 @@ public class GameController {
     public void nextTick(double deltaTime, GraphicsContext graphicsContext) {
         time += deltaTime;
         for (GameObject object : OBJECTS) {
-            object.updatePhysics(deltaTime);
-            checkCollisions(object);
-            flagForDespawn(object);
+            if (!(object instanceof Baril)) {
+                object.updatePhysics(deltaTime);
+                checkCollisions(object);
+                flagForDespawn(object);
+            } else {
+                object.updatePhysics(time);
+            }
 
             if (debugging) {
                 object.debugDraw(graphicsContext);
@@ -125,6 +131,7 @@ public class GameController {
                 object.draw(graphicsContext);
             }
         }
+        //System.out.println(OBJECTS.contains(this.baril));
 
         if (debugging) {
             vue.debugDraw();
@@ -174,20 +181,25 @@ public class GameController {
     }
 
     public void checkCollisions(GameObject object) {
-        if (!(object instanceof Enemy enemy)) return;
+        if (object instanceof Enemy enemy) {
+            I_let_Oliver_name_that_cuz_I_need_to_take_the_bus(object, enemy);
+        } else if (object instanceof Joueur joueur) {
+            I_let_Oliver_name_that_cuz_I_need_to_take_the_bus(object, joueur);
+        }
+    }
 
+    private void I_let_Oliver_name_that_cuz_I_need_to_take_the_bus(GameObject object, Enemy enemy) {
         for (GameObject otherObject : OBJECTS) {
-            if (object == otherObject) continue;
-
-            var isColliding = object.checkCollisions(otherObject);
-
-            if (!isColliding) continue;
-
-            if (otherObject instanceof Projectile) {
-                ENEMIES.remove(enemy);
-                TRASH_LIST.add(enemy);
-            } else if (otherObject instanceof Joueur) {
-                joueur.takeDamage(enemy.getDAMAGE());
+            if (object != otherObject) {
+                boolean isColliding = object.checkCollisions(otherObject);
+                if (isColliding) {
+                    if (otherObject instanceof Projectile) {
+                        ENEMIES.remove(enemy);
+                        TRASH_LIST.add(enemy);
+                    } else if (otherObject instanceof Joueur) {
+                        joueur.takeDamage(enemy.getDAMAGE());
+                    }
+                }
             }
         }
     }
