@@ -62,6 +62,7 @@ public class GameController {
         camera.reset();
         joueur.reset();
         time = 0;
+        lastEnemySpawn = 0;
         currentLevel++;
         updateSpawnCooldown();
         vue.loadNewScreen(Type.Plan.GAMEPLAY);
@@ -139,7 +140,7 @@ public class GameController {
 
     private void spawnEnemies() {
         var rng = new Random();
-        var numEnemies = rng.nextInt(6);
+        var numEnemies = rng.nextInt(1,6);
 
         for (int i = 0; i < numEnemies; i++) {
             addObject(new Enemy(currentLevel, camera.getX()));

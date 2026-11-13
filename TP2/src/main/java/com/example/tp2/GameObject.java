@@ -18,34 +18,51 @@ public abstract class GameObject {
     protected Color color;
 
     protected void updatePhysics(double deltaTemps) {
-        velocite = velocite.add(acceleration.multiply(deltaTemps));
+        this.velocite = velocite.add(acceleration.multiply(deltaTemps));
 
-        velocite = new Point2D(
-                VELOCITE_MAX.getX() != -1 ?
-                        Math.clamp(
-                                velocite.getX(),
-                                -VELOCITE_MAX.getX(),
-                                VELOCITE_MAX.getX()
-                        ) :
+        var newXvel = updateX(deltaTemps);
+        var newYvel = updateY(deltaTemps);
+
+        this.position = new Point2D(newXvel, newYvel);
+    }
+
+    protected double updateX(double deltaTime) {
+        var updatedXVelocity = VELOCITE_MAX.getX() != -1 ?
+                Math.clamp(
                         velocite.getX(),
+                        -VELOCITE_MAX.getX(),
+                        VELOCITE_MAX.getX()
+                ) :
+                velocite.getX();
 
-                VELOCITE_MAX.getY() != -1 ?
-                        Math.clamp(
-                                velocite.getY(),
-                                -VELOCITE_MAX.getY(),
-                                VELOCITE_MAX.getY()
-                        ) :
-                        velocite.getY());
+        velocite = new Point2D(updatedXVelocity, velocite.getY());
 
-        position = position.add(velocite.multiply(deltaTemps));
+        if (this instanceof Projectile) {
+            System.out.println(this.velocite.getX());
+        }
+
+        return position.getX() + updatedXVelocity * deltaTime;
+    }
+
+    protected double updateY(double deltaTime) {
+        var updatedYVelocity = VELOCITE_MAX.getY() != -1 ?
+                Math.clamp(
+                        velocite.getY(),
+                        -VELOCITE_MAX.getY(),
+                        VELOCITE_MAX.getY()
+                ) :
+                velocite.getY();
+
+        velocite = new Point2D(velocite.getX(), updatedYVelocity);
+        return position.getY() + updatedYVelocity * deltaTime;
     }
 
     protected boolean checkCollisions(GameObject otherObject) {
         return (
                 this.position.getX() + this.taille.getX() >= otherObject.position.getX() &&
-                this.position.getX() <= otherObject.position.getX() + otherObject.taille.getX() &&
-                this.position.getY() + this.taille.getY() >= otherObject.position.getY() &&
-                this.position.getY() <= otherObject.position.getY() + otherObject.taille.getY()
+                        this.position.getX() <= otherObject.position.getX() + otherObject.taille.getX() &&
+                        this.position.getY() + this.taille.getY() >= otherObject.position.getY() &&
+                        this.position.getY() <= otherObject.position.getY() + otherObject.taille.getY()
         );
     }
 

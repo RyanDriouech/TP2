@@ -13,10 +13,18 @@ public enum Type {
         public String getImagePath() {
             String imagePath = "/projectiles";
             switch (this) {
-                case EtoileDeMer -> {return imagePath+"/etoile.png";}
-                case TrioHippocampes -> {return imagePath+"/hippocampe.png";}
-                case BoiteSardines -> {return imagePath+"/sardines.png";}
-                default -> {return "null.png";}
+                case EtoileDeMer -> {
+                    return imagePath + "/etoile.png";
+                }
+                case TrioHippocampes -> {
+                    return imagePath + "/hippocampe.png";
+                }
+                case BoiteSardines -> {
+                    return imagePath + "/sardines.png";
+                }
+                default -> {
+                    return "null.png";
+                }
             }
         }
     }

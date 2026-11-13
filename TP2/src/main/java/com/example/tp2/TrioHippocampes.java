@@ -3,8 +3,41 @@ package com.example.tp2;
 import javafx.geometry.Point2D;
 import javafx.scene.paint.Color;
 
+import java.util.Random;
+
 public class TrioHippocampes extends Projectile {
+    private double amplitude;
+    private double initialY;
+    private double period;
+    private double lifespan;
+
+    public TrioHippocampes(Point2D position, GameController controller) {
+        this(position);
+        triplicate(controller);
+    }
+
     public TrioHippocampes(Point2D position) {
         super(position, "hippocampe.png");
+        this.velocite = new Point2D(500, 0);
+
+        Random rng = new Random();
+        this.amplitude = rng.nextInt(30, 61);
+        boolean positive = rng.nextBoolean();
+        this.amplitude = positive ? this.amplitude : -this.amplitude;
+
+        this.period = rng.nextDouble(1, 3);
+        this.initialY = position.getY();
+    }
+
+    @Override
+    protected double updateY(double deltaTime) {
+        this.lifespan += deltaTime;
+        return this.amplitude * Math.sin(2 * Math.PI * this.lifespan / this.period) + this.initialY;
+    }
+
+    private void triplicate(GameController controller) {
+        for (int i = 0; i < 2; i++) {
+            controller.addObject(new TrioHippocampes(position));
+        }
     }
 }
