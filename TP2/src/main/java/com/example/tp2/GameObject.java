@@ -20,10 +20,10 @@ public abstract class GameObject {
     protected void updatePhysics(double deltaTemps) {
         this.velocite = velocite.add(acceleration.multiply(deltaTemps));
 
-        var newXvel = updateX(deltaTemps);
-        var newYvel = updateY(deltaTemps);
+        var newXPos = updateX(deltaTemps);
+        var newYPos = updateY(deltaTemps);
 
-        this.position = new Point2D(newXvel, newYvel);
+        this.position = new Point2D(newXPos, newYPos);
     }
 
     protected double updateX(double deltaTime) {
