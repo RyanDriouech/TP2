@@ -20,44 +20,27 @@ public abstract class GameObject {
     protected void updatePhysics(double deltaTemps) {
         this.velocite = velocite.add(acceleration.multiply(deltaTemps));
 
-        var velocityDirection = this.velocite.normalize();
-        if (VELOCITE_MAX != 1 && this instanceof Joueur) {
-            var clampedVelocity = Math.clamp(velocite.magnitude(), 0, VELOCITE_MAX);
-            this.velocite = velocityDirection.multiply(clampedVelocity);
-        }
-
+        updateVelocity();
         var newXPos = updateXPos(deltaTemps);
         var newYPos = updateYPos(deltaTemps);
 
         this.position = new Point2D(newXPos, newYPos);
     }
 
+    protected void updateVelocity() {
+        if (VELOCITE_MAX != -1) {
+            var velocityDirection = this.velocite.normalize();
+            var clampedVelocity = Math.clamp(velocite.magnitude(), 0, VELOCITE_MAX);
+            this.velocite = velocityDirection.multiply(clampedVelocity);
+        }
+    }
+
     protected double updateXPos(double deltaTime) {
-        var updatedXVelocity = VELOCITE_MAX != -1 ?
-                Math.clamp(
-                        velocite.getX(),
-                        -VELOCITE_MAX,
-                        VELOCITE_MAX
-                ) :
-                velocite.getX();
-
-        velocite = new Point2D(updatedXVelocity, velocite.getY());
-
-        return position.getX() + updatedXVelocity * deltaTime;
+        return position.getX() + velocite.getX() * deltaTime;
     }
 
     protected double updateYPos(double deltaTime) {
-        var updatedYVelocity = VELOCITE_MAX != -1 ?
-                Math.clamp(
-                        velocite.getY(),
-                        -VELOCITE_MAX,
-                        VELOCITE_MAX
-                ) :
-                velocite.getY();
-
-        velocite = new Point2D(velocite.getX(), updatedYVelocity);
-
-        return position.getY() + updatedYVelocity * deltaTime;
+        return position.getY() + velocite.getY() * deltaTime;
     }
 
     protected boolean checkCollisions(GameObject otherObject) {

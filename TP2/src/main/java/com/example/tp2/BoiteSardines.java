@@ -22,7 +22,6 @@ public class BoiteSardines extends Projectile {
     protected void updatePhysics(double deltaTemps) {
         var elecField = controller.getElectricalField(position);
         acceleration = elecField.multiply(CHARGE);
-        System.out.println(acceleration);
         super.updatePhysics(deltaTemps);
     }
 }
