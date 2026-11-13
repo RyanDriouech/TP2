@@ -27,8 +27,8 @@ public class Joueur extends GameObject {
         this.healthPoints = healthPoints;
     }
 
-    public double getHealthPoints() {
-        return healthPoints;
+    public double getPercentageHealth() {
+        return healthPoints / MAX_HEALTH;
     }
 
     public void takeDamage(double damage) {
@@ -37,14 +37,6 @@ public class Joueur extends GameObject {
             this.healthPoints = Math.max(0, healthPoints - damage);
             invincible = true;
         }
-
-        if (lifespan - timeSinceLastHit > SECONDS_OF_INVUL) {
-            invincible = false;
-        }
-    }
-
-    public double getPercentageHealth() {
-        return healthPoints / MAX_HEALTH;
     }
 
     public void reset() {
@@ -72,6 +64,9 @@ public class Joueur extends GameObject {
         super.updatePhysics(deltaTemps);
         adjustPosition();
         tirerBalle();
+        if (lifespan - timeSinceLastHit > SECONDS_OF_INVUL) {
+            invincible = false;
+        }
     }
 
     private void mouvement() {
@@ -167,14 +162,22 @@ public class Joueur extends GameObject {
     public void draw(GraphicsContext context) {
         String URL;
 
-        if (isMoving && isFacingRight) {
-            URL = "/gontrand/gontrand-avant.png";
-        } else if (isMoving) {
-            URL = "/gontrand/gontrand-arriere.png";
-        } else if (isFacingRight) {
-            URL = "/gontrand/gontrand.png";
+        if (!invincible) {
+            if (isMoving && isFacingRight) {
+                URL = "/gontrand/gontrand-avant.png";
+            } else if (isMoving) {
+                URL = "/gontrand/gontrand-arriere.png";
+            } else if (isFacingRight) {
+                URL = "/gontrand/gontrand.png";
+            } else {
+                URL = "/gontrand/gontrand-flotter-arriere.png";
+            }
         } else {
-            URL = "/gontrand/gontrand-flotter-arriere.png";
+            if (isFacingRight) {
+                URL = "/gontrand/gontrand-outch.png";
+            } else {
+                URL = "/gontrand/gontrand-outch-arriere.png";
+            }
         }
 
         this.image = ResourcesManager.getImageFromPackage(URL);

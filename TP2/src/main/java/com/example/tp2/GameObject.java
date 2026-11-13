@@ -60,9 +60,9 @@ public abstract class GameObject {
     protected boolean checkCollisions(GameObject otherObject) {
         return (
                 this.position.getX() + this.taille.getX() >= otherObject.position.getX() &&
-                        this.position.getX() <= otherObject.position.getX() + otherObject.taille.getX() &&
-                        this.position.getY() + this.taille.getY() >= otherObject.position.getY() &&
-                        this.position.getY() <= otherObject.position.getY() + otherObject.taille.getY()
+                this.position.getX() <= otherObject.position.getX() + otherObject.taille.getX() &&
+                this.position.getY() + this.taille.getY() >= otherObject.position.getY() &&
+                this.position.getY() <= otherObject.position.getY() + otherObject.taille.getY()
         );
     }
 

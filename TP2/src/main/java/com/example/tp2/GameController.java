@@ -29,7 +29,8 @@ public class GameController {
 
     public Type.Projectiles currentProjectileType = Type.Projectiles.EtoileDeMer;
 
-    public boolean debugging = false;
+    private boolean debugging = false;
+    private boolean showingForces = false;
 
     public GameController(MainJavaFX vue) {
         this.init();
@@ -100,6 +101,22 @@ public class GameController {
         if (!TRASH_LIST.isEmpty()) {
             OBJECTS.removeAll(TRASH_LIST);
             TRASH_LIST.clear();
+        }
+
+        if (showingForces) {
+            for (double x = 0; x < LEVEL_WIDTH; x += 50) {
+                for (double y = 0; y < LEVEL_HEIGHT; y += 50) {
+                    var positionMonde = new Point2D(x, y);
+                    //var positionEcran = // calculez ça selon votre objet Camera
+                    // TODO: Seulement faire ça si la position (x, y) est visible dans l'écran
+                    Point2D force = getElectricalField(positionMonde);
+                    UtilitairesDessins.dessinerVecteurForce(
+                            positionMonde,
+                            force,
+                            graphicsContext
+                    );
+                }
+            }
         }
 
         if (debugging) {
@@ -179,7 +196,7 @@ public class GameController {
         if (Input.isKeyPressed(KeyCode.Q)) {
             currentProjectileType = Type.Projectiles.EtoileDeMer;
         }
-        if (Input.isKeyPressed(KeyCode.F)) {//W
+        if (Input.isKeyPressed(KeyCode.G)) {//W
             currentProjectileType = Type.Projectiles.TrioHippocampes;
         }
         if (Input.isKeyPressed(KeyCode.E)) {
@@ -198,6 +215,9 @@ public class GameController {
         if (Input.isKeyPressed(KeyCode.BACK_SPACE)) {
             joueur.takeDamage(25);
             System.out.println(joueur.getPercentageHealth());
+        }
+        if (Input.isKeyPressed(KeyCode.F)) {
+            showingForces = !showingForces;
         }
     }
 }

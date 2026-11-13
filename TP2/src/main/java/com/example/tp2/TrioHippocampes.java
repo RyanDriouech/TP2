@@ -35,6 +35,9 @@ public class TrioHippocampes extends Projectile {
         return this.amplitude * Math.sin(2 * Math.PI * this.lifespan / this.period) + this.initialY;
     }
 
+    /**
+     * add the two other hippocampes to objects of the game
+     */
     private void triplicate(GameController controller) {
         for (int i = 0; i < 2; i++) {
             controller.addObject(new TrioHippocampes(position));
