@@ -77,6 +77,10 @@ public class GameController {
         return joueur;
     }
 
+    public Baril getBaril() {
+        return baril;
+    }
+
     public Type.Projectiles getCurrentProjectileType() {
         return currentProjectileType;
     }
@@ -192,9 +196,12 @@ public class GameController {
                         } else if (otherObject instanceof Joueur) {
                             joueur.takeDamage(enemy.getDAMAGE());
                         }
-                    } else if (object instanceof Joueur joueur) {
-                        if (otherObject instanceof Baril baril) {
-                            currentProjectileType.getNewRandomProjectile();
+                    } else if (object instanceof Joueur) {
+                        if (otherObject instanceof Baril) {
+                            if (!baril.estOuvert()) {
+                                baril.ouvrir();
+                                currentProjectileType = Type.Projectiles.getNewRandomProjectile(currentProjectileType);
+                            }
                         }
                     }
                 }

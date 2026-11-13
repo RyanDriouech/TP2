@@ -6,6 +6,8 @@ import com.example.tp2.GameObjects.Projectile;
 import com.example.tp2.GameObjects.TrioHippocampes;
 import javafx.geometry.Point2D;
 
+import java.util.Random;
+
 public enum Type {
     ;
 
@@ -41,6 +43,22 @@ public enum Type {
                     return new Projectile(position, "null");
                 }
             }
+        }
+
+        public static Projectiles getNewRandomProjectile(Projectiles projectile) {
+            Random random = new Random();
+            Projectiles[] projectiles = Projectiles.values();
+            int index = 0;
+            for (int i = 0; i < projectiles.length; i++) {
+                if (projectiles[i].equals(projectile)) {
+                    index = i;
+                }
+            }
+            int newIndex = random.nextInt(projectiles.length-1);
+            if (newIndex >= index) {
+                newIndex++;
+            }
+            return projectiles[newIndex];
         }
     }
 }

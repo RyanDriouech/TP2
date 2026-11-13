@@ -13,9 +13,21 @@ import static com.example.tp2.MainJavaFX.*;
 public class Baril extends GameObject {
     private static final double periode = 3;
     private Random random = new Random();
+    private boolean estOuvert = false;
+
+    public boolean estOuvert() {
+        return estOuvert;
+    }
+
+    public void ouvrir() {
+        estOuvert = true;
+        this.image = new Image("baril-ouvert.png");
+    }
 
     public void reset() {
         position = new Point2D(LEVEL_WIDTH*(random.nextDouble(1, 4) / 5), 0);
+        estOuvert = false;
+        this.image = new Image("baril.png");
     }
 
     public Baril() {
