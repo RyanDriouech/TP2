@@ -16,6 +16,7 @@ import static com.example.tp2.MainJavaFX.*;
 public class GameController {
     public static final double LIMIT_LINE_X = SCREEN_WIDTH / 4;
     private final double START_LEVEL_TIME_PERIOD = 4;
+    private final double END_LEVEL_TIME_PERIOD = 3;
     private final ArrayList<GameObject> OBJECTS = new ArrayList<>();
     private final ArrayList<GameObject> TEMP_OBJ = new ArrayList<>();
     private final ArrayList<GameObject> TRASH_LIST = new ArrayList<>();
@@ -28,7 +29,7 @@ public class GameController {
 
     public int currentLevel = 1;
     private double time = 0;
-    //public double timeStartLevel;
+    public double timeSinceGameOver = -1;
 
     private Type.Projectiles currentProjectileType = Type.Projectiles.EtoileDeMer;
 
@@ -74,6 +75,9 @@ public class GameController {
         time = 0;
         lastEnemySpawn = 0;
         currentLevel = level;
+        if (level == 1) {
+            gameOver = false;
+        }
     }
 
     public void nextLevel() {
@@ -107,6 +111,9 @@ public class GameController {
 
         if (gameOver) {
             vue.loadGameOver();
+            if (time > timeSinceGameOver+END_LEVEL_TIME_PERIOD) {
+                vue.loadNewScreen(Type.Plan.ACCUEIL);
+            }
         }
 
         if (time > START_LEVEL_TIME_PERIOD && time > lastEnemySpawn + enemyCooldown) {
@@ -206,7 +213,10 @@ public class GameController {
     }
 
     public void sendGameOver() {
-
+        if (!gameOver) {
+            timeSinceGameOver = time;
+        }
+        gameOver = true;
     }
 
     public void inputController() {

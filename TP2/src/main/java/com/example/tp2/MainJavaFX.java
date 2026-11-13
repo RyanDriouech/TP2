@@ -187,17 +187,6 @@ public class MainJavaFX extends Application {
         loadGUI();
     }
 
-    public void loadLevel(int currentLevel) {
-        GUIContext.setFill(Color.WHITE);
-        GUIContext.setFont(Font.font(64));
-        GUIContext.fillText("LEVEL " + currentLevel, (SCREEN_WIDTH - 225) / 2, (SCREEN_HEIGHT) / 2);
-    }
-
-    public void debugDraw() {
-        GUIContext.setFill(Color.RED);
-        GUIContext.fillRect(LIMIT_LINE_X, 0, 5, SCREEN_HEIGHT);
-    }
-
     public void loadGUI() {
         GUIContext.clearRect(0, 0, SCREEN_WIDTH, SCREEN_HEIGHT);
 
@@ -251,9 +240,20 @@ public class MainJavaFX extends Application {
         root.getChildren().add(hBox);
     }
 
+    public void loadLevel(int currentLevel) {
+        GUIContext.setFill(Color.WHITE);
+        GUIContext.setFont(Font.font(64));
+        GUIContext.fillText("LEVEL " + currentLevel, (SCREEN_WIDTH - 224) / 2, (SCREEN_HEIGHT) / 2);
+    }
+
     public void loadGameOver() {
         GUIContext.setFill(Color.RED);
         GUIContext.setFont(Font.font(64));
-        GUIContext.fillText("FIN DE PARTIE", (SCREEN_WIDTH - 225) / 2, (SCREEN_HEIGHT) / 2);
+        GUIContext.fillText("FIN DE PARTIE", (SCREEN_WIDTH - 416) / 2, (SCREEN_HEIGHT) / 2);
+    }
+
+    public void debugDraw() {
+        GUIContext.setFill(Color.RED);
+        GUIContext.fillRect(LIMIT_LINE_X, 0, 5, SCREEN_HEIGHT);
     }
 }

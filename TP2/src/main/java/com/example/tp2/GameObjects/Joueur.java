@@ -144,18 +144,12 @@ public class Joueur extends GameObject {
 
         if (!space || inCooldown) return;
 
-        var projectileSpawn = new Point2D(
+        Point2D projectileSpawn = new Point2D(
                 position.getX() + taille.getX(),
                 position.getY() + taille.getY() / 2.0
         );
 
-        Projectile projectile;
-        switch (controller.getCurrentProjectileType()) {
-            case EtoileDeMer -> projectile = new EtoileDeMer(projectileSpawn);
-            case TrioHippocampes -> projectile = new TrioHippocampes(projectileSpawn, controller);
-            case BoiteSardines -> projectile = new BoiteSardines(projectileSpawn, controller);
-            default -> projectile = new Projectile(projectileSpawn, "null");
-        }
+    Projectile projectile = Type.Projectiles.getProjectile(controller.getCurrentProjectileType(), projectileSpawn, controller);
 
         controller.addObject(projectile);
 
