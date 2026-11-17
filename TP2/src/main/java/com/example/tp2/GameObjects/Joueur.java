@@ -32,6 +32,10 @@ public class Joueur extends GameObject {
         return healthPoints / MAX_HEALTH;
     }
 
+    public boolean crossFinishLine() {
+        return position.getX() > camera.getX() + MainJavaFX.SCREEN_WIDTH - taille.getX() - 1;
+    }
+
     public void takeDamage(double damage) {
         if (!invincible) {
             timeSinceLastHit = lifespan;
@@ -70,6 +74,9 @@ public class Joueur extends GameObject {
         super.updatePhysics(deltaTemps);
         adjustPosition();
         tirerBalle();
+        if (invincible) {
+            System.out.println(lifespan - timeSinceLastHit);
+        }
         if (lifespan - timeSinceLastHit > SECONDS_OF_INVUL) {
             invincible = false;
         }
@@ -108,10 +115,6 @@ public class Joueur extends GameObject {
     }
 
     private void adjustPosition() {
-        if (position.getX() > camera.getX() + MainJavaFX.SCREEN_WIDTH - taille.getX()) {
-            controller.nextLevel();
-        }
-
         position = new Point2D(
                 Math.clamp(
                         position.getX(),
@@ -178,7 +181,9 @@ public class Joueur extends GameObject {
             }
         }
 
-        this.image = ResourcesManager.getImageFromPackage(URL);
-        super.draw(context);
+        if (!(invincible && ((lifespan-timeSinceLastHit)*4 % 2 < 0.5))) {
+            this.image = ResourcesManager.getImageFromPackage(URL);
+            super.draw(context);
+        }
     }
 }

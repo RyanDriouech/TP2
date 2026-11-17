@@ -97,8 +97,11 @@ public class GameController {
         camera.reset();
         joueur.reset();
         baril.init();
+        timeSinceGameOver = gameOver ? timeSinceGameOver - time : -1;
         time = 0;
         lastEnemySpawn = 0;
+        OBJECTS.removeAll(ENEMIES);
+        ENEMIES.clear();
         currentLevel = level;
         if (level == 1) {
             gameOver = false;
@@ -136,6 +139,10 @@ public class GameController {
             }
         }
         //System.out.println(OBJECTS.contains(this.baril));
+
+        if (joueur.crossFinishLine()) {
+            nextLevel();
+        }
 
         if (debugging) {
             vue.debugDraw();
@@ -210,14 +217,14 @@ public class GameController {
     }
 
     public Point2D getElectricalField(Point2D objectPos) {
-        var coulombConst = 9E9;
+        var coulombConst = 200;
         Point2D res = new Point2D(0, 0);
 
         for (Enemy enemy : ENEMIES) {
             var enemyPos = enemy.getPosition().add(enemy.getTaille().multiply(0.5));
             var charge = enemy.getCHARGE();
             var difference = objectPos.subtract(enemyPos);
-            var dist = Math.max(difference.magnitude(), 1) * 10000;
+            var dist = Math.max(difference.magnitude(), 1);
 
             var moduleField = coulombConst * charge / Math.pow(dist, 2);
             var electricalField = difference.normalize().multiply(moduleField);
