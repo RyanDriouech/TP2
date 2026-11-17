@@ -1,0 +1,60 @@
+package com.example.tp2.GameObjects;
+
+import javafx.geometry.Point2D;
+import javafx.scene.canvas.GraphicsContext;
+import javafx.scene.paint.Color;
+
+public class Hamecon extends Projectile{
+    private static int YROTATION = 0;
+    private Point2D positionInitial;
+    private Point2D centerOfRotation;
+    private double lifespan;
+
+    private boolean isHooking = false;
+
+    public Hamecon(Point2D spawnPosition) {
+        super(spawnPosition, "hamecon.png");
+        this.positionInitial = spawnPosition;
+        this.centerOfRotation = new Point2D(spawnPosition.getX(), YROTATION);
+        this.velocite = new Point2D(1000, 0);
+        this.acceleration = new Point2D(-10, 0);
+    }
+
+    @Override
+    protected double updateXPos(double deltaTime) {
+        lifespan += deltaTime;
+        System.out.println("time = "+lifespan);
+        if (!isHooking) {
+            System.out.println("x = " + positionInitial.distance(centerOfRotation) * Math.cos(2 * lifespan + (3 * Math.PI / 2)));
+            return positionInitial.distance(centerOfRotation) * Math.cos(2 * lifespan + (3 * Math.PI / 2)) + positionInitial.getX();
+        } else {
+            return positionInitial.getX() * (1 - lifespan) + centerOfRotation.getX();
+        }
+    }
+
+    @Override
+    protected double updateYPos(double deltaTime) {
+        if (!isHooking) {
+            //System.out.println(positionInitial.distance(centerOfRotation) * -Math.sin(2 * lifespan + (3 * Math.PI / 2)));
+            return positionInitial.distance(centerOfRotation) * -Math.sin(2 * lifespan + (3 * Math.PI / 2));
+        } else {
+            System.out.println(positionInitial.getY() * (1 - lifespan) + centerOfRotation.getY());
+            return positionInitial.getY() * (1 - lifespan) + centerOfRotation.getY();
+        }
+    }
+
+    public void hookFish() {
+        if (!isHooking) {
+            positionInitial = new Point2D(position.getX()-centerOfRotation.getX(), position.getY()-centerOfRotation.getY());
+            lifespan = 0;
+        }
+        isHooking = true;
+    }
+
+    @Override
+    public void draw(GraphicsContext context) {
+        context.setStroke(Color.BROWN);
+        context.strokeLine(centerOfRotation.getX(), centerOfRotation.getY(), position.getX(), position.getY());
+        context.drawImage(image, position.getX(), position.getY(), 36, 36);
+    }
+}

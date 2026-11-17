@@ -203,8 +203,13 @@ public class GameController {
 
             if (object instanceof Enemy enemy) {
                 if (otherObject instanceof Projectile) {
-                    ENEMIES.remove(enemy);
-                    TRASH_LIST.add(enemy);
+                    if (!(otherObject instanceof Hamecon hamecon)) {
+                        ENEMIES.remove(enemy);
+                        TRASH_LIST.add(enemy);
+                    } else {
+                        hamecon.hookFish();
+                        enemy.gettingHooked(hamecon.getPosition());
+                    }
                 } else if (otherObject instanceof Joueur) {
                     joueur.takeDamage(enemy.getDAMAGE());
                 }
@@ -237,7 +242,7 @@ public class GameController {
     private void flagForDespawn(GameObject object) {
         if (
                 object.getPosition().getX() + object.getTaille().getX() < camera.getX() ||
-                        object.getPosition().getX() > camera.getX() + SCREEN_WIDTH
+                object.getPosition().getX() > camera.getX() + SCREEN_WIDTH
         ) {
             TRASH_LIST.add(object);
             if (object instanceof Enemy enemy) {
@@ -280,6 +285,9 @@ public class GameController {
         }
         if (Input.isKeyPressed(KeyCode.E)) {
             currentProjectileType = Type.Projectiles.BoiteSardines;
+        }
+        if (Input.isKeyPressed(KeyCode.EQUALS)) {
+            currentProjectileType = Type.Projectiles.Hamecon;
         }
         if (Input.isKeyPressed(KeyCode.R)) {
             joueur.setHealthPoints(joueur.MAX_HEALTH);

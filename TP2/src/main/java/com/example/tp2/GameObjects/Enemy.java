@@ -12,6 +12,10 @@ public class Enemy extends GameObject {
     private final double DAMAGE = 25;
     private final double CHARGE = -900;
 
+    private Point2D hookPos;
+
+    private boolean isHooked = false;
+
     public Enemy(double levelNumber, double cameraPositionX) {
         var rng = new Random();
 
@@ -42,5 +46,28 @@ public class Enemy extends GameObject {
 
     public double getCHARGE() {
         return this.CHARGE;
+    }
+
+    public void gettingHooked(Point2D position) {
+        isHooked = true;
+        hookPos = position;
+    }
+
+    @Override
+    protected double updateXPos(double deltaTime) {
+        if (!isHooked) {
+            return super.updateXPos(deltaTime);
+        } else {
+            return hookPos.getX();
+        }
+    }
+
+    @Override
+    protected double updateYPos(double deltaTime) {
+        if (!isHooked) {
+            return super.updateYPos(deltaTime);
+        } else {
+            return hookPos.getY();
+        }
     }
 }

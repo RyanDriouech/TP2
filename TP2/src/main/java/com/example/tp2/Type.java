@@ -1,9 +1,6 @@
 package com.example.tp2;
 
-import com.example.tp2.GameObjects.BoiteSardines;
-import com.example.tp2.GameObjects.EtoileDeMer;
-import com.example.tp2.GameObjects.Projectile;
-import com.example.tp2.GameObjects.TrioHippocampes;
+import com.example.tp2.GameObjects.*;
 import javafx.geometry.Point2D;
 
 import java.util.Random;
@@ -16,7 +13,7 @@ public enum Type {
     }
 
     public enum Projectiles {
-        EtoileDeMer, TrioHippocampes, BoiteSardines;
+        EtoileDeMer, TrioHippocampes, BoiteSardines, Hamecon;
 
         public String getImagePath() {
             String imagePath = "/projectiles";
@@ -24,6 +21,7 @@ public enum Type {
                 case EtoileDeMer     -> {return imagePath+"/etoile.png";}
                 case TrioHippocampes -> {return imagePath+"/hippocampe.png";}
                 case BoiteSardines   -> {return imagePath+"/sardines.png";}
+                case Hamecon         -> {return imagePath+"/hamecon.png";}
                 default              -> {return            "null.png";}
             }
         }
@@ -38,6 +36,9 @@ public enum Type {
                 }
                 case BoiteSardines -> {
                     return new BoiteSardines(position, controller);
+                }
+                case Hamecon -> {
+                    return new Hamecon(position/*, controller*/);
                 }
                 default -> {
                     return new Projectile(position, "null");
