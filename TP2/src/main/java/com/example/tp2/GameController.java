@@ -49,7 +49,7 @@ public class GameController {
         OBJECTS.add(this.baril);
     }
 
-    public int getNbFish () {
+    public int getNbFish() {
         int nbPoissons = 0;
         for (GameObject object : OBJECTS) {
             if (object instanceof Enemy) {
@@ -59,7 +59,7 @@ public class GameController {
         return nbPoissons;
     }
 
-    public int getNbProjectiles () {
+    public int getNbProjectiles() {
         int nbProjectiles = 0;
         for (GameObject object : OBJECTS) {
             if (object instanceof Projectile) {
@@ -107,9 +107,9 @@ public class GameController {
     }
 
     public void nextLevel() {
-        reset(currentLevel+1);
+        reset(currentLevel + 1);
         updateSpawnCooldown();
-        System.out.println("x : "+this.baril.getPosition().getX()+", y : "+this.baril.getPosition().getY());
+        System.out.println("x : " + this.baril.getPosition().getX() + ", y : " + this.baril.getPosition().getY());
         //vue.loadNewScreen(Type.Plan.GAMEPLAY);
         vue.loadGameplay();
     }
@@ -143,7 +143,7 @@ public class GameController {
 
         if (gameOver) {
             vue.loadGameOver();
-            if (time > timeSinceGameOver+END_LEVEL_TIME_PERIOD) {
+            if (time > timeSinceGameOver + END_LEVEL_TIME_PERIOD) {
                 vue.loadNewScreen(Type.Plan.ACCUEIL);
             }
         }
@@ -186,9 +186,13 @@ public class GameController {
 
     public void checkCollisions(GameObject object) {
         for (GameObject otherObject : OBJECTS) {
-            if (object == otherObject) {continue;}
+            if (object == otherObject) {
+                continue;
+            }
 
-            if (!object.checkCollisions(otherObject)) {continue;}
+            if (!object.checkCollisions(otherObject)) {
+                continue;
+            }
 
             if (object instanceof Enemy enemy) {
                 if (otherObject instanceof Projectile) {
@@ -199,15 +203,15 @@ public class GameController {
                 }
             }
 
-            if (object instanceof Joueur && otherObject instanceof Baril baril) {
-                currentProjectileType = baril.getNewProjectile(currentProjectileType);
+            if (object instanceof Joueur && otherObject instanceof Baril baril && !baril.checkIfOpen()) {
+                currentProjectileType = baril.ouvrir(currentProjectileType);
             }
         }
     }
 
     public Point2D getElectricalField(Point2D objectPos) {
         var coulombConst = 9E9;
-        Point2D res = new Point2D(0,0);
+        Point2D res = new Point2D(0, 0);
 
         for (Enemy enemy : ENEMIES) {
             var enemyPos = enemy.getPosition().add(enemy.getTaille().multiply(0.5));
@@ -226,7 +230,7 @@ public class GameController {
     private void flagForDespawn(GameObject object) {
         if (
                 object.getPosition().getX() + object.getTaille().getX() < camera.getX() ||
-                object.getPosition().getX() > camera.getX() + SCREEN_WIDTH
+                        object.getPosition().getX() > camera.getX() + SCREEN_WIDTH
         ) {
             TRASH_LIST.add(object);
             if (object instanceof Enemy enemy) {
@@ -241,7 +245,7 @@ public class GameController {
 
     private void spawnEnemies() {
         var rng = new Random();
-        var numEnemies = rng.nextInt(1,6);
+        var numEnemies = rng.nextInt(1, 6);
 
         for (int i = 0; i < numEnemies; i++) {
             var enemy = new Enemy(currentLevel, camera.getX());

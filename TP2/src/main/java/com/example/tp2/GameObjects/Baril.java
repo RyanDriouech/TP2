@@ -14,13 +14,14 @@ public class Baril extends GameObject {
     private Random random = new Random();
     private boolean estOuvert = false;
 
-    public boolean estOuvert() {
-        return estOuvert;
-    }
-
-    public void ouvrir() {
+    public Type.Projectiles ouvrir(Type.Projectiles currentProjectile) {
         estOuvert = true;
         this.image = new Image("baril-ouvert.png");
+        return Type.Projectiles.getNewRandomProjectile(currentProjectile);
+    }
+
+    public boolean checkIfOpen() {
+        return estOuvert;
     }
 
     public Baril() {
