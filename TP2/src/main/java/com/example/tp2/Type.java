@@ -1,5 +1,13 @@
 package com.example.tp2;
 
+import com.example.tp2.GameObjects.BoiteSardines;
+import com.example.tp2.GameObjects.EtoileDeMer;
+import com.example.tp2.GameObjects.Projectile;
+import com.example.tp2.GameObjects.TrioHippocampes;
+import javafx.geometry.Point2D;
+
+import java.util.Random;
+
 public enum Type {
     ;
 
@@ -18,6 +26,39 @@ public enum Type {
                 case BoiteSardines   -> {return imagePath+"/sardines.png";}
                 default              -> {return            "null.png";}
             }
+        }
+
+        public static Projectile getProjectile(Type.Projectiles type, Point2D position, GameController controller) {
+            switch (type) {
+                case EtoileDeMer -> {
+                    return new EtoileDeMer(position);
+                }
+                case TrioHippocampes -> {
+                    return new TrioHippocampes(position, controller);
+                }
+                case BoiteSardines -> {
+                    return new BoiteSardines(position, controller);
+                }
+                default -> {
+                    return new Projectile(position, "null");
+                }
+            }
+        }
+
+        public static Projectiles getNewRandomProjectile(Projectiles projectile) {
+            Random random = new Random();
+            Projectiles[] projectiles = Projectiles.values();
+            int index = 0;
+            for (int i = 0; i < projectiles.length; i++) {
+                if (projectiles[i].equals(projectile)) {
+                    index = i;
+                }
+            }
+            int newIndex = random.nextInt(projectiles.length-1);
+            if (newIndex >= index) {
+                newIndex++;
+            }
+            return projectiles[newIndex];
         }
     }
 }

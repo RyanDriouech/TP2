@@ -25,7 +25,7 @@ import static com.example.tp2.GameController.LIMIT_LINE_X;
 
 public class MainJavaFX extends Application {
     public static final double SCREEN_WIDTH = 900, SCREEN_HEIGHT = 520;
-    public static final double LEVEL_WIDTH = SCREEN_WIDTH*8, LEVEL_HEIGHT = 520;
+    public static final double LEVEL_WIDTH = SCREEN_WIDTH * 8, LEVEL_HEIGHT = 520;
 
     public Pane root = new Pane();
     public Scene scene = new Scene(root, SCREEN_WIDTH, SCREEN_HEIGHT);
@@ -176,26 +176,17 @@ public class MainJavaFX extends Application {
         root.getChildren().add(GUICanvas);
 
         //eau
-        bgContext.setFill(Color.color(0, random.nextDouble(64, 192) / 255, 1));
+        bgContext.setFill(Color.hsb(random.nextInt(190, 270), 0.84, 1));
         bgContext.fillRect(0, 0, LEVEL_WIDTH, LEVEL_HEIGHT);
 
         //Decor
-        for (int i = 0; i*120 < LEVEL_WIDTH; i++) {
-            bgContext.drawImage(ResourcesManager.getDecor(-1, -1), i*120, LEVEL_HEIGHT-119);
+        int spacing = 0;
+        for (int i = 0; i * 120 < LEVEL_WIDTH; i++) {
+            bgContext.drawImage(ResourcesManager.getDecor(-1, -1), 80 * i + spacing, LEVEL_HEIGHT - 119 + 10);
+            spacing += random.nextInt(50, 100);
         }
 
         loadGUI();
-    }
-
-    public void loadLevel(int currentLevel) {
-        GUIContext.setFill(Color.WHITE);
-        GUIContext.setFont(Font.font(64));
-        GUIContext.fillText("LEVEL " + currentLevel, (SCREEN_WIDTH - 225) / 2, (SCREEN_HEIGHT) / 2);
-    }
-
-    public void debugDraw() {
-        GUIContext.setFill(Color.RED);
-        GUIContext.fillRect(LIMIT_LINE_X, 0, 5, SCREEN_HEIGHT);
     }
 
     public void loadGUI() {
@@ -205,7 +196,7 @@ public class MainJavaFX extends Application {
         GUIContext.setStroke(Color.WHITE);
         GUIContext.strokeRect(20, 20, 150, 40);
         GUIContext.setFill(Color.WHITE);
-        GUIContext.fillRect(20, 20, controller.getJoueur().getPercentageHealth()*150, 40);
+        GUIContext.fillRect(20, 20, controller.getJoueur().getPercentageHealth() * 150, 40);
 
         //Icon Projectile
         GUIContext.drawImage(ResourcesManager.getImageFromPackage(controller.getCurrentProjectileType().getImagePath()), 180, 20);
@@ -251,9 +242,26 @@ public class MainJavaFX extends Application {
         root.getChildren().add(hBox);
     }
 
-    public void loadGameOver() {
-        GUIContext.setFill(Color.RED);
+    public void loadLevel(int currentLevel) {
+        GUIContext.setFill(Color.WHITE);
         GUIContext.setFont(Font.font(64));
-        GUIContext.fillText("FIN DE PARTIE", (SCREEN_WIDTH - 225) / 2, (SCREEN_HEIGHT) / 2);
+        GUIContext.fillText("LEVEL " + currentLevel, (SCREEN_WIDTH - 224) / 2, (SCREEN_HEIGHT) / 2);
+    }
+
+    public void loadGameOver() {
+        GUIContext.setFill(Color.DARKRED);
+        GUIContext.setFont(Font.font(64));
+        GUIContext.fillText("FIN DE PARTIE", (SCREEN_WIDTH - 416) / 2, (SCREEN_HEIGHT) / 2);
+    }
+
+    public void debugDraw() {
+        GUIContext.setFill(Color.RED);
+        GUIContext.fillRect(LIMIT_LINE_X, 0, 5, SCREEN_HEIGHT);
+        GUIContext.setFill(Color.WHITE);
+        GUIContext.setFont(Font.font(12));
+        GUIContext.fillText("NB Poissons: " + controller.getNbFish(), 20, 80);
+        GUIContext.fillText("NB Projectiles:  " + controller.getNbProjectiles(), 20, 100);
+        GUIContext.fillText("Position Gontrand: " + (controller.getJoueur().getPosition().getX() * 100 / LEVEL_WIDTH) + "%", 20, 120);
+        //GUIContext.fillText("Baril: "+controller.getBaril().estOuvert(), 20, 140);
     }
 }

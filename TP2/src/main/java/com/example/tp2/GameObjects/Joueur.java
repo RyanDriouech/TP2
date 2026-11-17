@@ -10,7 +10,7 @@ import static com.example.tp2.MainJavaFX.SCREEN_HEIGHT;
 
 public class Joueur extends GameObject {
     private final double COOLDOWN = 0.5;
-    private final double MAX_HEALTH = 100;
+    public final double MAX_HEALTH = 100;
     private final double ACCELERATION_RATE = 1000;
     private final double SECONDS_OF_INVUL = 2;
 
@@ -32,6 +32,10 @@ public class Joueur extends GameObject {
         return healthPoints / MAX_HEALTH;
     }
 
+    public boolean crossFinishLine() {
+        return position.getX() > camera.getX() + MainJavaFX.SCREEN_WIDTH - taille.getX() - 1;
+    }
+
     public void takeDamage(double damage) {
         if (!invincible) {
             timeSinceLastHit = lifespan;
@@ -45,14 +49,15 @@ public class Joueur extends GameObject {
     }
 
     public void reset() {
-        position = new Point2D(0, SCREEN_HEIGHT / 2 - this.taille.getY() / 2);
+        position = new Point2D(0, SCREEN_HEIGHT / 2 - taille.getY() / 2);
         velocite = new Point2D(VELOCITE_MAX, 0);
+        invincible = false;
     }
 
     public Joueur(GameController controller) {
         this.taille = new Point2D(102, 90);
         this.position = new Point2D(0, SCREEN_HEIGHT / 2 - this.taille.getY() / 2);
-        this.VELOCITE_MAX = 300;
+        this.VELOCITE_MAX = 400;
         this.velocite = new Point2D(VELOCITE_MAX, 0);
         this.acceleration = new Point2D(0, 0);
         this.color = Color.RED;
@@ -69,6 +74,9 @@ public class Joueur extends GameObject {
         super.updatePhysics(deltaTemps);
         adjustPosition();
         tirerBalle();
+        if (invincible) {
+            System.out.println(lifespan - timeSinceLastHit);
+        }
         if (lifespan - timeSinceLastHit > SECONDS_OF_INVUL) {
             invincible = false;
         }
@@ -107,10 +115,6 @@ public class Joueur extends GameObject {
     }
 
     private void adjustPosition() {
-        if (position.getX() > camera.getX() + MainJavaFX.SCREEN_WIDTH - taille.getX()) {
-            controller.nextLevel();
-        }
-
         position = new Point2D(
                 Math.clamp(
                         position.getX(),
@@ -144,20 +148,12 @@ public class Joueur extends GameObject {
 
         if (!space || inCooldown) return;
 
-        var projectileSpawn = new Point2D(
-                position.getX() + taille.getX(),
+        Point2D projectileSpawn = new Point2D(
+                position.getX() + taille.getX() / 2.0,
                 position.getY() + taille.getY() / 2.0
         );
 
-        Projectile projectile;
-        switch (controller.getCurrentProjectileType()) {
-            case EtoileDeMer -> projectile = new EtoileDeMer(projectileSpawn);
-            case TrioHippocampes -> projectile = new TrioHippocampes(projectileSpawn, controller);
-            case BoiteSardines -> projectile = new BoiteSardines(projectileSpawn, controller);
-            default -> projectile = new Projectile(projectileSpawn, "null");
-        }
-
-        controller.addObject(projectile);
+        controller.spawnProjectile(projectileSpawn);
 
         firedTime = lifespan;
         inCooldown = true;
@@ -185,7 +181,9 @@ public class Joueur extends GameObject {
             }
         }
 
-        this.image = ResourcesManager.getImageFromPackage(URL);
-        super.draw(context);
+        if (!(invincible && ((lifespan-timeSinceLastHit)*4 % 2 < 0.5))) {
+            this.image = ResourcesManager.getImageFromPackage(URL);
+            super.draw(context);
+        }
     }
 }

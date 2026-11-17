@@ -1,9 +1,6 @@
 package com.example.tp2;
 
-import com.example.tp2.GameObjects.Enemy;
-import com.example.tp2.GameObjects.GameObject;
-import com.example.tp2.GameObjects.Joueur;
-import com.example.tp2.GameObjects.Projectile;
+import com.example.tp2.GameObjects.*;
 import javafx.geometry.Point2D;
 import javafx.scene.canvas.GraphicsContext;
 import javafx.scene.input.KeyCode;
@@ -14,8 +11,9 @@ import java.util.Random;
 import static com.example.tp2.MainJavaFX.*;
 
 public class GameController {
-    public static final double LIMIT_LINE_X = SCREEN_WIDTH / 4;
+    public static final double LIMIT_LINE_X = SCREEN_WIDTH / 5;
     private final double START_LEVEL_TIME_PERIOD = 4;
+    private final double END_LEVEL_TIME_PERIOD = 3;
     private final ArrayList<GameObject> OBJECTS = new ArrayList<>();
     private final ArrayList<GameObject> TEMP_OBJ = new ArrayList<>();
     private final ArrayList<GameObject> TRASH_LIST = new ArrayList<>();
@@ -23,12 +21,13 @@ public class GameController {
     private MainJavaFX vue;
     private Camera camera;
     private Joueur joueur;
+    private Baril baril;
     private double lastEnemySpawn = 0;
     private double enemyCooldown;
 
     public int currentLevel = 1;
     private double time = 0;
-    //public double timeStartLevel;
+    public double timeSinceGameOver = -1;
 
     private Type.Projectiles currentProjectileType = Type.Projectiles.EtoileDeMer;
 
@@ -44,8 +43,30 @@ public class GameController {
     public void init() {
         this.camera = new Camera(this);
         this.joueur = new Joueur(this);
+        this.baril = new Baril();
         updateSpawnCooldown();
         OBJECTS.add(this.joueur);
+        OBJECTS.add(this.baril);
+    }
+
+    public int getNbFish() {
+        int nbPoissons = 0;
+        for (GameObject object : OBJECTS) {
+            if (object instanceof Enemy) {
+                nbPoissons++;
+            }
+        }
+        return nbPoissons;
+    }
+
+    public int getNbProjectiles() {
+        int nbProjectiles = 0;
+        for (GameObject object : OBJECTS) {
+            if (object instanceof Projectile) {
+                nbProjectiles++;
+            }
+        }
+        return nbProjectiles;
     }
 
     public Camera getCamera() {
@@ -54,6 +75,10 @@ public class GameController {
 
     public Joueur getJoueur() {
         return joueur;
+    }
+
+    public Baril getBaril() {
+        return baril;
     }
 
     public Type.Projectiles getCurrentProjectileType() {
@@ -71,14 +96,23 @@ public class GameController {
     public void reset(int level) {
         camera.reset();
         joueur.reset();
+        baril.init();
+        timeSinceGameOver = gameOver ? timeSinceGameOver - time : -1;
         time = 0;
         lastEnemySpawn = 0;
+        OBJECTS.removeAll(ENEMIES);
+        ENEMIES.clear();
         currentLevel = level;
+        if (level == 1) {
+            gameOver = false;
+            joueur.setHealthPoints(joueur.MAX_HEALTH);
+        }
     }
 
     public void nextLevel() {
-        reset(currentLevel+1);
+        reset(currentLevel + 1);
         updateSpawnCooldown();
+        System.out.println("x : " + this.baril.getPosition().getX() + ", y : " + this.baril.getPosition().getY());
         //vue.loadNewScreen(Type.Plan.GAMEPLAY);
         vue.loadGameplay();
     }
@@ -90,15 +124,24 @@ public class GameController {
     public void nextTick(double deltaTime, GraphicsContext graphicsContext) {
         time += deltaTime;
         for (GameObject object : OBJECTS) {
-            object.updatePhysics(deltaTime);
-            checkCollisions(object);
-            flagForDespawn(object);
+            if (!(object instanceof Baril)) {
+                object.updatePhysics(deltaTime);
+                checkCollisions(object);
+                flagForDespawn(object);
+            } else {
+                object.updatePhysics(time);
+            }
 
             if (debugging) {
                 object.debugDraw(graphicsContext);
             } else {
                 object.draw(graphicsContext);
             }
+        }
+        //System.out.println(OBJECTS.contains(this.baril));
+
+        if (joueur.crossFinishLine()) {
+            nextLevel();
         }
 
         if (debugging) {
@@ -107,6 +150,9 @@ public class GameController {
 
         if (gameOver) {
             vue.loadGameOver();
+            if (time > timeSinceGameOver + END_LEVEL_TIME_PERIOD) {
+                vue.loadNewScreen(Type.Plan.ACCUEIL);
+            }
         }
 
         if (time > START_LEVEL_TIME_PERIOD && time > lastEnemySpawn + enemyCooldown) {
@@ -146,33 +192,39 @@ public class GameController {
     }
 
     public void checkCollisions(GameObject object) {
-        if (!(object instanceof Enemy enemy)) return;
-
         for (GameObject otherObject : OBJECTS) {
-            if (object == otherObject) continue;
+            if (object == otherObject) {
+                continue;
+            }
 
-            var isColliding = object.checkCollisions(otherObject);
+            if (!object.checkCollisions(otherObject)) {
+                continue;
+            }
 
-            if (!isColliding) continue;
+            if (object instanceof Enemy enemy) {
+                if (otherObject instanceof Projectile) {
+                    ENEMIES.remove(enemy);
+                    TRASH_LIST.add(enemy);
+                } else if (otherObject instanceof Joueur) {
+                    joueur.takeDamage(enemy.getDAMAGE());
+                }
+            }
 
-            if (otherObject instanceof Projectile) {
-                ENEMIES.remove(enemy);
-                TRASH_LIST.add(enemy);
-            } else if (otherObject instanceof Joueur) {
-                joueur.takeDamage(enemy.getDAMAGE());
+            if (object instanceof Joueur && otherObject instanceof Baril baril && !baril.checkIfOpen()) {
+                currentProjectileType = baril.ouvrir(currentProjectileType);
             }
         }
     }
 
     public Point2D getElectricalField(Point2D objectPos) {
-        var coulombConst = 9E9;
-        Point2D res = new Point2D(0,0);
+        var coulombConst = 200;
+        Point2D res = new Point2D(0, 0);
 
         for (Enemy enemy : ENEMIES) {
             var enemyPos = enemy.getPosition().add(enemy.getTaille().multiply(0.5));
             var charge = enemy.getCHARGE();
             var difference = objectPos.subtract(enemyPos);
-            var dist = Math.max(difference.magnitude(), 1) * 10000;
+            var dist = Math.max(difference.magnitude(), 1);
 
             var moduleField = coulombConst * charge / Math.pow(dist, 2);
             var electricalField = difference.normalize().multiply(moduleField);
@@ -185,7 +237,7 @@ public class GameController {
     private void flagForDespawn(GameObject object) {
         if (
                 object.getPosition().getX() + object.getTaille().getX() < camera.getX() ||
-                object.getPosition().getX() > camera.getX() + SCREEN_WIDTH
+                        object.getPosition().getX() > camera.getX() + SCREEN_WIDTH
         ) {
             TRASH_LIST.add(object);
             if (object instanceof Enemy enemy) {
@@ -194,9 +246,13 @@ public class GameController {
         }
     }
 
+    public void spawnProjectile(Point2D projectileSpawn) {
+        addObject(Type.Projectiles.getProjectile(currentProjectileType, projectileSpawn, this));
+    }
+
     private void spawnEnemies() {
         var rng = new Random();
-        var numEnemies = rng.nextInt(1,6);
+        var numEnemies = rng.nextInt(1, 6);
 
         for (int i = 0; i < numEnemies; i++) {
             var enemy = new Enemy(currentLevel, camera.getX());
@@ -206,7 +262,10 @@ public class GameController {
     }
 
     public void sendGameOver() {
-
+        if (!gameOver) {
+            timeSinceGameOver = time;
+        }
+        gameOver = true;
     }
 
     public void inputController() {
@@ -223,7 +282,7 @@ public class GameController {
             currentProjectileType = Type.Projectiles.BoiteSardines;
         }
         if (Input.isKeyPressed(KeyCode.R)) {
-            joueur.setHealthPoints(100);
+            joueur.setHealthPoints(joueur.MAX_HEALTH);
         }
         if (Input.isKeyPressed(KeyCode.T)) {
             nextLevel();
