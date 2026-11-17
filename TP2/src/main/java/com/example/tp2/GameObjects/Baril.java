@@ -12,7 +12,16 @@ import static com.example.tp2.MainJavaFX.*;
 public class Baril extends GameObject {
     private static final double periode = 3;
     private Random random = new Random();
-    private boolean wasTaken = false;
+    private boolean estOuvert = false;
+
+    public boolean estOuvert() {
+        return estOuvert;
+    }
+
+    public void ouvrir() {
+        estOuvert = true;
+        this.image = new Image("baril-ouvert.png");
+    }
 
     public Baril() {
         init();
@@ -25,21 +34,7 @@ public class Baril extends GameObject {
     public void init() {
         this.image = new Image("baril.png");
         position = new Point2D(LEVEL_WIDTH * (random.nextDouble(1, 4) / 5), 0);
-        wasTaken = false;
-    }
-
-    public Type.Projectiles getNewProjectile(Type.Projectiles currentProjectile) {
-        if (wasTaken) return currentProjectile;
-        wasTaken = true;
-        var rng = new Random();
-        this.image = new Image("baril-ouvert.png");
-        Type.Projectiles newProjectile;
-
-        do {
-            newProjectile = Type.Projectiles.values()[rng.nextInt(Type.Projectiles.values().length)];
-        } while (newProjectile == currentProjectile);
-
-        return newProjectile;
+        estOuvert = false;
     }
 
     @Override

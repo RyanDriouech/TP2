@@ -77,6 +77,10 @@ public class GameController {
         return joueur;
     }
 
+    public Baril getBaril() {
+        return baril;
+    }
+
     public Type.Projectiles getCurrentProjectileType() {
         return currentProjectileType;
     }

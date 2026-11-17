@@ -262,5 +262,6 @@ public class MainJavaFX extends Application {
         GUIContext.fillText("NB Poissons: "+controller.getNbFish(), 20, 80);
         GUIContext.fillText("NB Projectiles:  "+controller.getNbProjectiles(), 20, 100);
         GUIContext.fillText("Position Gontrand: "+(controller.getJoueur().getPosition().getX()*100/LEVEL_WIDTH)+"%", 20, 120);
+        //GUIContext.fillText("Baril: "+controller.getBaril().estOuvert(), 20, 140);
     }
 }
