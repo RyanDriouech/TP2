@@ -171,11 +171,11 @@ public class GameController {
         }
 
         if (showingForces) {
-            for (double x = 0; x < LEVEL_WIDTH; x += 50) {
+            var closestVisiblePoint = Math.ceil(camera.getX() / 50) * 50;
+            var furthestVisiblePoint = Math.ceil((camera.getX() + SCREEN_WIDTH) / 50) * 50;
+            for (double x = closestVisiblePoint; x < furthestVisiblePoint; x += 50) {
                 for (double y = 0; y < LEVEL_HEIGHT; y += 50) {
                     var positionMonde = new Point2D(x, y);
-                    //var positionEcran = // calculez ça selon votre objet Camera
-                    // TODO: Seulement faire ça si la position (x, y) est visible dans l'écran
                     Point2D force = getElectricalField(positionMonde);
                     UtilitairesDessins.dessinerVecteurForce(
                             positionMonde,
