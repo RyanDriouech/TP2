@@ -1,5 +1,6 @@
 package com.example.tp2.GameObjects;
 
+import com.example.tp2.Collidable;
 import com.example.tp2.Type;
 import javafx.geometry.Point2D;
 import javafx.scene.canvas.GraphicsContext;
@@ -9,10 +10,11 @@ import java.util.Random;
 
 import static com.example.tp2.MainJavaFX.*;
 
-public class Baril extends GameObject {
+public class Baril extends GameObject implements Collidable {
     private static final double periode = 3;
     private Random random = new Random();
     private boolean estOuvert = false;
+    private double currentTime;
 
     public Type.Projectiles ouvrir(Type.Projectiles currentProjectile) {
         estOuvert = true;
@@ -24,27 +26,38 @@ public class Baril extends GameObject {
         return estOuvert;
     }
 
-    public Baril() {
-        init();
+    public Baril(double currentTime) {
+        init(currentTime);
         this.taille = new Point2D(image.getWidth(), image.getHeight());
         this.velocite = new Point2D(0, 0);
         this.VELOCITE_MAX = -1;
         this.acceleration = new Point2D(0, 0);
     }
 
-    public void init() {
+    public void init(double currentTime) {
+        this.currentTime = currentTime;
         this.image = new Image("baril.png");
         position = new Point2D(LEVEL_WIDTH * (random.nextDouble(1, 4) / 5), 0);
         estOuvert = false;
     }
 
     @Override
-    protected double updateYPos(double lifespan) {
-        return ((LEVEL_HEIGHT - taille.getY()) / 2) * Math.sin(2 * Math.PI * lifespan / periode) + ((LEVEL_HEIGHT - taille.getY()) / 2);
+    protected double updateYPos(double deltaTime) {
+        currentTime += deltaTime;
+        System.out.println(currentTime);
+        return ((LEVEL_HEIGHT - taille.getY()) / 2) * Math.sin(2 * Math.PI * currentTime / periode) + ((LEVEL_HEIGHT - taille.getY()) / 2);
     }
 
     @Override
     public void draw(GraphicsContext context) {
         super.draw(context);
+    }
+
+    @Override
+    public void manageCollision(GameObject otherObject) {
+        if (otherObject instanceof Joueur && estOuvert) {
+            var newProjectile = this.ouvrir(controller.getCurrentProjectileType());
+            controller.updateProjectileType(newProjectile);
+        }
     }
 }

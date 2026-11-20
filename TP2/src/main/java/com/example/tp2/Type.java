@@ -26,22 +26,22 @@ public enum Type {
             }
         }
 
-        public static Projectile getProjectile(Type.Projectiles type, Point2D position, GameController controller) {
+        public static Projectile getProjectile(Type.Projectiles type, Point2D position, GameController controller, GameObject whatFiredIt) {
             switch (type) {
                 case EtoileDeMer -> {
-                    return new EtoileDeMer(position);
+                    return new EtoileDeMer(position, whatFiredIt);
                 }
                 case TrioHippocampes -> {
-                    return new TrioHippocampes(position, controller);
+                    return new TrioHippocampes(position, controller, whatFiredIt);
                 }
                 case BoiteSardines -> {
-                    return new BoiteSardines(position, controller);
+                    return new BoiteSardines(position, controller, whatFiredIt);
                 }
                 case Hamecon -> {
-                    return new Hamecon(position/*, controller*/);
+                    return new Hamecon(position/*, controller*/, whatFiredIt);
                 }
                 default -> {
-                    return new Projectile(position, "null");
+                    return new Projectile(position, "null", whatFiredIt);
                 }
             }
         }

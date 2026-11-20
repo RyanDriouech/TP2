@@ -12,8 +12,8 @@ public class Hamecon extends Projectile{
 
     private boolean isHooking = false;
 
-    public Hamecon(Point2D spawnPosition) {
-        super(spawnPosition, "hamecon.png");
+    public Hamecon(Point2D spawnPosition, GameObject whatFiredIt) {
+        super(spawnPosition, "hamecon.png", whatFiredIt);
         this.positionInitial = spawnPosition;
         this.centerOfRotation = new Point2D(spawnPosition.getX(), YROTATION);
         this.velocite = new Point2D(1000, 0);
@@ -43,12 +43,18 @@ public class Hamecon extends Projectile{
         }
     }
 
+    @Override
+    public void damageEnemyFish(EnemyFish enemyFish) {
+        hookFish();
+        enemyFish.gettingHooked(position);
+    }
+
     public void hookFish() {
         if (!isHooking) {
             positionInitial = new Point2D(position.getX()-centerOfRotation.getX(), position.getY()-centerOfRotation.getY());
             lifespan = 0;
+            isHooking = true;
         }
-        isHooking = true;
     }
 
     @Override

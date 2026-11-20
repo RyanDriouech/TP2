@@ -1,11 +1,34 @@
 package com.example.tp2.GameObjects;
 
 public class UBoat extends Enemy {
+    private int currentPhase = 1;
 
-    // PLANNED BOSS BATTLE: U-BOAT
-    // CURRENTLY HAVE PLANS, DO NOT FILL
+    public UBoat() {
 
-    public UBoat(double levelNumber, double cameraPositionX) {
-        super(levelNumber, cameraPositionX);
+    }
+
+    public void fireMagneticTorpedo() {
+
+    }
+
+    public void fireFragTorpedo() {
+
+    }
+
+    public void fireNavalMine() {
+
+    }
+
+    public void fireGuns() {
+
+    }
+
+    public void takeDamage() {
+
+    }
+
+    @Override
+    public void manageCollision(GameObject otherObject) {
+
     }
 }
