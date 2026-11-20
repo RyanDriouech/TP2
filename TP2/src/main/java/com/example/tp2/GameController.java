@@ -11,7 +11,7 @@ import java.util.Random;
 import static com.example.tp2.MainJavaFX.*;
 
 public class GameController {
-    public static final double LIMIT_LINE_X = SCREEN_WIDTH / 5;
+    private double limitLineX = SCREEN_WIDTH / 5;
     private final double START_LEVEL_TIME_PERIOD = 4;
     private final double END_LEVEL_TIME_PERIOD = 3;
     private final ArrayList<GameObject> OBJECTS = new ArrayList<>();
@@ -171,11 +171,11 @@ public class GameController {
         }
 
         if (showingForces) {
-            for (double x = 0; x < LEVEL_WIDTH; x += 50) {
+            var closestVisiblePoint = Math.ceil(camera.getX() / 50) * 50;
+            var furthestVisiblePoint = Math.ceil((camera.getX() + SCREEN_WIDTH) / 50) * 50;
+            for (double x = closestVisiblePoint; x < furthestVisiblePoint; x += 50) {
                 for (double y = 0; y < LEVEL_HEIGHT; y += 50) {
                     var positionMonde = new Point2D(x, y);
-                    //var positionEcran = // calculez ça selon votre objet Camera
-                    // TODO: Seulement faire ça si la position (x, y) est visible dans l'écran
                     Point2D force = getElectricalField(positionMonde);
                     UtilitairesDessins.dessinerVecteurForce(
                             positionMonde,
@@ -237,6 +237,10 @@ public class GameController {
         }
 
         return res;
+    }
+
+    public double getLimitLineX() {
+        return this.limitLineX;
     }
 
     private void flagForDespawn(GameObject object) {

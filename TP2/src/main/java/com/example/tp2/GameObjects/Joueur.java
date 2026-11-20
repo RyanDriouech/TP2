@@ -127,9 +127,9 @@ public class Joueur extends GameObject {
                         camera.getY() + SCREEN_HEIGHT - taille.getY()
                 )
         );
-        double dx = position.getX() - camera.getX() - GameController.LIMIT_LINE_X < 0 ?
+        double dx = position.getX() - camera.getX() - controller.getLimitLineX() < 0 ?
                 0 :
-                position.getX() - camera.getX() - GameController.LIMIT_LINE_X;
+                position.getX() - camera.getX() - controller.getLimitLineX();
 
         camera.adjustPositionX(dx);
         //System.out.println(dx);

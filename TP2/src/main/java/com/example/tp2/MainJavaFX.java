@@ -21,8 +21,6 @@ import javafx.stage.Stage;
 
 import java.util.Random;
 
-import static com.example.tp2.GameController.LIMIT_LINE_X;
-
 public class MainJavaFX extends Application {
     public static final double SCREEN_WIDTH = 900, SCREEN_HEIGHT = 520;
     public static final double LEVEL_WIDTH = SCREEN_WIDTH * 8, LEVEL_HEIGHT = 520;
@@ -256,7 +254,7 @@ public class MainJavaFX extends Application {
 
     public void debugDraw() {
         GUIContext.setFill(Color.RED);
-        GUIContext.fillRect(LIMIT_LINE_X, 0, 5, SCREEN_HEIGHT);
+        GUIContext.fillRect(controller.getLimitLineX(), 0, 5, SCREEN_HEIGHT);
         GUIContext.setFill(Color.WHITE);
         GUIContext.setFont(Font.font(12));
         GUIContext.fillText("NB Poissons: " + controller.getNbFish(), 20, 80);
