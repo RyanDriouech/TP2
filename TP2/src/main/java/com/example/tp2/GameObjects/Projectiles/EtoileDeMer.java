@@ -1,5 +1,6 @@
-package com.example.tp2.GameObjects;
+package com.example.tp2.GameObjects.Projectiles;
 
+import com.example.tp2.GameObjects.GameObject;
 import javafx.geometry.Point2D;
 
 public class EtoileDeMer extends Projectile {

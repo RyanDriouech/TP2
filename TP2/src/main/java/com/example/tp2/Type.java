@@ -1,6 +1,7 @@
 package com.example.tp2;
 
 import com.example.tp2.GameObjects.*;
+import com.example.tp2.GameObjects.Projectiles.*;
 import javafx.geometry.Point2D;
 
 import java.util.Random;

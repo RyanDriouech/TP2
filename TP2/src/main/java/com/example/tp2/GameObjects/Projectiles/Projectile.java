@@ -1,11 +1,10 @@
-package com.example.tp2.GameObjects;
+package com.example.tp2.GameObjects.Projectiles;
 
 import com.example.tp2.Collidable;
 import com.example.tp2.Despawnable;
-import com.example.tp2.GameController;
+import com.example.tp2.GameObjects.*;
 import com.example.tp2.ResourcesManager;
 import javafx.geometry.Point2D;
-import javafx.scene.paint.Color;
 
 public class Projectile extends GameObject implements Collidable, Despawnable {
     protected GameObject whatFiredIt;

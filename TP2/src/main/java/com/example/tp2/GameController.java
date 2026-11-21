@@ -1,6 +1,7 @@
 package com.example.tp2;
 
 import com.example.tp2.GameObjects.*;
+import com.example.tp2.GameObjects.Projectiles.Projectile;
 import javafx.geometry.Point2D;
 import javafx.scene.canvas.GraphicsContext;
 import javafx.scene.input.KeyCode;

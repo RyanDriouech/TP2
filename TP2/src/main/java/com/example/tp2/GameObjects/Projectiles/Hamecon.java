@@ -1,5 +1,7 @@
-package com.example.tp2.GameObjects;
+package com.example.tp2.GameObjects.Projectiles;
 
+import com.example.tp2.GameObjects.EnemyFish;
+import com.example.tp2.GameObjects.GameObject;
 import javafx.geometry.Point2D;
 import javafx.scene.canvas.GraphicsContext;
 import javafx.scene.paint.Color;
