@@ -55,7 +55,7 @@ public class Baril extends GameObject implements Collidable {
 
     @Override
     public void manageCollision(GameObject otherObject) {
-        if (otherObject instanceof Joueur && estOuvert) {
+        if (otherObject instanceof Joueur && !estOuvert) {
             var newProjectile = this.ouvrir(controller.getCurrentProjectileType());
             controller.updateProjectileType(newProjectile);
         }

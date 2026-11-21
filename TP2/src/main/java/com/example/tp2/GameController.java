@@ -43,11 +43,11 @@ public class GameController {
 
     public void init() {
         this.camera = new Camera(this);
-        this.joueur = new Joueur(this);
+        this.joueur = new Joueur();
         this.baril = new Baril(time);
         updateSpawnCooldown();
-        OBJECTS.add(this.joueur);
-        OBJECTS.add(this.baril);
+        addObject(joueur);
+        addObject(baril);
     }
 
     public int getNbFish() {
