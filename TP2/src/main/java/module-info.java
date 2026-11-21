@@ -2,6 +2,7 @@ module com.example.tp2 {
     requires javafx.controls;
     requires javafx.fxml;
     requires jdk.compiler;
+    requires java.management;
 
 
     opens com.example.tp2 to javafx.fxml;

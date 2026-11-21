@@ -35,6 +35,8 @@ public class GameController {
     private boolean debugging = false;
     private boolean showingForces = false;
     private boolean gameOver = false;
+    private boolean testMode = false;
+    private boolean bossSpawned = false;
 
     public GameController(MainJavaFX vue) {
         this.init();
@@ -162,7 +164,12 @@ public class GameController {
             }
         }
 
-        if (time > START_LEVEL_TIME_PERIOD && time > lastEnemySpawn + enemyCooldown) {
+        if (testMode && !bossSpawned) {
+            addObject(new UBoat(camera.getX()));
+            bossSpawned = true;
+        }
+
+        if (time > START_LEVEL_TIME_PERIOD && time > lastEnemySpawn + enemyCooldown && !testMode) {
             spawnEnemies();
             lastEnemySpawn = time;
         }
@@ -181,7 +188,7 @@ public class GameController {
             var closestVisiblePoint = Math.ceil(camera.getX() / 50) * 50;
             var furthestVisiblePoint = Math.ceil((camera.getX() + SCREEN_WIDTH) / 50) * 50;
             for (double x = closestVisiblePoint; x < furthestVisiblePoint; x += 50) {
-                for (double y = 0; y < LEVEL_HEIGHT; y += 50) {
+                for (double y = 0; y < levelHeight; y += 50) {
                     var positionMonde = new Point2D(x, y);
                     Point2D force = getElectricalField(positionMonde);
                     UtilitairesDessins.dessinerVecteurForce(
@@ -193,9 +200,17 @@ public class GameController {
             }
         }
 
-        if (time < START_LEVEL_TIME_PERIOD) {
+        if (time < START_LEVEL_TIME_PERIOD && !testMode) {
             vue.loadLevel(currentLevel);
         }
+    }
+
+    public void enableTestMode() {
+        testMode = true;
+    }
+
+    public void disableTestMode() {
+        testMode = false;
     }
 
     public void checkCollisions(GameObject object) {
@@ -269,7 +284,6 @@ public class GameController {
         for (int i = 0; i < numEnemies; i++) {
             var enemy = new EnemyFish(currentLevel, camera.getX(), this);
             addObject(enemy);
-            ENEMIES.add(enemy);
         }
     }
 

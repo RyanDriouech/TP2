@@ -21,13 +21,13 @@ public abstract class ChargedProjectile extends Projectile {
     @Override
     protected double updateYPos(double deltaTime) {
         var newYPos = super.updateYPos(deltaTime);
-        return Math.clamp(newYPos, 0, MainJavaFX.LEVEL_HEIGHT - taille.getY());
+        return Math.clamp(newYPos, 0, MainJavaFX.levelHeight - taille.getY());
     }
 
     @Override
     protected void updateVelocity() {
         super.updateVelocity();
-        var newYSpeed = position.getY() <= 0 || position.getY() >= MainJavaFX.LEVEL_HEIGHT - taille.getY() ?
+        var newYSpeed = position.getY() <= 0 || position.getY() >= MainJavaFX.levelHeight - taille.getY() ?
                 -velocite.getY() :
                 velocite.getY();
         velocite = new Point2D(velocite.getX(), newYSpeed);

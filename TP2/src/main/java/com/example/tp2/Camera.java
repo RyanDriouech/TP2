@@ -24,7 +24,7 @@ public class Camera {
 
     public void adjustPositionX(double x) {
         position = new Point2D(position.getX() + x, position.getY());
-        position = new Point2D(Math.clamp(position.getX(), 0, MainJavaFX.LEVEL_WIDTH - MainJavaFX.SCREEN_WIDTH),
+        position = new Point2D(Math.clamp(position.getX(), 0, MainJavaFX.getLevelWidth() - MainJavaFX.SCREEN_WIDTH),
                 position.getY());
         //System.out.println(position);
         controller.refreshCamera();

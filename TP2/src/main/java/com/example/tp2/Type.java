@@ -10,7 +10,7 @@ public enum Type {
     ;
 
     public enum Plan {
-        ACCUEIL, GAMEPLAY, INFOS
+        ACCUEIL, GAMEPLAY, INFOS, TEST
     }
 
     public enum Projectiles {

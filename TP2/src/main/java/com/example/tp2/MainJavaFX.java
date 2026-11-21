@@ -23,13 +23,13 @@ import java.util.Random;
 
 public class MainJavaFX extends Application {
     public static final double SCREEN_WIDTH = 900, SCREEN_HEIGHT = 520;
-    public static final double LEVEL_WIDTH = SCREEN_WIDTH * 8, LEVEL_HEIGHT = 520;
+    public static double levelWidth = SCREEN_WIDTH * 8, levelHeight = 520;
 
     public Pane root = new Pane();
     public Scene scene = new Scene(root, SCREEN_WIDTH, SCREEN_HEIGHT);
     public Pane camera = new Pane();
-    public Canvas bgCanvas = new Canvas(LEVEL_WIDTH, LEVEL_HEIGHT);
-    public Canvas actionCanvas = new Canvas(LEVEL_WIDTH, LEVEL_HEIGHT);
+    public Canvas bgCanvas = new Canvas(levelWidth, levelHeight);
+    public Canvas actionCanvas = new Canvas(levelWidth, levelHeight);
     public Canvas GUICanvas = new Canvas(SCREEN_WIDTH, SCREEN_HEIGHT);
     public GraphicsContext bgContext = bgCanvas.getGraphicsContext2D();
     public GraphicsContext actionContext = actionCanvas.getGraphicsContext2D();
@@ -54,8 +54,8 @@ public class MainJavaFX extends Application {
             public void handle(long now) {
                 double deltaTemps = (now - lastTime) * 1e-9;
 
-                if (currentPlan == Type.Plan.GAMEPLAY && !paused) {
-                    actionContext.clearRect(0, 0, LEVEL_WIDTH, LEVEL_HEIGHT);
+                if ((currentPlan == Type.Plan.GAMEPLAY || currentPlan == Type.Plan.TEST) && !paused) {
+                    actionContext.clearRect(0, 0, levelWidth, levelHeight);
                     loadGUI();
                     controller.nextTick(deltaTemps, actionContext);
                 }
@@ -75,7 +75,7 @@ public class MainJavaFX extends Application {
                     loadNewScreen(Type.Plan.ACCUEIL);
                 }
                 case P -> {
-                    if (currentPlan == Type.Plan.GAMEPLAY) {
+                    if (currentPlan == Type.Plan.GAMEPLAY || currentPlan == Type.Plan.TEST) {
                         paused = !paused;
 
                         GUIContext.setFill(Color.color(0, 0, 0, 0.5));
@@ -94,7 +94,7 @@ public class MainJavaFX extends Application {
                 }
                 default -> {
                     Input.setKeyPressed(e.getCode(), true);
-                    if (currentPlan == Type.Plan.GAMEPLAY) {
+                    if (currentPlan == Type.Plan.GAMEPLAY || currentPlan == Type.Plan.TEST) {
                         controller.inputController();
                     }
                 }
@@ -127,6 +127,13 @@ public class MainJavaFX extends Application {
             case ACCUEIL -> loadMainMenu();
             case GAMEPLAY -> {
                 loadGameplay();
+                controller.disableTestMode();
+                levelWidth = SCREEN_WIDTH * 8;
+                controller.reset(1);
+            }
+            case TEST -> {
+                loadTestField();
+                controller.enableTestMode();
                 controller.reset(1);
             }
             case INFOS -> loadInfos();
@@ -153,12 +160,17 @@ public class MainJavaFX extends Application {
         buttons.setAlignment(Pos.CENTER);
 
         Button btnJouer = new Button("Jouer !");
+
+        //REPLACE U-BOAT WITH ANY FIGHT!
+        Button btnTest = new Button("Test U-Boat Fight");
+        btnTest.setOnAction(_ -> {loadNewScreen(Type.Plan.TEST);});
+
         Button btnInfos = new Button("Infos");
 
         btnJouer.setOnAction(_ -> loadNewScreen(Type.Plan.GAMEPLAY));
         btnInfos.setOnAction(_ -> loadNewScreen(Type.Plan.INFOS));
 
-        buttons.getChildren().addAll(btnJouer, btnInfos);
+        buttons.getChildren().addAll(btnJouer, btnTest, btnInfos);
 
         accueil.getChildren().addAll(logo, buttons);
         hBox.getChildren().add(accueil);
@@ -166,6 +178,12 @@ public class MainJavaFX extends Application {
     }
 
     public void loadGameplay() {
+        bgCanvas = new Canvas(levelWidth, levelHeight);
+        actionCanvas = new Canvas(levelWidth, levelHeight);
+
+        actionContext = actionCanvas.getGraphicsContext2D();
+        bgContext = bgCanvas.getGraphicsContext2D();
+
         root.getChildren().clear();
         camera.getChildren().clear();
         camera.getChildren().add(bgCanvas);
@@ -175,16 +193,22 @@ public class MainJavaFX extends Application {
 
         //eau
         bgContext.setFill(Color.hsb(random.nextInt(190, 270), 0.84, 1));
-        bgContext.fillRect(0, 0, LEVEL_WIDTH, LEVEL_HEIGHT);
+        bgContext.fillRect(0, 0, levelWidth, levelHeight);
 
         //Decor
         int spacing = 0;
-        for (int i = 0; i * 120 < LEVEL_WIDTH; i++) {
-            bgContext.drawImage(ResourcesManager.getDecor(-1, -1), 80 * i + spacing, LEVEL_HEIGHT - 119 + 10);
+        for (int i = 0; i * 120 < levelWidth; i++) {
+            bgContext.drawImage(ResourcesManager.getDecor(-1, -1), 80 * i + spacing, levelHeight - 119 + 10);
             spacing += random.nextInt(50, 100);
         }
 
         loadGUI();
+    }
+
+    public void loadTestField() {
+        levelWidth = SCREEN_WIDTH * 3;
+
+        loadGameplay();
     }
 
     public void loadGUI() {
@@ -259,7 +283,15 @@ public class MainJavaFX extends Application {
         GUIContext.setFont(Font.font(12));
         GUIContext.fillText("NB Poissons: " + controller.getNbFish(), 20, 80);
         GUIContext.fillText("NB Projectiles:  " + controller.getNbProjectiles(), 20, 100);
-        GUIContext.fillText("Position Gontrand: " + (controller.getJoueur().getPosition().getX() * 100 / LEVEL_WIDTH) + "%", 20, 120);
+        GUIContext.fillText("Position Gontrand: " + (controller.getJoueur().getPosition().getX() * 100 / levelWidth) + "%", 20, 120);
         //GUIContext.fillText("Baril: "+controller.getBaril().estOuvert(), 20, 140);
+    }
+
+    public static double getLevelWidth() {
+        return levelWidth;
+    }
+
+    public static double getLevelHeight() {
+        return levelHeight;
     }
 }

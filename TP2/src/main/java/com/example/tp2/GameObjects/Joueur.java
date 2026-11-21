@@ -4,7 +4,6 @@ import com.example.tp2.*;
 import javafx.geometry.Point2D;
 import javafx.scene.canvas.GraphicsContext;
 import javafx.scene.input.KeyCode;
-import javafx.scene.paint.Color;
 
 import static com.example.tp2.MainJavaFX.SCREEN_HEIGHT;
 
@@ -41,17 +40,11 @@ public class Joueur extends DamageableObject {
 
     @Override
     public void updatePhysics(double deltaTemps) {
-        lifespan += deltaTemps;
         //System.out.println(lifespan+", "+firedTime+", "+inCooldown);
-
         mouvement();
         super.updatePhysics(deltaTemps);
         adjustPosition();
         tirerBalle();
-        if (invulnerable) {
-            updateInvul();
-            //System.out.println(lifespan - timeSinceLastHit);
-        }
     }
 
     private void mouvement() {

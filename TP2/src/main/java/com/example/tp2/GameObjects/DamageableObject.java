@@ -11,6 +11,15 @@ public abstract class DamageableObject extends GameObject {
 
     protected boolean invulnerable = false;
 
+    @Override
+    public void updatePhysics(double deltaTemps) {
+        lifespan += deltaTemps;
+        super.updatePhysics(deltaTemps);
+        if (invulnerable) {
+            updateInvul();
+        }
+    }
+
     public void setHealthPoints(double healthPoints) {
         this.healthPoints = healthPoints;
     }
@@ -24,7 +33,7 @@ public abstract class DamageableObject extends GameObject {
 
         timeSinceLastHit = lifespan;
         secondsOfInvulLeft += addedSecondsOfInvul;
-        this.healthPoints = Math.max(0, healthPoints - damage);
+        this.healthPoints = Math.max(0, this.healthPoints - damage);
         invulnerable = true;
     }
 

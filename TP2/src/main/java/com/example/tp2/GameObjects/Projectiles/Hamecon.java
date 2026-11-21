@@ -40,7 +40,7 @@ public class Hamecon extends Projectile{
             //System.out.println(positionInitial.distance(centerOfRotation) * -Math.sin(2 * lifespan + (3 * Math.PI / 2)));
             return positionInitial.distance(centerOfRotation) * -Math.sin(2 * lifespan + (3 * Math.PI / 2));
         } else {
-            System.out.println(positionInitial.getY() * (1 - lifespan) + centerOfRotation.getY());
+            //System.out.println(positionInitial.getY() * (1 - lifespan) + centerOfRotation.getY());
             return positionInitial.getY() * (1 - lifespan) + centerOfRotation.getY();
         }
     }

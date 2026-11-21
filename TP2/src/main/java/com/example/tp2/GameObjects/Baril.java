@@ -1,11 +1,13 @@
 package com.example.tp2.GameObjects;
 
 import com.example.tp2.Collidable;
+import com.example.tp2.MainJavaFX;
 import com.example.tp2.Type;
 import javafx.geometry.Point2D;
 import javafx.scene.canvas.GraphicsContext;
 import javafx.scene.image.Image;
 
+import javax.management.modelmbean.ModelMBeanAttributeInfo;
 import java.util.Random;
 
 import static com.example.tp2.MainJavaFX.*;
@@ -37,15 +39,15 @@ public class Baril extends GameObject implements Collidable {
     public void init(double currentTime) {
         this.currentTime = currentTime;
         this.image = new Image("baril.png");
-        position = new Point2D(LEVEL_WIDTH * (random.nextDouble(1, 4) / 5), 0);
+        position = new Point2D(MainJavaFX.getLevelWidth() * (random.nextDouble(1, 4) / 5), 0);
         estOuvert = false;
     }
 
     @Override
     protected double updateYPos(double deltaTime) {
         currentTime += deltaTime;
-        System.out.println(currentTime);
-        return ((LEVEL_HEIGHT - taille.getY()) / 2) * Math.sin(2 * Math.PI * currentTime / periode) + ((LEVEL_HEIGHT - taille.getY()) / 2);
+        //System.out.println(currentTime);
+        return ((MainJavaFX.getLevelHeight() - taille.getY()) / 2) * Math.sin(2 * Math.PI * currentTime / periode) + ((MainJavaFX.getLevelHeight() - taille.getY()) / 2);
     }
 
     @Override
