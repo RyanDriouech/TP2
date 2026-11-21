@@ -7,7 +7,7 @@ import javafx.scene.canvas.GraphicsContext;
 
 public class MagneticTorpedo extends ChargedProjectile {
     public MagneticTorpedo(Point2D position, GameController controller, GameObject whatFiredIt) {
-        super(position, "magneticTorpedo.png", whatFiredIt, 70*4, 6*4);
+        super(position, "magneticTorpedo.png", whatFiredIt);
         this.velocite = new Point2D(0,0);
         this.VELOCITE_MAX = 600;
         this.acceleration = new Point2D(0,0);

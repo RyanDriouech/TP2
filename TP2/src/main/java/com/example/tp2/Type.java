@@ -36,7 +36,7 @@ public enum Type {
                     return new TrioHippocampes(position, controller, whatFiredIt);
                 }
                 case BoiteSardines -> {
-                    return new MagneticTorpedo(position, controller, whatFiredIt);
+                    return new BoiteSardines(position, controller, whatFiredIt);
                 }
                 case Hamecon -> {
                     return new Hamecon(position/*, controller*/, whatFiredIt);

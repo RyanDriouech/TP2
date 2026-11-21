@@ -11,8 +11,7 @@ public class UBoat extends Enemy {
 
     public UBoat(double cameraPositionX) {
         this.healthPoints = 50;
-        var defImage = new Image("uboat.png");
-        this.image = new Image("uboat.png", defImage.getWidth() * 4, defImage.getHeight() * 4, false, false);
+        this.image = new Image("uboat.png");
         var rng = new Random();
         this.position = new Point2D(
                 MainJavaFX.SCREEN_WIDTH - 10 + cameraPositionX,
