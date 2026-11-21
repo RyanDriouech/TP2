@@ -91,6 +91,9 @@ public class GameController {
     public void addObject(GameObject object) {
         object.setController(this);
         TEMP_OBJ.add(object);
+        if (object instanceof Enemy enemy) {
+            ENEMIES.add(enemy);
+        }
     }
 
     public void deleteObject(GameObject object) {

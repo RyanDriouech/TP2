@@ -11,7 +11,8 @@ public class UBoat extends Enemy {
 
     public UBoat(double cameraPositionX) {
         this.healthPoints = 50;
-        this.image = new Image("uboat.png");
+        var defImage = new Image("uboat.png");
+        this.image = new Image("uboat.png", defImage.getWidth() * 4, defImage.getHeight() * 4, false, false);
         var rng = new Random();
         this.position = new Point2D(
                 MainJavaFX.SCREEN_WIDTH - 10 + cameraPositionX,
@@ -20,6 +21,7 @@ public class UBoat extends Enemy {
         this.velocite = new Point2D(0,0);
         this.acceleration = new Point2D(0,0);
         this.taille = new Point2D(image.getWidth(), image.getHeight());
+        this.charge = this.charge * 2;
     }
 
     public void fireMagneticTorpedo() {

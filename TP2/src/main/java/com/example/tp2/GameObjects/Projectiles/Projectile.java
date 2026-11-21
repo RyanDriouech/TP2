@@ -21,6 +21,16 @@ public class Projectile extends GameObject implements Collidable, Despawnable {
         this.whatFiredIt = whatFiredIt;
     }
 
+    public Projectile(Point2D spawnPosition, String URL, GameObject whatFiredIt, double xSize, double ySize) {
+        this.image = ResourcesManager.getResizedImageFromPackage("/projectiles/" + URL, xSize, ySize);
+        this.taille = new Point2D(image.getWidth(), image.getHeight());
+        this.position = new Point2D(spawnPosition.getX() - taille.getY() / 2, spawnPosition.getY() - taille.getY() / 2);
+        this.velocite = new Point2D(500, 0);
+        this.VELOCITE_MAX = -1;
+        this.acceleration = new Point2D(0, 0);
+        this.whatFiredIt = whatFiredIt;
+    }
+
     public void dealDamage(DamageableObject object) {
         if (object instanceof Joueur joueur) {
             joueur.takeDamage(this.damage, this.secondsOfInvul);

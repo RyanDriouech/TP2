@@ -11,6 +11,10 @@ public abstract class ChargedProjectile extends Projectile {
         super(spawnPosition, URL, whatFiredIt);
     }
 
+    public ChargedProjectile(Point2D spawnPosition, String URL, GameObject whatFiredIt, double xSize, double ySize) {
+        super(spawnPosition, URL, whatFiredIt, xSize, ySize);
+    }
+
     @Override
     public void updatePhysics(double deltaTemps) {
         var elecField = controller.getElectricalField(position);
