@@ -60,13 +60,12 @@ public class UBoat extends Enemy {
         var cooldown = 3;
 
         if (currentTime >= timeSinceLastFired + cooldown) {
-            fireMagneticTorpedo();
-            //switch (rng.nextInt(4)) {
-            //    case 0 -> fireMagneticTorpedo();
-            //    case 1 -> fireFragTorpedo();
-            //    case 2 -> fireNavalMine();
-            //    case 3 -> fireGuns();
-            //}
+            switch (rng.nextInt(4)) {
+                case 0 -> fireMagneticTorpedo();
+                case 1 -> fireFragTorpedo();
+                case 2 -> fireNavalMine();
+                case 3 -> fireGuns();
+            }
             timeSinceLastFired = currentTime;
         }
     }
