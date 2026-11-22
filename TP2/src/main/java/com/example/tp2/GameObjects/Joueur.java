@@ -8,6 +8,7 @@ import javafx.scene.input.KeyCode;
 import static com.example.tp2.MainJavaFX.SCREEN_HEIGHT;
 
 public class Joueur extends DamageableObject {
+    private final double CHARGE = -900;
     private final double COOLDOWN = 0.5;
     private final double ACCELERATION_RATE = 1000;
     //booleans
