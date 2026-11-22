@@ -37,6 +37,7 @@ public class GameController {
     private boolean gameOver = false;
     private boolean testMode = false;
     private boolean bossSpawned = false;
+    private boolean cameraLocked = false;
 
     public GameController(MainJavaFX vue) {
         this.init();
@@ -110,6 +111,7 @@ public class GameController {
     public void reset(int level) {
         camera.reset();
         joueur.reset();
+        bossSpawned = false;
         timeSinceGameOver = gameOver ? timeSinceGameOver - time : -1;
         time = 0;
         baril.init(time);
@@ -169,6 +171,8 @@ public class GameController {
 
         if (testMode && !bossSpawned) {
             addObject(new UBoat(camera.getX()));
+            limitLineX = SCREEN_WIDTH * 1 / 2;
+            cameraLocked = true;
             bossSpawned = true;
         }
 
@@ -242,21 +246,34 @@ public class GameController {
     }
 
     public Point2D getElectricalField(Point2D objectPos) {
-        var coulombConst = 200;
         Point2D res = new Point2D(0, 0);
 
         for (Enemy enemy : ENEMIES) {
             var enemyPos = enemy.getPosition().add(enemy.getTaille().multiply(0.5));
             var charge = enemy.getCHARGE();
-            var difference = objectPos.subtract(enemyPos);
-            var dist = Math.max(difference.magnitude(), 1);
 
-            var moduleField = coulombConst * charge / Math.pow(dist, 2);
-            var electricalField = difference.normalize().multiply(moduleField);
+            var electricalField = calculateElectricalField(objectPos, enemyPos, charge);
             res = new Point2D(res.getX() + electricalField.getX(), res.getY() + electricalField.getY());
         }
 
         return res;
+    }
+
+    public Point2D getPlayerElectricalField(Point2D objectPos) {
+        var playerPos = joueur.getPosition();
+        var charge = joueur.getCHARGE();
+
+        return calculateElectricalField(objectPos, playerPos, charge);
+    }
+
+    public Point2D calculateElectricalField(Point2D origin, Point2D otherPos, double charge) {
+        var coulombConst = 200;
+
+        var difference = origin.subtract(otherPos);
+        var dist = Math.max(difference.magnitude(), 1);
+
+        var moduleField = coulombConst * charge / Math.pow(dist, 2);
+        return difference.normalize().multiply(moduleField);
     }
 
     public double getLimitLineX() {
@@ -275,8 +292,8 @@ public class GameController {
         }
     }
 
-    public void spawnProjectile(Point2D projectileSpawn, GameObject whatFiredIt) {
-        var projectileFired = Type.Projectiles.getProjectile(currentProjectileType, projectileSpawn, this, whatFiredIt);
+    public void spawnProjectile(Point2D projectileSpawn, Type.Projectiles projectile, GameObject whatFiredIt) {
+        var projectileFired = Type.Projectiles.getProjectile(projectile, projectileSpawn, this, whatFiredIt);
         addObject(projectileFired);
     }
 
@@ -330,5 +347,9 @@ public class GameController {
         if (Input.isKeyPressed(KeyCode.F)) {
             showingForces = !showingForces;
         }
+    }
+
+    public boolean isCameraLocked() {
+        return cameraLocked;
     }
 }

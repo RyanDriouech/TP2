@@ -2,6 +2,7 @@ package com.example.tp2.GameObjects.Projectiles;
 
 import com.example.tp2.GameController;
 import com.example.tp2.GameObjects.GameObject;
+import com.example.tp2.GameObjects.UBoat;
 import javafx.geometry.Point2D;
 import javafx.scene.canvas.GraphicsContext;
 
@@ -10,19 +11,20 @@ public class MagneticTorpedo extends ChargedProjectile {
 
     public MagneticTorpedo(Point2D position, GameController controller, GameObject whatFiredIt) {
         super(position, "magneticTorpedo.png", whatFiredIt);
-        this.velocite = new Point2D(600, 0);
-        this.VELOCITE_MAX = 800;
+        this.velocite = new Point2D(300, 0);
+        if (whatFiredIt.getClass().equals(UBoat.class)) this.velocite = this.velocite.multiply(-1);
+        this.VELOCITE_MAX = 500;
         this.acceleration = new Point2D(0, 0);
         this.controller = controller;
+        this.damage = 50;
         calculateMaxYSpeed();
     }
 
     @Override
-    public void updateVelocity() {
-        velocite = new Point2D(
-                velocite.getX(),
-                Math.clamp(velocite.getY(), -maxYSpeed, maxYSpeed)
-        );
+    public void updateVelocity(double deltaTime) {
+        var currentXSpeed = velocite.getX();
+        super.updateVelocity(deltaTime);
+        velocite = new Point2D(currentXSpeed, velocite.getY());
     }
 
     @Override
@@ -36,5 +38,12 @@ public class MagneticTorpedo extends ChargedProjectile {
 
     public void calculateMaxYSpeed() {
         this.maxYSpeed = Math.sqrt(Math.pow(velocite.getX(), 2) + Math.pow(VELOCITE_MAX, 2));
+    }
+
+    @Override
+    public void updatePhysics(double deltaTemps) {
+        var elecField = controller.getPlayerElectricalField(position);
+        acceleration = elecField.multiply(CHARGE);
+        super.updatePhysics(deltaTemps);
     }
 }

@@ -37,16 +37,15 @@ public abstract class GameObject {
     }
 
     public void updatePhysics(double deltaTemps) {
-        this.velocite = velocite.add(acceleration.multiply(deltaTemps));
-
-        updateVelocity();
+        updateVelocity(deltaTemps);
         var newXPos = updateXPos(deltaTemps);
         var newYPos = updateYPos(deltaTemps);
 
         this.position = new Point2D(newXPos, newYPos);
     }
 
-    protected void updateVelocity() {
+    protected void updateVelocity(double deltaTemps) {
+        this.velocite = velocite.add(acceleration.multiply(deltaTemps));
         if (VELOCITE_MAX != -1) {
             var velocityDirection = this.velocite.normalize();
             var clampedVelocity = Math.clamp(velocite.magnitude(), 0, VELOCITE_MAX);

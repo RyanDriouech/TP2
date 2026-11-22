@@ -9,7 +9,7 @@ import javafx.geometry.Point2D;
 public class Projectile extends GameObject implements Collidable, Despawnable {
     protected GameObject whatFiredIt;
     protected double damage = 1;
-    protected double secondsOfInvul = 0;
+    protected double secondsOfInvul = 2;
 
     public Projectile(Point2D spawnPosition, String URL, GameObject whatFiredIt) {
         this.image = ResourcesManager.getImageFromPackage("/projectiles/" + URL);
@@ -42,7 +42,12 @@ public class Projectile extends GameObject implements Collidable, Despawnable {
 
     @Override
     public void manageCollision(GameObject otherObject) {
-        if (whatFiredIt.getClass().getSuperclass() == otherObject.getClass().getSuperclass()) { return; }
+        if (
+                whatFiredIt.getClass().getSuperclass() == otherObject.getClass().getSuperclass() ||
+                whatFiredIt.getClass() == otherObject.getClass()
+        ) {
+            return;
+        }
         if (!(otherObject instanceof DamageableObject damageableObject)) { return; }
 
         dealDamage(damageableObject);

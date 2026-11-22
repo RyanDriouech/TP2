@@ -8,7 +8,7 @@ import javafx.scene.input.KeyCode;
 import static com.example.tp2.MainJavaFX.SCREEN_HEIGHT;
 
 public class Joueur extends DamageableObject {
-    private final double CHARGE = -900;
+    private final double CHARGE = -50;
     private final double COOLDOWN = 0.5;
     private final double ACCELERATION_RATE = 1000;
     //booleans
@@ -81,11 +81,22 @@ public class Joueur extends DamageableObject {
     }
 
     private void adjustPosition() {
+        double xLimit;
+        if (!controller.isCameraLocked()) {
+            xLimit = MainJavaFX.SCREEN_WIDTH - taille.getX();
+            double dx = position.getX() - camera.getX() - controller.getLimitLineX() < 0 ?
+                    0 :
+                    position.getX() - camera.getX() - controller.getLimitLineX();
+            camera.adjustPositionX(dx);
+        } else {
+            xLimit = controller.getLimitLineX();
+        }
+
         position = new Point2D(
                 Math.clamp(
                         position.getX(),
                         camera.getX(),
-                        camera.getX() + MainJavaFX.SCREEN_WIDTH - taille.getX()
+                        camera.getX() + xLimit
                 ),
                 Math.clamp(
                         position.getY(),
@@ -93,11 +104,6 @@ public class Joueur extends DamageableObject {
                         camera.getY() + SCREEN_HEIGHT - taille.getY()
                 )
         );
-        double dx = position.getX() - camera.getX() - controller.getLimitLineX() < 0 ?
-                0 :
-                position.getX() - camera.getX() - controller.getLimitLineX();
-
-        camera.adjustPositionX(dx);
         //System.out.println(dx);
         //position = new Point2D(
         //        Math.clamp(this.position.getX(), 0, xLimit),
@@ -119,7 +125,7 @@ public class Joueur extends DamageableObject {
                 position.getY() + taille.getY() / 2.0
         );
 
-        controller.spawnProjectile(projectileSpawn, this);
+        controller.spawnProjectile(projectileSpawn, controller.getCurrentProjectileType(), this);
 
         firedTime = lifespan;
         inCooldown = true;
@@ -151,6 +157,10 @@ public class Joueur extends DamageableObject {
             this.image = ResourcesManager.getImageFromPackage(URL);
             super.draw(context);
         }
+    }
+
+    public double getCHARGE() {
+        return CHARGE;
     }
 
     @Override
