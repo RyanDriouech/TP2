@@ -352,4 +352,12 @@ public class GameController {
     public boolean isCameraLocked() {
         return cameraLocked;
     }
+
+    public void enableCameraLock() {
+        cameraLocked = true;
+    }
+
+    public void disableCameraLock() {
+        cameraLocked = false;
+    }
 }

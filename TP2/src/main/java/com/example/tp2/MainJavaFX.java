@@ -128,6 +128,7 @@ public class MainJavaFX extends Application {
             case GAMEPLAY -> {
                 loadGameplay();
                 controller.disableTestMode();
+                controller.disableCameraLock();
                 levelWidth = SCREEN_WIDTH * 8;
                 controller.reset(1);
             }
