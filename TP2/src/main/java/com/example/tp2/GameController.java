@@ -34,6 +34,7 @@ public class GameController {
 
     private boolean debugging = false;
     private boolean showingForces = false;
+    private boolean showingPlayerForces = false;
     private boolean gameOver = false;
     private boolean testMode = false;
     private boolean bossSpawned = false;
@@ -197,7 +198,9 @@ public class GameController {
             for (double x = closestVisiblePoint; x < furthestVisiblePoint; x += 50) {
                 for (double y = 0; y < levelHeight; y += 50) {
                     var positionMonde = new Point2D(x, y);
-                    Point2D force = getElectricalField(positionMonde);
+                    Point2D force = showingPlayerForces ?
+                            getPlayerElectricalField(positionMonde) :
+                            getElectricalField(positionMonde);
                     UtilitairesDessins.dessinerVecteurForce(
                             positionMonde,
                             force,
@@ -260,7 +263,7 @@ public class GameController {
     }
 
     public Point2D getPlayerElectricalField(Point2D objectPos) {
-        var playerPos = joueur.getPosition();
+        var playerPos = joueur.getPosition().add(joueur.getTaille().multiply(0.5));
         var charge = joueur.getCHARGE();
 
         return calculateElectricalField(objectPos, playerPos, charge);
@@ -348,7 +351,16 @@ public class GameController {
             System.out.println(joueur.getPercentageHealth());
         }
         if (Input.isKeyPressed(KeyCode.F)) {
-            showingForces = !showingForces;
+            if (!showingForces) {
+                showingForces = true;
+            } else {
+                if (showingPlayerForces) {
+                    showingPlayerForces = false;
+                    showingForces = false;
+                } else {
+                    showingPlayerForces = true;
+                }
+            }
         }
     }
 

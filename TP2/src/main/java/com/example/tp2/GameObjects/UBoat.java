@@ -78,7 +78,9 @@ public class UBoat extends Enemy {
     }
 
     public void fireFragTorpedo() {
-        System.out.println("Fired Frag Torpedo");
+        Point2D spawnPoint = rng.nextInt(2) == 0 ? UPPER_TORP_TUBE_POS : LOWER_TORP_TUBE_POS;
+        spawnPoint = spawnPoint.add(position);
+        controller.spawnProjectile(spawnPoint, Type.Projectiles.FragTorpedo, this);
     }
 
     public void fireNavalMine() {
