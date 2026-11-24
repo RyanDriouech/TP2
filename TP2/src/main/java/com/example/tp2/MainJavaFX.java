@@ -115,11 +115,6 @@ public class MainJavaFX extends Application {
         stage.show();
     }
 
-    public void refreshCamera(double x, double y) {
-        camera.setLayoutX(-x);
-        camera.setLayoutY(-y);
-    }
-
     /**
      * Réintialise la fenêtre puis ajoute tous les composants du plan à la fenêtre
      */
@@ -263,7 +258,7 @@ public class MainJavaFX extends Application {
         GUIContext.setFont(Font.font(12));
         GUIContext.fillText("NB Poissons: " + controller.getNbFish(), 20, 80);
         GUIContext.fillText("NB Projectiles:  " + controller.getNbProjectiles(), 20, 100);
-        GUIContext.fillText("Position Gontrand: " + (controller.getJoueur().getPosition().getX() * 100 / LEVEL_WIDTH) + "%", 20, 120);
+        GUIContext.fillText("Position Gontrand: " + (controller.getJoueur().getWorldPosition().getX() * 100 / LEVEL_WIDTH) + "%", 20, 120);
         //GUIContext.fillText("Baril: "+controller.getBaril().estOuvert(), 20, 140);
     }
 }

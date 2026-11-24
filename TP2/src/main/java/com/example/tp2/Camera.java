@@ -3,19 +3,23 @@ package com.example.tp2;
 import javafx.geometry.Point2D;
 
 public class Camera {
-    private Point2D position = new Point2D(0, 0);
+    private Point2D worldPosition = new Point2D(0, 0);
     private GameController controller;
 
+    public Point2D getWorldPosition() {
+        return worldPosition;
+    }
+
     public double getX() {
-        return position.getX();
+        return worldPosition.getX();
     }
 
     public double getY() {
-        return position.getY();
+        return worldPosition.getY();
     }
 
     public void reset() {
-        position = new Point2D(0, 0);
+        worldPosition = new Point2D(0, 0);
     }
 
     public Camera(GameController controller) {
@@ -23,10 +27,9 @@ public class Camera {
     }
 
     public void adjustPositionX(double x) {
-        position = new Point2D(position.getX() + x, position.getY());
-        position = new Point2D(Math.clamp(position.getX(), 0, MainJavaFX.LEVEL_WIDTH - MainJavaFX.SCREEN_WIDTH),
-                position.getY());
+        worldPosition = new Point2D(worldPosition.getX() + x, worldPosition.getY());
+        worldPosition = new Point2D(Math.clamp(worldPosition.getX(), 0, MainJavaFX.LEVEL_WIDTH - MainJavaFX.SCREEN_WIDTH),
+                worldPosition.getY());
         //System.out.println(position);
-        controller.refreshCamera();
     }
 }

@@ -8,7 +8,7 @@ import javafx.scene.image.Image;
 import javafx.scene.paint.Color;
 
 public abstract class GameObject {
-    protected Point2D position;
+    protected Point2D worldPosition;
     protected Point2D velocite;
     protected double VELOCITE_MAX = -1;
     protected Point2D acceleration;
@@ -19,12 +19,12 @@ public abstract class GameObject {
     protected Point2D taille;
     protected Color color;
 
-    public Point2D getPosition() {
-        return position;
+    public Point2D getWorldPosition() {
+        return worldPosition;
     }
 
-    public void setPosition(Point2D pos) {
-        position = pos;
+    public void setWorldPosition(Point2D pos) {
+        worldPosition = pos;
     }
 
     public Point2D getTaille() {
@@ -38,7 +38,7 @@ public abstract class GameObject {
         var newXPos = updateXPos(deltaTemps);
         var newYPos = updateYPos(deltaTemps);
 
-        this.position = new Point2D(newXPos, newYPos);
+        this.worldPosition = new Point2D(newXPos, newYPos);
     }
 
     protected void updateVelocity() {
@@ -50,30 +50,30 @@ public abstract class GameObject {
     }
 
     protected double updateXPos(double deltaTime) {
-        return position.getX() + velocite.getX() * deltaTime;
+        return worldPosition.getX() + velocite.getX() * deltaTime;
     }
 
     protected double updateYPos(double deltaTime) {
-        return position.getY() + velocite.getY() * deltaTime;
+        return worldPosition.getY() + velocite.getY() * deltaTime;
     }
 
     public boolean checkCollisions(GameObject otherObject) {
         return (
-                this.position.getX() + this.taille.getX() >= otherObject.position.getX() &&
-                this.position.getX() <= otherObject.position.getX() + otherObject.taille.getX() &&
-                this.position.getY() + this.taille.getY() >= otherObject.position.getY() &&
-                this.position.getY() <= otherObject.position.getY() + otherObject.taille.getY()
+                this.worldPosition.getX() + this.taille.getX() >= otherObject.worldPosition.getX() &&
+                this.worldPosition.getX() <= otherObject.worldPosition.getX() + otherObject.taille.getX() &&
+                this.worldPosition.getY() + this.taille.getY() >= otherObject.worldPosition.getY() &&
+                this.worldPosition.getY() <= otherObject.worldPosition.getY() + otherObject.taille.getY()
         );
     }
 
-    public void draw(GraphicsContext context) {
-        context.drawImage(image, position.getX(), position.getY());
+    public void draw(GraphicsContext context, Point2D screenPosition) {
+        context.drawImage(image, screenPosition.getX(), screenPosition.getY());
     }
 
-    public void debugDraw(GraphicsContext context) {
-        this.draw(context);
+    public void debugDraw(GraphicsContext context, Point2D screenPosition) {
+        this.draw(context, screenPosition);
         context.setStroke(Color.YELLOW);
         context.setLineWidth(2);
-        context.strokeRect(position.getX(), position.getY(), taille.getX(), taille.getY());
+        context.strokeRect(screenPosition.getX(), screenPosition.getY(), taille.getX(), taille.getY());
     }
 }

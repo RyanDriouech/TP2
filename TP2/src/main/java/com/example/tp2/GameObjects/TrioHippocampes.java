@@ -40,7 +40,7 @@ public class TrioHippocampes extends Projectile {
      */
     private void triplicate(GameController controller) {
         for (int i = 0; i < 2; i++) {
-            controller.addObject(new TrioHippocampes(position));
+            controller.addObject(new TrioHippocampes(worldPosition));
         }
     }
 }

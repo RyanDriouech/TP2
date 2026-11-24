@@ -21,7 +21,7 @@ public class Enemy extends GameObject {
                 tailleY
         );
 
-        this.position = new Point2D(
+        this.worldPosition = new Point2D(
                 MainJavaFX.SCREEN_WIDTH - 10 + cameraPositionX,
                 rng.nextDouble(MainJavaFX.SCREEN_HEIGHT / 5, MainJavaFX.SCREEN_HEIGHT * 4 / 5)
         );

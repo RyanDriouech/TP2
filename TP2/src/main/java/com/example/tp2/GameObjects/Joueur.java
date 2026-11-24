@@ -33,7 +33,7 @@ public class Joueur extends GameObject {
     }
 
     public boolean crossFinishLine() {
-        return position.getX() > camera.getX() + MainJavaFX.SCREEN_WIDTH - taille.getX() - 1;
+        return worldPosition.getX() > camera.getX() + MainJavaFX.SCREEN_WIDTH - taille.getX() - 1;
     }
 
     public void takeDamage(double damage) {
@@ -49,14 +49,14 @@ public class Joueur extends GameObject {
     }
 
     public void reset() {
-        position = new Point2D(0, SCREEN_HEIGHT / 2 - taille.getY() / 2);
+        worldPosition = new Point2D(0, SCREEN_HEIGHT / 2 - taille.getY() / 2);
         velocite = new Point2D(VELOCITE_MAX, 0);
         invincible = false;
     }
 
     public Joueur(GameController controller) {
         this.taille = new Point2D(102, 90);
-        this.position = new Point2D(0, SCREEN_HEIGHT / 2 - this.taille.getY() / 2);
+        this.worldPosition = new Point2D(0, SCREEN_HEIGHT / 2 - this.taille.getY() / 2);
         this.VELOCITE_MAX = 400;
         this.velocite = new Point2D(VELOCITE_MAX, 0);
         this.acceleration = new Point2D(0, 0);
@@ -115,21 +115,21 @@ public class Joueur extends GameObject {
     }
 
     private void adjustPosition() {
-        position = new Point2D(
+        worldPosition = new Point2D(
                 Math.clamp(
-                        position.getX(),
+                        worldPosition.getX(),
                         camera.getX(),
                         camera.getX() + MainJavaFX.SCREEN_WIDTH - taille.getX()
                 ),
                 Math.clamp(
-                        position.getY(),
+                        worldPosition.getY(),
                         camera.getY(),
                         camera.getY() + SCREEN_HEIGHT - taille.getY()
                 )
         );
-        double dx = position.getX() - camera.getX() - GameController.LIMIT_LINE_X < 0 ?
+        double dx = worldPosition.getX() - camera.getX() - GameController.LIMIT_LINE_X < 0 ?
                 0 :
-                position.getX() - camera.getX() - GameController.LIMIT_LINE_X;
+                worldPosition.getX() - camera.getX() - GameController.LIMIT_LINE_X;
 
         camera.adjustPositionX(dx);
         //System.out.println(dx);
@@ -149,8 +149,8 @@ public class Joueur extends GameObject {
         if (!space || inCooldown) return;
 
         Point2D projectileSpawn = new Point2D(
-                position.getX() + taille.getX() / 2.0,
-                position.getY() + taille.getY() / 2.0
+                worldPosition.getX() + taille.getX() / 2.0,
+                worldPosition.getY() + taille.getY() / 2.0
         );
 
         controller.spawnProjectile(projectileSpawn);
@@ -160,7 +160,7 @@ public class Joueur extends GameObject {
     }
 
     @Override
-    public void draw(GraphicsContext context) {
+    public void draw(GraphicsContext context, Point2D screenPosition) {
         String URL;
 
         if (!invincible) {
@@ -183,7 +183,7 @@ public class Joueur extends GameObject {
 
         if (!(invincible && ((lifespan-timeSinceLastHit)*4 % 2 < 0.5))) {
             this.image = ResourcesManager.getImageFromPackage(URL);
-            super.draw(context);
+            super.draw(context, screenPosition);
         }
     }
 }

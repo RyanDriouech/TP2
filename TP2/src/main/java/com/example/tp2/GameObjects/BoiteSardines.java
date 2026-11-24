@@ -21,7 +21,7 @@ public class BoiteSardines extends Projectile {
 
     @Override
     public void updatePhysics(double deltaTemps) {
-        var elecField = controller.getElectricalField(position);
+        var elecField = controller.getElectricalField(worldPosition);
         acceleration = elecField.multiply(CHARGE);
         super.updatePhysics(deltaTemps);
     }
@@ -35,7 +35,7 @@ public class BoiteSardines extends Projectile {
     @Override
     protected void updateVelocity() {
         super.updateVelocity();
-        var newYSpeed = position.getY() <= 0 || position.getY() >= MainJavaFX.LEVEL_HEIGHT - taille.getY() ?
+        var newYSpeed = worldPosition.getY() <= 0 || worldPosition.getY() >= MainJavaFX.LEVEL_HEIGHT - taille.getY() ?
                 -velocite.getY() :
                 velocite.getY();
         velocite = new Point2D(velocite.getX(), newYSpeed);

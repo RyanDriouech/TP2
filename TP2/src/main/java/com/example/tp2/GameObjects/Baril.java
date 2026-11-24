@@ -35,17 +35,12 @@ public class Baril extends GameObject {
 
     public void init() {
         this.image = new Image("baril.png");
-        position = new Point2D(LEVEL_WIDTH * (random.nextDouble(1, 4) / 5), 0);
+        worldPosition = new Point2D(LEVEL_WIDTH * (random.nextDouble(1, 4) / 5), 0);
         estOuvert = false;
     }
 
     @Override
     protected double updateYPos(double lifespan) {
         return ((LEVEL_HEIGHT - taille.getY()) / 2) * Math.sin(2 * Math.PI * lifespan / periode) + ((LEVEL_HEIGHT - taille.getY()) / 2);
-    }
-
-    @Override
-    public void draw(GraphicsContext context) {
-        super.draw(context);
     }
 }

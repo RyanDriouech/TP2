@@ -91,10 +91,6 @@ public class GameController {
         TEMP_OBJ.add(object);
     }
 
-    public void refreshCamera() {
-        vue.refreshCamera(camera.getX(), camera.getY());
-    }
-
     public void reset(int level) {
         camera.reset();
         joueur.reset();
@@ -114,8 +110,8 @@ public class GameController {
     public void nextLevel() {
         reset(currentLevel + 1);
         updateSpawnCooldown();
-        System.out.println("x : " + this.baril.getPosition().getX() + ", y : " + this.baril.getPosition().getY());
-        //vue.loadNewScreen(Plan.GAMEPLAY);
+        System.out.println("x : " + this.baril.getWorldPosition().getX() + ", y : " + this.baril.getWorldPosition().getY());
+        //vue.loadNewScreen(Type.Plan.GAMEPLAY);
         vue.loadGameplay();
     }
 
@@ -134,10 +130,11 @@ public class GameController {
                 object.updatePhysics(time);
             }
 
+            var screenPosition = object.getWorldPosition().subtract(camera.getWorldPosition());
             if (debugging) {
-                object.debugDraw(graphicsContext);
+                object.debugDraw(graphicsContext, screenPosition);
             } else {
-                object.draw(graphicsContext);
+                object.draw(graphicsContext, screenPosition);
             }
         }
         //System.out.println(OBJECTS.contains(this.baril));
@@ -223,7 +220,7 @@ public class GameController {
         Point2D res = new Point2D(0, 0);
 
         for (Enemy enemy : ENEMIES) {
-            var enemyPos = enemy.getPosition().add(enemy.getTaille().multiply(0.5));
+            var enemyPos = enemy.getWorldPosition().add(enemy.getTaille().multiply(0.5));
             var charge = enemy.getCHARGE();
             var difference = objectPos.subtract(enemyPos);
             var dist = Math.max(difference.magnitude(), 1);
@@ -238,8 +235,8 @@ public class GameController {
 
     private void flagForDespawn(GameObject object) {
         if (
-                object.getPosition().getX() + object.getTaille().getX() < camera.getX() ||
-                        object.getPosition().getX() > camera.getX() + SCREEN_WIDTH
+                object.getWorldPosition().getX() + object.getTaille().getX() < camera.getX() ||
+                        object.getWorldPosition().getX() > camera.getX() + SCREEN_WIDTH
         ) {
             TRASH_LIST.add(object);
             if (object instanceof Enemy enemy) {
@@ -291,7 +288,7 @@ public class GameController {
         }
         if (Input.isKeyPressed(KeyCode.Y)) {
             camera.adjustPositionX(6000 - camera.getX());
-            joueur.setPosition(new Point2D(6000, 250));
+            joueur.setWorldPosition(new Point2D(6000, 250));
         }
         if (Input.isKeyPressed(KeyCode.BACK_SPACE)) {
             joueur.takeDamage(25);
