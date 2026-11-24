@@ -1,9 +1,9 @@
 package com.example.tp2.GameObjects;
 
 import com.example.tp2.MainJavaFX;
-import com.example.tp2.Type;
+import com.example.tp2.types.Projectiles;
+import com.example.tp2.types.Plan;
 import javafx.geometry.Point2D;
-import javafx.scene.canvas.GraphicsContext;
 import javafx.scene.image.Image;
 
 import java.util.Random;
@@ -74,13 +74,13 @@ public class UBoat extends Enemy {
     public void fireMagneticTorpedo() {
         Point2D spawnPoint = rng.nextInt(2) == 0 ? UPPER_TORP_TUBE_POS : LOWER_TORP_TUBE_POS;
         spawnPoint = spawnPoint.add(position);
-        controller.spawnProjectile(spawnPoint, Type.Projectiles.MagneticTorpedo, this);
+        controller.spawnProjectile(spawnPoint, Projectiles.MagneticTorpedo, this);
     }
 
     public void fireFragTorpedo() {
         Point2D spawnPoint = rng.nextInt(2) == 0 ? UPPER_TORP_TUBE_POS : LOWER_TORP_TUBE_POS;
         spawnPoint = spawnPoint.add(position);
-        controller.spawnProjectile(spawnPoint, Type.Projectiles.FragTorpedo, this);
+        controller.spawnProjectile(spawnPoint, Projectiles.FragTorpedo, this);
     }
 
     public void fireNavalMine() {

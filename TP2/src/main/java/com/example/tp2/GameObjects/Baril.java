@@ -2,15 +2,14 @@ package com.example.tp2.GameObjects;
 
 import com.example.tp2.Collidable;
 import com.example.tp2.MainJavaFX;
-import com.example.tp2.Type;
+import com.example.tp2.types.Projectiles;
+import com.example.tp2.types.Projectiles;
+import com.example.tp2.types.Plan;
 import javafx.geometry.Point2D;
 import javafx.scene.canvas.GraphicsContext;
 import javafx.scene.image.Image;
 
-import javax.management.modelmbean.ModelMBeanAttributeInfo;
 import java.util.Random;
-
-import static com.example.tp2.MainJavaFX.*;
 
 public class Baril extends GameObject implements Collidable {
     private static final double periode = 3;
@@ -18,10 +17,10 @@ public class Baril extends GameObject implements Collidable {
     private boolean estOuvert = false;
     private double currentTime;
 
-    public Type.Projectiles ouvrir(Type.Projectiles currentProjectile) {
+    public Projectiles ouvrir(Projectiles currentProjectile) {
         estOuvert = true;
         this.image = new Image("baril-ouvert.png");
-        return Type.Projectiles.getNewRandomProjectile(currentProjectile);
+        return Projectiles.getNewRandomProjectile(currentProjectile);
     }
 
     public boolean checkIfOpen() {

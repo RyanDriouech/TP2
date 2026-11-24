@@ -11,4 +11,6 @@ module com.example.tp2 {
     opens com.example.tp2.GameObjects to javafx.fxml;
     exports com.example.tp2.GameObjects.Projectiles;
     opens com.example.tp2.GameObjects.Projectiles to javafx.fxml;
+    exports com.example.tp2.types;
+    opens com.example.tp2.types to javafx.fxml;
 }
