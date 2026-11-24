@@ -21,6 +21,7 @@ public class GameController {
     private final ArrayList<GameObject> TEMP_OBJ = new ArrayList<>();
     private final ArrayList<GameObject> TRASH_LIST = new ArrayList<>();
     private final ArrayList<Enemy> ENEMIES = new ArrayList<>();
+    private Enemy testBoss;
     private MainJavaFX vue;
     private Camera camera;
     private Joueur joueur;
@@ -173,7 +174,7 @@ public class GameController {
         }
 
         if (testMode && !bossSpawned) {
-            addObject(new UBoat(camera.getX()));
+            addObject(testBoss);
             limitLineX = SCREEN_WIDTH * 1 / 2;
             cameraLocked = true;
             bossSpawned = true;
@@ -217,7 +218,8 @@ public class GameController {
         }
     }
 
-    public void enableTestMode() {
+    public void enableTestMode(Enemy boss) {
+        testBoss = boss;
         testMode = true;
     }
 

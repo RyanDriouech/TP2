@@ -2,6 +2,7 @@ package com.example.tp2.GameObjects.Projectiles;
 
 import com.example.tp2.GameController;
 import com.example.tp2.GameObjects.GameObject;
+import com.example.tp2.UtilitairesDessins;
 import javafx.geometry.Point2D;
 import javafx.scene.canvas.GraphicsContext;
 
@@ -47,17 +48,13 @@ public class ShockwaveTorpedo extends Projectile {
                 case 5 -> acceleration = new Point2D(acceleration.getX() + 10000, 0);
                 //default -> throw new AttributeNotFoundException("ShockwaveTorpedo index acceleration spike time not found");
             }
-            System.out.println(acceleration);
+            //System.out.println(acceleration);
             index_acc_spike++;
         }
     }
 
     @Override
     public void draw(GraphicsContext context) {
-        context.save();
-        context.scale(-1, 1);
-        context.translate(-2*position.getX()-taille.getX(), 0);
-        context.drawImage(image, position.getX(), position.getY());
-        context.restore();
+        UtilitairesDessins.drawReversedImage(context, image, position.getX(), position.getY(), taille.getX());
     }
 }

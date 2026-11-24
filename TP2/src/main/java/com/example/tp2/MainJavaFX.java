@@ -1,7 +1,7 @@
 package com.example.tp2;
 
 
-import com.example.tp2.types.Projectiles;
+import com.example.tp2.GameObjects.Requin;
 import com.example.tp2.types.Plan;
 import javafx.animation.AnimationTimer;
 import javafx.application.Application;
@@ -136,8 +136,8 @@ public class MainJavaFX extends Application {
                 controller.reset(1);
             }
             case TEST -> {
-                loadTestField();
-                controller.enableTestMode();
+                loadTestField(3);
+                controller.enableTestMode(selectedPlan.getTestBoss());
                 controller.reset(1);
             }
             case INFOS -> loadInfos();
@@ -165,9 +165,9 @@ public class MainJavaFX extends Application {
 
         Button btnJouer = new Button("Jouer !");
 
-        //REPLACE U-BOAT WITH ANY FIGHT!
-        Button btnTest = new Button("Test U-Boat Fight");
-        btnTest.setOnAction(_ -> {loadNewScreen(Plan.TEST);});
+        //REPLACE U-BOAT IN THE TEST () WITH ANY FIGHT!
+        Button btnTest = new Button("Test a boss Fight");
+        btnTest.setOnAction(_ -> {loadNewScreen(Plan.TEST.set(new Requin(controller.getCamera().getX())));});
 
         Button btnInfos = new Button("Infos");
 
@@ -209,8 +209,8 @@ public class MainJavaFX extends Application {
         loadGUI();
     }
 
-    public void loadTestField() {
-        levelWidth = SCREEN_WIDTH * 3;
+    public void loadTestField(int levelWidthFactor) {
+        levelWidth = SCREEN_WIDTH * levelWidthFactor;
 
         loadGameplay();
     }

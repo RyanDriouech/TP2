@@ -3,6 +3,7 @@ module com.example.tp2 {
     requires javafx.fxml;
     requires jdk.compiler;
     requires java.management;
+    requires jdk.jshell;
 
 
     opens com.example.tp2 to javafx.fxml;

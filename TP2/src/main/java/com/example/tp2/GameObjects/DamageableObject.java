@@ -39,6 +39,7 @@ public abstract class DamageableObject extends GameObject {
 
     public void updateInvul() {
         if (lifespan - timeSinceLastHit > secondsOfInvulLeft) {
+            secondsOfInvulLeft = 0;
             invulnerable = false;
         }
     }

@@ -2,6 +2,7 @@ package com.example.tp2;
 
 import javafx.geometry.Point2D;
 import javafx.scene.canvas.GraphicsContext;
+import javafx.scene.image.Image;
 import javafx.scene.paint.Color;
 
 /**
@@ -79,5 +80,50 @@ public class UtilitairesDessins {
                 3);
 
         context.restore();
+    }
+
+    public static void drawReversedImage(GraphicsContext context, Image image, double x, double y, double w) {
+        context.save();
+        context.scale(-1, 1);
+        context.translate(-2*x-w, 0);
+        context.drawImage(image, x, y);
+        context.restore();
+    }
+
+    public static void drawRotatedImage(GraphicsContext context, Image image, double x, double y, double angle) {
+        drawRotatedImage(context, image, x, y, image.getWidth(), image.getHeight(), angle);
+    }
+
+    public static void drawRotatedImage(GraphicsContext context, Image image, double x, double y, double w, double h, double angle) {
+        context.save();
+        context.rotate(angle);
+        double cx = (x+w)/2;
+        double cy = (y+h)/2;
+        context.drawImage(
+                image,
+                rotateShape(cx, cy, angle).getX()-w/2,
+                rotateShape(cx, cy, angle).getY()-h/2,
+                w,
+                h);
+        context.restore();
+    }
+
+    /**
+     * The context turns at (0, 0), so we recalculate the position to simulate like it's rotate from the (x, y)
+     * @param x The new x coordinate for the center rotation
+     * @param y The new x coordinate for the center rotation
+     * @param angle The angle of rotation
+     * @return The new coordinate for the rotated object
+     */
+    public static Point2D rotateShape(double x, double y, double angle) {
+        System.out.println("x : "+x+",y :"+y);
+        double distance = Math.hypot(x, y);
+        double angle1 = -90+Math.toDegrees(Math.atan2(y, x));
+        double angle2 = Math.toRadians(angle1-angle);
+
+        double x2 = distance * Math.cos(angle2);
+        double y2 = -distance * Math.sin(angle2);
+        System.out.println("x : "+y2+",y :"+x2);
+        return new Point2D(y2, x2);
     }
 }
