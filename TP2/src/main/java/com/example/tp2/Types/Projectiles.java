@@ -1,0 +1,66 @@
+package com.example.tp2.Types;
+
+import com.example.tp2.GameController;
+import com.example.tp2.GameObjects.BoiteSardines;
+import com.example.tp2.GameObjects.EtoileDeMer;
+import com.example.tp2.GameObjects.Projectile;
+import com.example.tp2.GameObjects.TrioHippocampes;
+import javafx.geometry.Point2D;
+
+import java.util.Random;
+
+public enum Projectiles {
+    EtoileDeMer, TrioHippocampes, BoiteSardines;
+
+    public String getImagePath() {
+        String imagePath = "/projectiles";
+        switch (this) {
+            case EtoileDeMer -> {
+                return imagePath + "/etoile.png";
+            }
+            case TrioHippocampes -> {
+                return imagePath + "/hippocampe.png";
+            }
+            case BoiteSardines -> {
+                return imagePath + "/sardines.png";
+            }
+            default -> {
+                return "null.png";
+            }
+        }
+    }
+
+    public static Projectile getProjectile(com.example.tp2.Types.Projectiles type, Point2D position, GameController controller) {
+        switch (type) {
+            case EtoileDeMer -> {
+                return new EtoileDeMer(position);
+            }
+            case TrioHippocampes -> {
+                return new TrioHippocampes(position, controller);
+            }
+            case BoiteSardines -> {
+                return new BoiteSardines(position, controller);
+            }
+            default -> {
+                return new Projectile(position, "null");
+            }
+        }
+    }
+
+    public static Projectiles getNewRandomProjectile(Projectiles projectile) {
+        Random random = new Random();
+        Projectiles[] projectiles = com.example.tp2.Types.Projectiles.values();
+        int index = 0;
+        for (int i = 0; i < projectiles.length; i++) {
+            if (projectiles[i].equals(projectile)) {
+                index = i;
+            }
+        }
+        int newIndex = random.nextInt(projectiles.length - 1);
+        if (newIndex >= index) {
+            newIndex++;
+        }
+        return projectiles[newIndex];
+    }
+}
+

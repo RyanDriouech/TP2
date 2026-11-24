@@ -1,6 +1,8 @@
 package com.example.tp2;
 
 import com.example.tp2.GameObjects.*;
+import com.example.tp2.Types.Projectiles;
+import com.example.tp2.Types.Plan;
 import javafx.geometry.Point2D;
 import javafx.scene.canvas.GraphicsContext;
 import javafx.scene.input.KeyCode;
@@ -29,7 +31,7 @@ public class GameController {
     private double time = 0;
     public double timeSinceGameOver = -1;
 
-    private Type.Projectiles currentProjectileType = Type.Projectiles.EtoileDeMer;
+    private Projectiles currentProjectileType = Projectiles.EtoileDeMer;
 
     private boolean debugging = false;
     private boolean showingForces = false;
@@ -81,7 +83,7 @@ public class GameController {
         return baril;
     }
 
-    public Type.Projectiles getCurrentProjectileType() {
+    public Projectiles getCurrentProjectileType() {
         return currentProjectileType;
     }
 
@@ -113,7 +115,7 @@ public class GameController {
         reset(currentLevel + 1);
         updateSpawnCooldown();
         System.out.println("x : " + this.baril.getPosition().getX() + ", y : " + this.baril.getPosition().getY());
-        //vue.loadNewScreen(Type.Plan.GAMEPLAY);
+        //vue.loadNewScreen(Plan.GAMEPLAY);
         vue.loadGameplay();
     }
 
@@ -151,7 +153,7 @@ public class GameController {
         if (gameOver) {
             vue.loadGameOver();
             if (time > timeSinceGameOver + END_LEVEL_TIME_PERIOD) {
-                vue.loadNewScreen(Type.Plan.ACCUEIL);
+                vue.loadNewScreen(Plan.ACCUEIL);
             }
         }
 
@@ -247,7 +249,7 @@ public class GameController {
     }
 
     public void spawnProjectile(Point2D projectileSpawn) {
-        addObject(Type.Projectiles.getProjectile(currentProjectileType, projectileSpawn, this));
+        addObject(Projectiles.getProjectile(currentProjectileType, projectileSpawn, this));
     }
 
     private void spawnEnemies() {
@@ -273,13 +275,13 @@ public class GameController {
             debugging = !debugging;
         }
         if (Input.isKeyPressed(KeyCode.Q)) {
-            currentProjectileType = Type.Projectiles.EtoileDeMer;
+            currentProjectileType = Projectiles.EtoileDeMer;
         }
         if (Input.isKeyPressed(KeyCode.G)) {//W
-            currentProjectileType = Type.Projectiles.TrioHippocampes;
+            currentProjectileType = Projectiles.TrioHippocampes;
         }
         if (Input.isKeyPressed(KeyCode.E)) {
-            currentProjectileType = Type.Projectiles.BoiteSardines;
+            currentProjectileType = Projectiles.BoiteSardines;
         }
         if (Input.isKeyPressed(KeyCode.R)) {
             joueur.setHealthPoints(joueur.MAX_HEALTH);

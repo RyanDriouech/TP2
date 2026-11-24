@@ -1,6 +1,7 @@
 package com.example.tp2.GameObjects;
 
-import com.example.tp2.Type;
+import com.example.tp2.Types.Projectiles;
+import com.example.tp2.Types.Plan;
 import javafx.geometry.Point2D;
 import javafx.scene.canvas.GraphicsContext;
 import javafx.scene.image.Image;
@@ -14,10 +15,10 @@ public class Baril extends GameObject {
     private Random random = new Random();
     private boolean estOuvert = false;
 
-    public Type.Projectiles ouvrir(Type.Projectiles currentProjectile) {
+    public Projectiles ouvrir(Projectiles currentProjectile) {
         estOuvert = true;
         this.image = new Image("baril-ouvert.png");
-        return Type.Projectiles.getNewRandomProjectile(currentProjectile);
+        return Projectiles.getNewRandomProjectile(currentProjectile);
     }
 
     public boolean checkIfOpen() {

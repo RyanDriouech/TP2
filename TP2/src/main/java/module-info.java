@@ -8,4 +8,6 @@ module com.example.tp2 {
     exports com.example.tp2;
     exports com.example.tp2.GameObjects;
     opens com.example.tp2.GameObjects to javafx.fxml;
+    exports com.example.tp2.Types;
+    opens com.example.tp2.Types to javafx.fxml;
 }

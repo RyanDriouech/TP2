@@ -1,5 +1,7 @@
 package com.example.tp2;
 
+import com.example.tp2.Types.Projectiles;
+import com.example.tp2.Types.Plan;
 import javafx.animation.AnimationTimer;
 import javafx.application.Application;
 import javafx.application.Platform;
@@ -39,7 +41,7 @@ public class MainJavaFX extends Application {
     public Label lpaused = new Label("PAUSED");
     public GameController controller = new GameController(this);
 
-    public Type.Plan currentPlan = Type.Plan.ACCUEIL;
+    public Plan currentPlan = Plan.ACCUEIL;
 
     public boolean paused = false;
 
@@ -56,7 +58,7 @@ public class MainJavaFX extends Application {
             public void handle(long now) {
                 double deltaTemps = (now - lastTime) * 1e-9;
 
-                if (currentPlan == Type.Plan.GAMEPLAY && !paused) {
+                if (currentPlan == Plan.GAMEPLAY && !paused) {
                     actionContext.clearRect(0, 0, LEVEL_WIDTH, LEVEL_HEIGHT);
                     loadGUI();
                     controller.nextTick(deltaTemps, actionContext);
@@ -70,14 +72,14 @@ public class MainJavaFX extends Application {
         scene.setOnKeyPressed(e -> {
             switch (e.getCode()) {
                 case ESCAPE -> {
-                    if (currentPlan == Type.Plan.ACCUEIL) {
+                    if (currentPlan == Plan.ACCUEIL) {
                         Platform.exit();
                         return;
                     }
-                    loadNewScreen(Type.Plan.ACCUEIL);
+                    loadNewScreen(Plan.ACCUEIL);
                 }
                 case P -> {
-                    if (currentPlan == Type.Plan.GAMEPLAY) {
+                    if (currentPlan == Plan.GAMEPLAY) {
                         paused = !paused;
 
                         GUIContext.setFill(Color.color(0, 0, 0, 0.5));
@@ -96,7 +98,7 @@ public class MainJavaFX extends Application {
                 }
                 default -> {
                     Input.setKeyPressed(e.getCode(), true);
-                    if (currentPlan == Type.Plan.GAMEPLAY) {
+                    if (currentPlan == Plan.GAMEPLAY) {
                         controller.inputController();
                     }
                 }
@@ -121,7 +123,7 @@ public class MainJavaFX extends Application {
     /**
      * Réintialise la fenêtre puis ajoute tous les composants du plan à la fenêtre
      */
-    public void loadNewScreen(Type.Plan selectedPlan) {
+    public void loadNewScreen(Plan selectedPlan) {
         currentPlan = selectedPlan;
         root.getChildren().clear();
         camera.getChildren().clear();
@@ -157,8 +159,8 @@ public class MainJavaFX extends Application {
         Button btnJouer = new Button("Jouer !");
         Button btnInfos = new Button("Infos");
 
-        btnJouer.setOnAction(_ -> loadNewScreen(Type.Plan.GAMEPLAY));
-        btnInfos.setOnAction(_ -> loadNewScreen(Type.Plan.INFOS));
+        btnJouer.setOnAction(_ -> loadNewScreen(Plan.GAMEPLAY));
+        btnInfos.setOnAction(_ -> loadNewScreen(Plan.INFOS));
 
         buttons.getChildren().addAll(btnJouer, btnInfos);
 
@@ -235,7 +237,7 @@ public class MainJavaFX extends Application {
 
         Button btnRetour = new Button("Retour");
 
-        btnRetour.setOnAction(_ -> loadNewScreen(Type.Plan.ACCUEIL));
+        btnRetour.setOnAction(_ -> loadNewScreen(Plan.ACCUEIL));
 
         infos.getChildren().addAll(titre, poisson, nom1, nom2, desc, btnRetour);
         hBox.getChildren().add(infos);
