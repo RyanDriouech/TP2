@@ -1,6 +1,7 @@
 package com.example.tp2.GameObjects;
 
 import com.example.tp2.Camera;
+import com.example.tp2.Collidable;
 import com.example.tp2.GameController;
 import javafx.geometry.Point2D;
 import javafx.scene.canvas.GraphicsContext;
@@ -14,10 +15,10 @@ public abstract class GameObject {
     protected Point2D acceleration;
     protected GameController controller;
     protected Image image;
-    protected Camera camera;
 
     protected Point2D taille;
     protected Color color;
+    protected Camera camera;
 
     public Point2D getPosition() {
         return position;
@@ -27,21 +28,24 @@ public abstract class GameObject {
         position = pos;
     }
 
+    public void setController(GameController controller) {
+        this.controller = controller;
+    }
+
     public Point2D getTaille() {
         return taille;
     }
 
     public void updatePhysics(double deltaTemps) {
-        this.velocite = velocite.add(acceleration.multiply(deltaTemps));
-
-        updateVelocity();
+        updateVelocity(deltaTemps);
         var newXPos = updateXPos(deltaTemps);
         var newYPos = updateYPos(deltaTemps);
 
         this.position = new Point2D(newXPos, newYPos);
     }
 
-    protected void updateVelocity() {
+    protected void updateVelocity(double deltaTemps) {
+        this.velocite = velocite.add(acceleration.multiply(deltaTemps));
         if (VELOCITE_MAX != -1) {
             var velocityDirection = this.velocite.normalize();
             var clampedVelocity = Math.clamp(velocite.magnitude(), 0, VELOCITE_MAX);
@@ -58,6 +62,8 @@ public abstract class GameObject {
     }
 
     public boolean checkCollisions(GameObject otherObject) {
+        if (!(this instanceof Collidable)) return false;
+
         return (
                 this.position.getX() + this.taille.getX() >= otherObject.position.getX() &&
                 this.position.getX() <= otherObject.position.getX() + otherObject.taille.getX() &&

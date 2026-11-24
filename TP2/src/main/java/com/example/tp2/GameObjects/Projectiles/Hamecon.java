@@ -1,5 +1,7 @@
-package com.example.tp2.GameObjects;
+package com.example.tp2.GameObjects.Projectiles;
 
+import com.example.tp2.GameObjects.EnemyFish;
+import com.example.tp2.GameObjects.GameObject;
 import javafx.geometry.Point2D;
 import javafx.scene.canvas.GraphicsContext;
 import javafx.scene.paint.Color;
@@ -12,8 +14,8 @@ public class Hamecon extends Projectile{
 
     private boolean isHooking = false;
 
-    public Hamecon(Point2D spawnPosition) {
-        super(spawnPosition, "hamecon.png");
+    public Hamecon(Point2D spawnPosition, GameObject whatFiredIt) {
+        super(spawnPosition, "hamecon.png", whatFiredIt);
         this.positionInitial = spawnPosition;
         this.centerOfRotation = new Point2D(spawnPosition.getX(), YROTATION);
         this.velocite = new Point2D(1000, 0);
@@ -38,17 +40,23 @@ public class Hamecon extends Projectile{
             //System.out.println(positionInitial.distance(centerOfRotation) * -Math.sin(2 * lifespan + (3 * Math.PI / 2)));
             return positionInitial.distance(centerOfRotation) * -Math.sin(2 * lifespan + (3 * Math.PI / 2));
         } else {
-            System.out.println(positionInitial.getY() * (1 - lifespan) + centerOfRotation.getY());
+            //System.out.println(positionInitial.getY() * (1 - lifespan) + centerOfRotation.getY());
             return positionInitial.getY() * (1 - lifespan) + centerOfRotation.getY();
         }
+    }
+
+    @Override
+    public void damageEnemyFish(EnemyFish enemyFish) {
+        hookFish();
+        enemyFish.gettingHooked(position);
     }
 
     public void hookFish() {
         if (!isHooking) {
             positionInitial = new Point2D(position.getX()-centerOfRotation.getX(), position.getY()-centerOfRotation.getY());
             lifespan = 0;
+            isHooking = true;
         }
-        isHooking = true;
     }
 
     @Override

@@ -4,82 +4,48 @@ import com.example.tp2.*;
 import javafx.geometry.Point2D;
 import javafx.scene.canvas.GraphicsContext;
 import javafx.scene.input.KeyCode;
-import javafx.scene.paint.Color;
 
 import static com.example.tp2.MainJavaFX.SCREEN_HEIGHT;
 
-public class Joueur extends GameObject {
+public class Joueur extends DamageableObject {
+    private final double CHARGE = -50;
     private final double COOLDOWN = 0.5;
-    public final double MAX_HEALTH = 100;
     private final double ACCELERATION_RATE = 1000;
-    private final double SECONDS_OF_INVUL = 2;
-
-    private double healthPoints = 100;
-    private double lifespan = 0;
-    private double firedTime = 0;
-    private double timeSinceLastHit = 0;
-
-    private Camera camera;
-
     //booleans
-    private boolean inCooldown = false, isMoving = false, isFacingRight = true, invincible = false;
-
-    public void setHealthPoints(double healthPoints) {
-        this.healthPoints = healthPoints;
-    }
-
-    public double getPercentageHealth() {
-        return healthPoints / MAX_HEALTH;
-    }
+    private boolean inCooldown = false, isMoving = false, isFacingRight = true;
 
     public boolean crossFinishLine() {
         return position.getX() > camera.getX() + MainJavaFX.SCREEN_WIDTH - taille.getX() - 1;
     }
 
-    public void takeDamage(double damage) {
-        if (!invincible) {
-            timeSinceLastHit = lifespan;
-            this.healthPoints = Math.max(0, healthPoints - damage);
-            invincible = true;
-        }
-
-        if (healthPoints <= 0) {
-            controller.sendGameOver();
-        }
-    }
-
     public void reset() {
         position = new Point2D(0, SCREEN_HEIGHT / 2 - taille.getY() / 2);
         velocite = new Point2D(VELOCITE_MAX, 0);
-        invincible = false;
+        invulnerable = false;
     }
 
-    public Joueur(GameController controller) {
+    public Joueur() {
+        this.healthPoints = 100;
         this.taille = new Point2D(102, 90);
         this.position = new Point2D(0, SCREEN_HEIGHT / 2 - this.taille.getY() / 2);
         this.VELOCITE_MAX = 400;
         this.velocite = new Point2D(VELOCITE_MAX, 0);
         this.acceleration = new Point2D(0, 0);
-        this.color = Color.RED;
-        this.controller = controller;
+    }
+
+    @Override
+    public void setController(GameController controller) {
+        super.setController(controller);
         this.camera = controller.getCamera();
     }
 
     @Override
     public void updatePhysics(double deltaTemps) {
-        lifespan += deltaTemps;
         //System.out.println(lifespan+", "+firedTime+", "+inCooldown);
-
         mouvement();
         super.updatePhysics(deltaTemps);
         adjustPosition();
         tirerBalle();
-        if (invincible) {
-            System.out.println(lifespan - timeSinceLastHit);
-        }
-        if (lifespan - timeSinceLastHit > SECONDS_OF_INVUL) {
-            invincible = false;
-        }
     }
 
     private void mouvement() {
@@ -115,11 +81,22 @@ public class Joueur extends GameObject {
     }
 
     private void adjustPosition() {
+        double xLimit;
+        if (!controller.isCameraLocked()) {
+            xLimit = MainJavaFX.SCREEN_WIDTH - taille.getX();
+            double dx = position.getX() - camera.getX() - controller.getLimitLineX() < 0 ?
+                    0 :
+                    position.getX() - camera.getX() - controller.getLimitLineX();
+            camera.adjustPositionX(dx);
+        } else {
+            xLimit = controller.getLimitLineX();
+        }
+
         position = new Point2D(
                 Math.clamp(
                         position.getX(),
                         camera.getX(),
-                        camera.getX() + MainJavaFX.SCREEN_WIDTH - taille.getX()
+                        camera.getX() + xLimit
                 ),
                 Math.clamp(
                         position.getY(),
@@ -127,11 +104,6 @@ public class Joueur extends GameObject {
                         camera.getY() + SCREEN_HEIGHT - taille.getY()
                 )
         );
-        double dx = position.getX() - camera.getX() - GameController.LIMIT_LINE_X < 0 ?
-                0 :
-                position.getX() - camera.getX() - GameController.LIMIT_LINE_X;
-
-        camera.adjustPositionX(dx);
         //System.out.println(dx);
         //position = new Point2D(
         //        Math.clamp(this.position.getX(), 0, xLimit),
@@ -153,7 +125,7 @@ public class Joueur extends GameObject {
                 position.getY() + taille.getY() / 2.0
         );
 
-        controller.spawnProjectile(projectileSpawn);
+        controller.spawnProjectile(projectileSpawn, controller.getCurrentProjectileType(), this);
 
         firedTime = lifespan;
         inCooldown = true;
@@ -163,7 +135,7 @@ public class Joueur extends GameObject {
     public void draw(GraphicsContext context) {
         String URL;
 
-        if (!invincible) {
+        if (!invulnerable) {
             if (isMoving && isFacingRight) {
                 URL = "/gontrand/gontrand-avant.png";
             } else if (isMoving) {
@@ -181,9 +153,23 @@ public class Joueur extends GameObject {
             }
         }
 
-        if (!(invincible && ((lifespan-timeSinceLastHit)*4 % 2 < 0.5))) {
+        if (!(invulnerable && ((lifespan-timeSinceLastHit) * 4 % 2 < 0.5))) {
             this.image = ResourcesManager.getImageFromPackage(URL);
             super.draw(context);
         }
+    }
+
+    public double getCHARGE() {
+        return CHARGE;
+    }
+
+    @Override
+    public void takeDamage(double damage, double addedSecondsOfInvul) {
+        super.takeDamage(damage, addedSecondsOfInvul);
+        if (healthPoints == 0) controller.sendGameOver();
+    }
+
+    public void regenerateMaxHealth() {
+        this.healthPoints = maxHealth;
     }
 }

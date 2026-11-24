@@ -1,6 +1,7 @@
-package com.example.tp2.GameObjects;
+package com.example.tp2.GameObjects.Projectiles;
 
 import com.example.tp2.GameController;
+import com.example.tp2.GameObjects.GameObject;
 import javafx.geometry.Point2D;
 
 import java.util.Random;
@@ -11,13 +12,13 @@ public class TrioHippocampes extends Projectile {
     private double period;
     private double lifespan;
 
-    public TrioHippocampes(Point2D position, GameController controller) {
-        this(position);
+    public TrioHippocampes(Point2D position, GameController controller, GameObject whatFiredIt) {
+        this(position, whatFiredIt);
         triplicate(controller);
     }
 
-    public TrioHippocampes(Point2D position) {
-        super(position, "hippocampe.png");
+    public TrioHippocampes(Point2D position, GameObject whatFiredIt) {
+        super(position, "hippocampe.png", whatFiredIt);
         this.velocite = new Point2D(500, 0);
 
         Random rng = new Random();
@@ -40,7 +41,8 @@ public class TrioHippocampes extends Projectile {
      */
     private void triplicate(GameController controller) {
         for (int i = 0; i < 2; i++) {
-            controller.addObject(new TrioHippocampes(position));
+            var newHippocampe = new TrioHippocampes(position, this.whatFiredIt);
+            controller.addObject(newHippocampe);
         }
     }
 }

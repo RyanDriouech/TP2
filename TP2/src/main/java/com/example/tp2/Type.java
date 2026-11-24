@@ -1,6 +1,7 @@
 package com.example.tp2;
 
 import com.example.tp2.GameObjects.*;
+import com.example.tp2.GameObjects.Projectiles.*;
 import javafx.geometry.Point2D;
 
 import java.util.Random;
@@ -9,11 +10,11 @@ public enum Type {
     ;
 
     public enum Plan {
-        ACCUEIL, GAMEPLAY, INFOS
+        ACCUEIL, GAMEPLAY, INFOS, TEST
     }
 
     public enum Projectiles {
-        EtoileDeMer, TrioHippocampes, BoiteSardines, Hamecon;
+        EtoileDeMer, TrioHippocampes, BoiteSardines, Hamecon, MagneticTorpedo, FragTorpedo, SeaMine, Bullet;
 
         public String getImagePath() {
             String imagePath = "/projectiles";
@@ -26,22 +27,28 @@ public enum Type {
             }
         }
 
-        public static Projectile getProjectile(Type.Projectiles type, Point2D position, GameController controller) {
+        public static Projectile getProjectile(Type.Projectiles type, Point2D position, GameController controller, GameObject whatFiredIt) {
             switch (type) {
                 case EtoileDeMer -> {
-                    return new EtoileDeMer(position);
+                    return new EtoileDeMer(position, whatFiredIt);
                 }
                 case TrioHippocampes -> {
-                    return new TrioHippocampes(position, controller);
+                    return new TrioHippocampes(position, controller, whatFiredIt);
                 }
                 case BoiteSardines -> {
-                    return new BoiteSardines(position, controller);
+                    return new BoiteSardines(position, controller, whatFiredIt);
                 }
                 case Hamecon -> {
-                    return new Hamecon(position/*, controller*/);
+                    return new Hamecon(position/*, controller*/, whatFiredIt);
+                }
+                case MagneticTorpedo -> {
+                    return new MagneticTorpedo(position, controller, whatFiredIt);
+                }
+                case FragTorpedo -> {
+                    return new FragTorpedo(position, controller, whatFiredIt);
                 }
                 default -> {
-                    return new Projectile(position, "null");
+                    return new Projectile(position, "null", whatFiredIt);
                 }
             }
         }
