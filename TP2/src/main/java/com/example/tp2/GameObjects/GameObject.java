@@ -17,6 +17,7 @@ public abstract class GameObject {
     protected Image image;
 
     protected Point2D taille;
+    protected double angle = 0;
     protected Color color;
     protected Camera camera;
 
@@ -40,6 +41,7 @@ public abstract class GameObject {
         updateVelocity(deltaTemps);
         var newXPos = updateXPos(deltaTemps);
         var newYPos = updateYPos(deltaTemps);
+        angle = updateAngle(deltaTemps);
 
         this.position = new Point2D(newXPos, newYPos);
     }
@@ -60,6 +62,8 @@ public abstract class GameObject {
     protected double updateYPos(double deltaTime) {
         return position.getY() + velocite.getY() * deltaTime;
     }
+
+    protected double updateAngle(double deltaTime) {return 0;}
 
     public boolean checkCollisions(GameObject otherObject) {
         if (!(this instanceof Collidable)) return false;

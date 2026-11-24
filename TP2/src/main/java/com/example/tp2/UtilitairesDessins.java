@@ -95,10 +95,12 @@ public class UtilitairesDessins {
     }
 
     public static void drawRotatedImage(GraphicsContext context, Image image, double x, double y, double w, double h, double angle) {
+        context.setFill(Color.RED);
+        context.fillOval(x-2, y-2, 4, 4);
         context.save();
         context.rotate(angle);
-        double cx = (x+w)/2;
-        double cy = (y+h)/2;
+        double cx = x+(w/2);
+        double cy = y+(h/2);
         context.drawImage(
                 image,
                 rotateShape(cx, cy, angle).getX()-w/2,
@@ -106,6 +108,8 @@ public class UtilitairesDessins {
                 w,
                 h);
         context.restore();
+        context.setFill(Color.RED);
+        context.fillOval(cx-2, cy-2, 4, 4);
     }
 
     /**
@@ -116,14 +120,14 @@ public class UtilitairesDessins {
      * @return The new coordinate for the rotated object
      */
     public static Point2D rotateShape(double x, double y, double angle) {
-        System.out.println("x : "+x+",y :"+y);
+        //System.out.println("x : "+x+",y :"+y);
         double distance = Math.hypot(x, y);
         double angle1 = -90+Math.toDegrees(Math.atan2(y, x));
         double angle2 = Math.toRadians(angle1-angle);
 
         double x2 = distance * Math.cos(angle2);
         double y2 = -distance * Math.sin(angle2);
-        System.out.println("x : "+y2+",y :"+x2);
+        //System.out.println("x : "+y2+",y :"+x2);
         return new Point2D(y2, x2);
     }
 }

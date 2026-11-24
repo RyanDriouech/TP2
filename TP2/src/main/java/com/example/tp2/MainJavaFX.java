@@ -106,6 +106,8 @@ public class MainJavaFX extends Application {
 
         scene.setOnKeyReleased(e -> Input.setKeyPressed(e.getCode(), false));
 
+        scene.setOnMousePressed(e -> System.out.println("x : "+e.getX()+",y : "+e.getY()));
+
         stage.setTitle("Gontrand le Flétan");
         Image icone = ResourcesManager.getImageFromPackage("/gontrand/gontrand.png");
         stage.getIcons().add(icone);

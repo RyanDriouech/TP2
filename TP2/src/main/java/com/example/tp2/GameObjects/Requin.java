@@ -12,6 +12,8 @@ import jdk.jshell.execution.Util;
 import java.util.Random;
 
 public class Requin extends Enemy {
+    private Point2D eyePosition;
+    private double lifespan;
 
     public Requin(double cameraPositionX) {
         var rng = new Random();
@@ -25,6 +27,12 @@ public class Requin extends Enemy {
         this.velocite = new Point2D(0,0);
         this.acceleration = new Point2D(0,0);
         this.charge = 0;
+    }
+
+    @Override
+    protected double updateAngle(double deltaTime) {
+        lifespan += deltaTime;
+        return lifespan;
     }
 
     @Override
@@ -42,7 +50,7 @@ public class Requin extends Enemy {
 
     @Override
     public void draw(GraphicsContext context) {
-        double angle = new Point2D(controller.getJoueur().position.getX(), -controller.getJoueur().position.getY()).angle(new Point2D(position.getX(), -position.getY()));
-        UtilitairesDessins.drawRotatedImage(context, image, position.getX(), position.getY(), angle);
+        //double angle = new Point2D(controller.getJoueur().position.getX(), -controller.getJoueur().position.getY()).angle(new Point2D(position.getX(), -position.getY()));
+        UtilitairesDessins.drawRotatedImage(context, image, position.getX(), position.getY(), angle*10);
     }
 }
