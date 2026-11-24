@@ -330,6 +330,9 @@ public class GameController {
         if (Input.isKeyPressed(KeyCode.EQUALS)) {
             currentProjectileType = Type.Projectiles.Hamecon;
         }
+        if (Input.isKeyPressed(KeyCode.O)) {
+            currentProjectileType = Type.Projectiles.ShockwaveTorpedo;
+        }
         if (Input.isKeyPressed(KeyCode.R)) {
             joueur.regenerateMaxHealth();
         }

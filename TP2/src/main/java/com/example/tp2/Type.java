@@ -14,7 +14,7 @@ public enum Type {
     }
 
     public enum Projectiles {
-        EtoileDeMer, TrioHippocampes, BoiteSardines, Hamecon, MagneticTorpedo, FragTorpedo, SeaMine, Bullet;
+        EtoileDeMer, TrioHippocampes, BoiteSardines, Hamecon, ShockwaveTorpedo, MagneticTorpedo, FragTorpedo, SeaMine, Bullet;
 
         public String getImagePath() {
             String imagePath = "/projectiles";
@@ -23,6 +23,7 @@ public enum Type {
                 case TrioHippocampes -> {return imagePath+"/hippocampe.png";}
                 case BoiteSardines   -> {return imagePath+"/sardines.png";}
                 case Hamecon         -> {return imagePath+"/hamecon.png";}
+                case ShockwaveTorpedo-> {return imagePath+"/shockwaveTorpedo_icon.png";}
                 default              -> {return            "null.png";}
             }
         }
@@ -40,6 +41,9 @@ public enum Type {
                 }
                 case Hamecon -> {
                     return new Hamecon(position/*, controller*/, whatFiredIt);
+                }
+                case ShockwaveTorpedo -> {
+                    return new ShockwaveTorpedo(position, controller, whatFiredIt);
                 }
                 case MagneticTorpedo -> {
                     return new MagneticTorpedo(position, controller, whatFiredIt);

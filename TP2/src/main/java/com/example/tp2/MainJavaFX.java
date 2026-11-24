@@ -222,7 +222,7 @@ public class MainJavaFX extends Application {
         GUIContext.fillRect(20, 20, controller.getJoueur().getPercentageHealth() * 150, 40);
 
         //Icon Projectile
-        GUIContext.drawImage(ResourcesManager.getImageFromPackage(controller.getCurrentProjectileType().getImagePath()), 180, 20);
+        GUIContext.drawImage(ResourcesManager.getResizedImageFromPackage(controller.getCurrentProjectileType().getImagePath(), 36, 36), 180, 20);
     }
 
     public void loadInfos() {
