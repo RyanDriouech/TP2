@@ -25,6 +25,10 @@ public abstract class GameObject {
         return position;
     }
 
+    public Point2D getCenterPosition() {
+        return new Point2D(position.getX()+(taille.getX()/2), position.getY()+(taille.getY()/2));
+    }
+
     public void setPosition(Point2D pos) {
         position = pos;
     }

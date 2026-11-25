@@ -32,7 +32,7 @@ public class Requin extends Enemy {
     @Override
     protected double updateAngle(double deltaTime) {
         lifespan += deltaTime;
-        return lifespan;
+        return super.updateAngle(deltaTime);
     }
 
     @Override
@@ -50,7 +50,8 @@ public class Requin extends Enemy {
 
     @Override
     public void draw(GraphicsContext context) {
-        //double angle = new Point2D(controller.getJoueur().position.getX(), -controller.getJoueur().position.getY()).angle(new Point2D(position.getX(), -position.getY()));
-        UtilitairesDessins.drawRotatedImage(context, image, position.getX(), position.getY(), angle*10);
+        double angle = Math.toDegrees(Math.atan2(-getCenterPosition().getY()+controller.getJoueur().getCenterPosition().getY(), -getCenterPosition().getX()+controller.getJoueur().getCenterPosition().getX()));
+        System.out.println(angle);
+        UtilitairesDessins.drawRotatedImage(context, image, position.getX(), position.getY(), angle);
     }
 }
