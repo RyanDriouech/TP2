@@ -98,13 +98,14 @@ public class UtilitairesDessins {
         context.setFill(Color.RED);
         context.fillOval(x-2, y-2, 4, 4);
         context.save();
-        context.rotate(angle);
+        //The context rotate clockwise but we want to rotate it anticlockwise for convention
+        context.rotate(-angle);
         double cx = x+(w/2);
         double cy = y+(h/2);
         context.drawImage(
                 image,
-                rotateShape(cx, cy, angle).getX()-w/2,
-                rotateShape(cx, cy, angle).getY()-h/2,
+                rotateShape(cx, -cy, angle).getX()-w/2,
+                -rotateShape(cx, -cy, angle).getY()-h/2, //the ys are negative because the axe is pointing down where the convention is up
                 w,
                 h);
         context.restore();
@@ -115,19 +116,21 @@ public class UtilitairesDessins {
     /**
      * The context turns at (0, 0), so we recalculate the position to simulate like it's rotate from the (x, y)
      * @param x The new x coordinate for the center rotation
-     * @param y The new x coordinate for the center rotation
+     * @param y The new y coordinate for the center rotation (axe pointing up)
      * @param angle The angle of rotation
      * @return The new coordinate for the rotated object
      */
     public static Point2D rotateShape(double x, double y, double angle) {
         //System.out.println("x : "+x+",y :"+y);
         double distance = Math.hypot(x, y);
-        double angle1 = -90+Math.toDegrees(Math.atan2(y, x));
+        double angle1 = Math.toDegrees(Math.atan2(y, x));
+        //System.out.println(angle1);
         double angle2 = Math.toRadians(angle1-angle);
+        //System.out.println(Math.toDegrees(angle2));
 
         double x2 = distance * Math.cos(angle2);
-        double y2 = -distance * Math.sin(angle2);
-        //System.out.println("x : "+y2+",y :"+x2);
-        return new Point2D(y2, x2);
+        double y2 = distance * Math.sin(angle2);
+        //System.out.println("x : "+x2+",y :"+y2);
+        return new Point2D(x2, y2);
     }
 }

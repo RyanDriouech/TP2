@@ -50,7 +50,7 @@ public class Requin extends Enemy {
 
     @Override
     public void draw(GraphicsContext context) {
-        double angle = Math.toDegrees(Math.atan2(-getCenterPosition().getY()+controller.getJoueur().getCenterPosition().getY(), -getCenterPosition().getX()+controller.getJoueur().getCenterPosition().getX()));
+        double angle = -Math.toDegrees(Math.atan2(controller.getJoueur().getCenterPosition().getY()-getCenterPosition().getY(), controller.getJoueur().getCenterPosition().getX()-getCenterPosition().getX()));
         System.out.println(angle);
         UtilitairesDessins.drawRotatedImage(context, image, position.getX(), position.getY(), angle);
     }
