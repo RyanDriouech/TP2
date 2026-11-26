@@ -28,6 +28,7 @@ public class Joueur extends DamageableObject {
         this.healthPoints = 100;
         this.taille = new Point2D(102, 90);
         this.position = new Point2D(0, SCREEN_HEIGHT / 2 - this.taille.getY() / 2);
+        this.hitbox = new Hitbox(position.getX(), position.getY(), taille.getX(), taille.getY(), 0);
         this.VELOCITE_MAX = 400;
         this.velocite = new Point2D(VELOCITE_MAX, 0);
         this.acceleration = new Point2D(0, 0);

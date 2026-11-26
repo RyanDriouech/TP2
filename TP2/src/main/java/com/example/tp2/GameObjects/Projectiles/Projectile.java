@@ -3,6 +3,7 @@ package com.example.tp2.GameObjects.Projectiles;
 import com.example.tp2.Collidable;
 import com.example.tp2.Despawnable;
 import com.example.tp2.GameObjects.*;
+import com.example.tp2.Hitbox;
 import com.example.tp2.ResourcesManager;
 import javafx.geometry.Point2D;
 
@@ -15,6 +16,7 @@ public class Projectile extends GameObject implements Collidable, Despawnable {
         this.image = ResourcesManager.getImageFromPackage("/projectiles/" + URL);
         this.taille = new Point2D(image.getWidth(), image.getHeight());
         this.position = new Point2D(spawnPosition.getX() - taille.getY() / 2, spawnPosition.getY() - taille.getY() / 2);
+        this.hitbox = new Hitbox(position.getX(), position.getY(), taille.getX(), taille.getY(), 0);
         this.velocite = new Point2D(500, 0);
         this.VELOCITE_MAX = -1;
         this.acceleration = new Point2D(0, 0);

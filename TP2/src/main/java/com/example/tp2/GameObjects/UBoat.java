@@ -1,5 +1,6 @@
 package com.example.tp2.GameObjects;
 
+import com.example.tp2.Hitbox;
 import com.example.tp2.MainJavaFX;
 import com.example.tp2.types.Projectiles;
 import com.example.tp2.types.Plan;
@@ -26,13 +27,14 @@ public class UBoat extends Enemy {
     public UBoat(double cameraPositionX) {
         this.healthPoints = 50;
         this.image = new Image("uboat.png");
+        this.taille = new Point2D(image.getWidth(), image.getHeight());
         this.position = new Point2D(
                 MainJavaFX.SCREEN_WIDTH * 2/3 + cameraPositionX,
                 MainJavaFX.SCREEN_HEIGHT / 2
         );
+        this.hitbox = new Hitbox(position.getX(), position.getY(), taille.getX(), taille.getY(), 0);
         this.velocite = new Point2D(0,0);
         this.acceleration = new Point2D(0,0);
-        this.taille = new Point2D(image.getWidth(), image.getHeight());
         this.charge = this.charge * 10;
     }
 

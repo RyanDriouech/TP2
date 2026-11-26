@@ -1,9 +1,6 @@
 package com.example.tp2.GameObjects;
 
-import com.example.tp2.Despawnable;
-import com.example.tp2.GameController;
-import com.example.tp2.MainJavaFX;
-import com.example.tp2.ResourcesManager;
+import com.example.tp2.*;
 import javafx.geometry.Point2D;
 
 import java.util.Random;
@@ -27,6 +24,7 @@ public class EnemyFish extends Enemy implements Despawnable {
                 MainJavaFX.SCREEN_WIDTH - 10 + cameraPositionX,
                 rng.nextDouble(MainJavaFX.SCREEN_HEIGHT / 5, MainJavaFX.SCREEN_HEIGHT * 4 / 5)
         );
+        this.hitbox = new Hitbox(position.getX(), position.getY(), taille.getX(), taille.getY(), 0);
         this.velocite = new Point2D(
                 -100 * Math.pow(levelNumber, 0.33) - 200,
                 rng.nextDouble(-100, 100)
