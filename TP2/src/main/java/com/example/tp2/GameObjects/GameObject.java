@@ -53,7 +53,7 @@ public abstract class GameObject {
 
         this.position = new Point2D(newXPos, newYPos);
 
-        hitbox.findPoints(position.getX(), position.getY(), taille.getX(), taille.getY(), angle);
+        hitbox = new Hitbox(position.getX(), position.getY(), taille.getX(), taille.getY(), angle);
     }
 
     protected void updateVelocity(double deltaTemps) {
@@ -78,6 +78,7 @@ public abstract class GameObject {
     public boolean checkCollisions(GameObject otherObject) {
         if (!(this instanceof Collidable)) return false;
 
+        if (hitbox.intersect(otherObject.getHitbox())) {System.out.println(true);}
         return hitbox.intersect(otherObject.getHitbox());
     }
 
@@ -90,5 +91,7 @@ public abstract class GameObject {
         context.setStroke(Color.YELLOW);
         context.setLineWidth(2);
         context.strokePolygon(hitbox.getxPoints(), hitbox.getyPoints(), hitbox.getxPoints().length);
+        context.setFill(Color.RED);
+        context.fillOval(hitbox.getxCenter()-2, hitbox.getyCenter()-2, 4, 4);
     }
 }

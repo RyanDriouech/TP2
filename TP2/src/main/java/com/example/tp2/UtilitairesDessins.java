@@ -95,8 +95,8 @@ public class UtilitairesDessins {
     }
 
     public static void drawRotatedImage(GraphicsContext context, Image image, double x, double y, double w, double h, double angle) {
-        context.setFill(Color.RED);
-        context.fillOval(x-2, y-2, 4, 4);
+        //context.setFill(Color.RED);
+        //context.fillOval(x-2, y-2, 4, 4);
         context.save();
         //The context rotate clockwise but we want to rotate it anticlockwise for convention
         context.rotate(-angle);
@@ -108,14 +108,14 @@ public class UtilitairesDessins {
                 -rotateShape(cx, -cy, angle).getY()-h/2, //the ys are negative because the axe is pointing down where the convention is up
                 w,
                 h);
-        context.setFill(Color.LIGHTGREEN);
-        context.fillOval(rotateShape(cx, -cy, angle).getX()-w/2-2, -rotateShape(cx, -cy, angle).getY()-h/2-2, 4, 4);
-        context.fillOval(rotateShape(cx, -cy, angle).getX()+w/2-2, -rotateShape(cx, -cy, angle).getY()-h/2-2, 4, 4);
-        context.fillOval(rotateShape(cx, -cy, angle).getX()+w/2-2, -rotateShape(cx, -cy, angle).getY()+h/2-2, 4, 4);
-        context.fillOval(rotateShape(cx, -cy, angle).getX()-w/2-2, -rotateShape(cx, -cy, angle).getY()+h/2-2, 4, 4);
+        //context.setFill(Color.LIGHTGREEN);
+        //context.fillOval(rotateShape(cx, -cy, angle).getX()-w/2-2, -rotateShape(cx, -cy, angle).getY()-h/2-2, 4, 4);
+        //context.fillOval(rotateShape(cx, -cy, angle).getX()+w/2-2, -rotateShape(cx, -cy, angle).getY()-h/2-2, 4, 4);
+        //context.fillOval(rotateShape(cx, -cy, angle).getX()+w/2-2, -rotateShape(cx, -cy, angle).getY()+h/2-2, 4, 4);
+        //context.fillOval(rotateShape(cx, -cy, angle).getX()-w/2-2, -rotateShape(cx, -cy, angle).getY()+h/2-2, 4, 4);
         context.restore();
-        context.setFill(Color.RED);
-        context.fillOval(cx-2, cy-2, 4, 4);
+        //context.setFill(Color.RED);
+        //context.fillOval(cx-2, cy-2, 4, 4);
     }
 
     /**
