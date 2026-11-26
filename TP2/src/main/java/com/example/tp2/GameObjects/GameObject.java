@@ -52,6 +52,8 @@ public abstract class GameObject {
         angle = updateAngle(deltaTemps);
 
         this.position = new Point2D(newXPos, newYPos);
+
+        hitbox.findPoints(position.getX(), position.getY(), taille.getX(), taille.getY(), angle);
     }
 
     protected void updateVelocity(double deltaTemps) {

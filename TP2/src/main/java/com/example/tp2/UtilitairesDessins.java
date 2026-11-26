@@ -108,7 +108,7 @@ public class UtilitairesDessins {
                 -rotateShape(cx, -cy, angle).getY()-h/2, //the ys are negative because the axe is pointing down where the convention is up
                 w,
                 h);
-        context.setFill(Color.GREEN);
+        context.setFill(Color.LIGHTGREEN);
         context.fillOval(rotateShape(cx, -cy, angle).getX()-w/2-2, -rotateShape(cx, -cy, angle).getY()-h/2-2, 4, 4);
         context.fillOval(rotateShape(cx, -cy, angle).getX()+w/2-2, -rotateShape(cx, -cy, angle).getY()-h/2-2, 4, 4);
         context.fillOval(rotateShape(cx, -cy, angle).getX()+w/2-2, -rotateShape(cx, -cy, angle).getY()+h/2-2, 4, 4);

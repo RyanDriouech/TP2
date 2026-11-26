@@ -30,8 +30,7 @@ public class Requin extends Enemy {
     @Override
     protected double updateAngle(double deltaTime) {
         lifespan += deltaTime;
-        hitbox.refreshPoints(position.getX(), position.getY(), taille.getX(), taille.getY(), angle);
-        return super.updateAngle(deltaTime);
+        return angle;
     }
 
     @Override
@@ -49,7 +48,7 @@ public class Requin extends Enemy {
 
     @Override
     public void draw(GraphicsContext context) {
-        double angle = -Math.toDegrees(Math.atan2(controller.getJoueur().getCenterPosition().getY()-getCenterPosition().getY(), controller.getJoueur().getCenterPosition().getX()-getCenterPosition().getX()));
+        angle = -Math.toDegrees(Math.atan2(controller.getJoueur().getCenterPosition().getY()-getCenterPosition().getY(), controller.getJoueur().getCenterPosition().getX()-getCenterPosition().getX()));
         //System.out.println(angle);
         UtilitairesDessins.drawRotatedImage(context, image, position.getX(), position.getY(), angle);
     }

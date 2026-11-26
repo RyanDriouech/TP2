@@ -33,38 +33,25 @@ public class Hitbox {
     }
 
     public Hitbox(double x, double y, double w, double h, double angle) {
-        refreshPoints(x, y, w, h, angle);
+        findPoints(x, y, w, h, angle);
         findMaxMin();
     }
 
-    public void refreshPoints(double x, double y, double w, double h, double angle) {
-        findxPoints(x, y, w, h, angle);
-        findyPoints(x, y, w, h, angle);
-    }
-
-    private void findxPoints(double x, double y, double w, double h, double angle) {
+    public void findPoints(double x, double y, double w, double h, double angle) {
+        xPoints = new double[4];
+        yPoints = new double[4];
         double cx = x+(w/2);
-        double diagonale = Math.hypot(w/2, h/2);
-        System.out.println("d = "+diagonale);
-        double angle1 = Math.atan2(h, -w);
-        System.out.println("angle = "+Math.toDegrees(angle1));
-        double angle2 = Math.atan2(-h, -w);
-        double angle3 = Math.atan2(h, w);
-        double angle4 = Math.atan2(-h, w);
-        xPoints = new double[]{cx+diagonale*Math.cos(Math.PI+angle-angle1), cx+diagonale*Math.cos(Math.PI+angle-angle2), cx+diagonale*Math.cos(Math.PI+angle-angle3), cx+diagonale*Math.cos(Math.PI+angle-angle4)};
-        for (int i = 0; i < xPoints.length; i++) {
-            System.out.println(xPoints[i]);
-        }
-    }
-
-    private void findyPoints(double x, double y, double w, double h, double angle) {
         double cy = y+(h/2);
-        double diagonale = Math.hypot(w/2, h/2);
-        double angle1 = Math.atan2(h, -w);
-        double angle2 = Math.atan2(h, w);
-        double angle3 = Math.atan2(-h, -w);
-        double angle4 = Math.atan2(-h, w);
-        yPoints = new double[]{cy+diagonale*Math.cos(Math.PI+angle-angle1), cy+diagonale*Math.cos(Math.PI+angle-angle2), cy+diagonale*Math.cos(Math.PI+angle-angle3), cy+diagonale*Math.cos(Math.PI+angle-angle4)};
+        int[] fx = {-1, 1, 1, -1};
+        int[] fy = {-1, -1, 1, 1};
+        for (int i = 0; i < 4; i++) {
+            double xr = UtilitairesDessins.rotateShape(cx, -cy, angle).getX() + fx[i] * w / 2;
+            double yr = -UtilitairesDessins.rotateShape(cx, -cy, angle).getY() + fy[i] * h / 2;
+            double cxr = xr/*+(w/2)*/;
+            double cyr = yr/*+(h/2)*/;
+            xPoints[i] = UtilitairesDessins.rotateShape(cxr, -cyr, -angle).getX()/* + fx[i] * w / 2*/;
+            yPoints[i] = -UtilitairesDessins.rotateShape(cxr, -cyr, -angle).getY()/* + fy[i] * h / 2*/;
+        }
     }
     
     private void findMaxMin() {

@@ -24,7 +24,6 @@ public class TestUnit {
         System.out.println(hitbox.intersect(hitbox2));//true
         System.out.println(hitbox2.intersect(hitbox3));//true
         System.out.println(hitbox4.intersect(hitbox5));//false
-        Hitbox hitbox6 = new Hitbox(100, 300, 200, 400, 0);
         //Hitbox hitboxCrash = new Hitbox(new double[]{0, 10, 10}, new double[]{10, 10, 0, 0});
     }
 }
