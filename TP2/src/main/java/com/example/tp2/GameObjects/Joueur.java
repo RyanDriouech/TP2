@@ -12,7 +12,11 @@ public class Joueur extends DamageableObject {
     private final double COOLDOWN = 0.5;
     private final double ACCELERATION_RATE = 1000;
     //booleans
-    private boolean inCooldown = false, isMoving = false, isFacingRight = true;
+    private boolean inCooldown = false, isMoving = false, isFacingRight = true, isAnchored = false;
+
+    public void setAnchored(boolean anchored) {
+        isAnchored = anchored;
+    }
 
     public boolean crossFinishLine() {
         return position.getX() > camera.getX() + MainJavaFX.SCREEN_WIDTH - taille.getX() - 1;
@@ -43,8 +47,12 @@ public class Joueur extends DamageableObject {
     @Override
     public void updatePhysics(double deltaTemps) {
         //System.out.println(lifespan+", "+firedTime+", "+inCooldown);
-        mouvement();
-        super.updatePhysics(deltaTemps);
+        if (!isAnchored) {
+            mouvement();
+            super.updatePhysics(deltaTemps);
+        } else {
+            super.updateHitbox();
+        }
         adjustPosition();
         tirerBalle();
     }
@@ -121,12 +129,7 @@ public class Joueur extends DamageableObject {
 
         if (!space || inCooldown) return;
 
-        Point2D projectileSpawn = new Point2D(
-                position.getX() + taille.getX() / 2.0,
-                position.getY() + taille.getY() / 2.0
-        );
-
-        controller.spawnProjectile(projectileSpawn, controller.getCurrentProjectileType(), this);
+        controller.spawnProjectile(getCenterPosition(), controller.getCurrentProjectileType(), this);
 
         firedTime = lifespan;
         inCooldown = true;

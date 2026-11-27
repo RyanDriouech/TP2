@@ -1,0 +1,48 @@
+package com.example.tp2.GameObjects.Projectiles;
+
+import com.example.tp2.Despawnable;
+import com.example.tp2.GameController;
+import com.example.tp2.GameObjects.GameObject;
+import com.example.tp2.UtilitairesDessins;
+import javafx.geometry.Point2D;
+import javafx.scene.canvas.GraphicsContext;
+import javafx.scene.paint.Color;
+
+import static com.example.tp2.MainJavaFX.SCREEN_HEIGHT;
+
+public class Anchor extends Projectile {
+    private Point2D centerPositionJoueur;
+
+    public Anchor(Point2D spawnPosition, GameController controller, GameObject whatFiredIt) {
+        super(spawnPosition, controller, "anchor.png", whatFiredIt);
+        this.taille = new Point2D(150, 150);
+        this.position = new Point2D(spawnPosition.getX() - taille.getY() / 2, spawnPosition.getY() - taille.getY() / 2);
+        this.centerPositionJoueur = spawnPosition;
+        this.velocite = new Point2D(0, 400);
+        this.acceleration = new Point2D(0, 400);
+    }
+
+    @Override
+    protected void updateVelocity(double deltaTemps) {
+        controller.getJoueur().setAnchored(
+                new Point2D(
+                        centerPositionJoueur.getX() - controller.getJoueur().getTaille().getX() / 2,
+                        centerPositionJoueur.getY() - controller.getJoueur().getTaille().getY() / 2 +
+                        getCenterPosition().getY() - taille.getY() / 2
+                )
+        );
+        super.updateVelocity(deltaTemps);
+    }
+
+    @Override
+    public void draw(GraphicsContext context) {
+        UtilitairesDessins.drawRotatedImage(context, image, position.getX(), position.getY(), 150, 150, angle);
+    }
+
+    @Override
+    public void checkForDespawn() {
+        if (position.getY() > camera.getY() + SCREEN_HEIGHT) {
+            controller.deleteObject(this);
+        }
+    }
+}

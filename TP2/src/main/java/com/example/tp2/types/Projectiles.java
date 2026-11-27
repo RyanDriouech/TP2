@@ -9,7 +9,7 @@ import java.util.Random;
 
 public enum Projectiles {
 
-    EtoileDeMer, TrioHippocampes, BoiteSardines, Hamecon, ShockwaveTorpedo, MagneticTorpedo, FragTorpedo, SeaMine, Bullet;
+    EtoileDeMer, TrioHippocampes, BoiteSardines, Hamecon, Anchor, ShockwaveTorpedo, MagneticTorpedo, FragTorpedo, SeaMine, Bullet;
 
     public String getImagePath() {
         String imagePath = "/projectiles";
@@ -25,6 +25,9 @@ public enum Projectiles {
             }
             case Hamecon -> {
                 return imagePath + "/hamecon.png";
+            }
+            case Anchor -> {
+                return imagePath + "/anchor.png";
             }
             case ShockwaveTorpedo -> {
                 return imagePath + "/shockwaveTorpedo_icon.png";
@@ -48,6 +51,9 @@ public enum Projectiles {
             }
             case Hamecon -> {
                 return new Hamecon(position, controller, whatFiredIt);
+            }
+            case Anchor -> {
+                return new Anchor(position, controller, whatFiredIt);
             }
             case ShockwaveTorpedo -> {
                 return new ShockwaveTorpedo(position, controller, whatFiredIt);

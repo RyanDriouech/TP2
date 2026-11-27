@@ -135,7 +135,6 @@ public class Requin extends Enemy implements Despawnable {
                 getEndPosition().getY() < camera.getY()
         ) {
             controller.deleteObject(this);
-            System.out.println("SUCCESS");
         }
     }
 }
