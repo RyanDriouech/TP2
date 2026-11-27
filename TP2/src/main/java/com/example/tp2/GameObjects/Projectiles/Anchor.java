@@ -24,12 +24,12 @@ public class Anchor extends Projectile {
 
     @Override
     protected void updateVelocity(double deltaTemps) {
-        controller.getJoueur().setAnchored(
-                new Point2D(
-                        centerPositionJoueur.getX() - controller.getJoueur().getTaille().getX() / 2,
-                        centerPositionJoueur.getY() - controller.getJoueur().getTaille().getY() / 2 +
-                        getCenterPosition().getY() - taille.getY() / 2
-                )
+        controller.getJoueur().setAnchored(true);
+        controller.getJouer().setPosition(
+            new Point2D(
+                    centerPositionJoueur.getX() - controller.getJoueur().getTaille().getX() / 2,
+                    centerPositionJoueur.getY() - controller.getJoueur().getTaille().getY() / 2 + getCenterPosition().getY()
+            )
         );
         super.updateVelocity(deltaTemps);
     }
@@ -43,6 +43,7 @@ public class Anchor extends Projectile {
     public void checkForDespawn() {
         if (position.getY() > camera.getY() + SCREEN_HEIGHT) {
             controller.deleteObject(this);
+            controller.getJoueur().setAnchored(false);
         }
     }
 }
