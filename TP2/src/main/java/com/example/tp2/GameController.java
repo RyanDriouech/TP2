@@ -26,6 +26,7 @@ public class GameController {
     private Camera camera;
     private Joueur joueur;
     private Baril baril;
+    private SeaMine seaMine;
     private double lastEnemySpawn = 0;
     private double enemyCooldown;
 
@@ -122,6 +123,7 @@ public class GameController {
         lastEnemySpawn = 0;
         OBJECTS.removeAll(ENEMIES);
         ENEMIES.clear();
+        deleteObject(seaMine);
         currentLevel = level;
 
         if (testMode) {
@@ -320,6 +322,11 @@ public class GameController {
         for (int i = 0; i < numEnemies; i++) {
             var enemy = new EnemyFish(currentLevel, camera.getX(), this);
             addObject(enemy);
+        }
+
+        if (!OBJECTS.contains(seaMine) && camera.getX() < levelWidth-SCREEN_WIDTH-10) {
+            seaMine = new SeaMine(camera.getX());
+            addObject(seaMine);
         }
     }
 
