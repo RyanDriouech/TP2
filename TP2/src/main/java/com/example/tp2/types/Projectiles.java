@@ -38,7 +38,7 @@ public enum Projectiles {
     public static Projectile getProjectile(Projectiles type, Point2D position, GameController controller, GameObject whatFiredIt) {
         switch (type) {
             case EtoileDeMer -> {
-                return new EtoileDeMer(position, whatFiredIt);
+                return new EtoileDeMer(position, controller, whatFiredIt);
             }
             case TrioHippocampes -> {
                 return new TrioHippocampes(position, controller, whatFiredIt);
@@ -47,7 +47,7 @@ public enum Projectiles {
                 return new BoiteSardines(position, controller, whatFiredIt);
             }
             case Hamecon -> {
-                return new Hamecon(position/*, controller*/, whatFiredIt);
+                return new Hamecon(position, controller, whatFiredIt);
             }
             case ShockwaveTorpedo -> {
                 return new ShockwaveTorpedo(position, controller, whatFiredIt);
@@ -59,7 +59,7 @@ public enum Projectiles {
                 return new FragTorpedo(position, controller, whatFiredIt);
             }
             default -> {
-                return new Projectile(position, "null", whatFiredIt);
+                return new Projectile(position, controller, "null", whatFiredIt);
             }
         }
     }

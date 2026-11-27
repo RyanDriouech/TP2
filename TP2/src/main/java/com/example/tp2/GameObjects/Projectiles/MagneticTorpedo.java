@@ -11,7 +11,7 @@ public class MagneticTorpedo extends ChargedProjectile {
     private double maxYSpeed;
 
     public MagneticTorpedo(Point2D position, GameController controller, GameObject whatFiredIt) {
-        super(position, "magneticTorpedo.png", whatFiredIt);
+        super(position, controller, "magneticTorpedo.png", whatFiredIt);
         this.velocite = new Point2D(300, 0);
         this.secondsOfInvul = 2;
         if (whatFiredIt.getClass().equals(UBoat.class)) this.velocite = this.velocite.multiply(-1);

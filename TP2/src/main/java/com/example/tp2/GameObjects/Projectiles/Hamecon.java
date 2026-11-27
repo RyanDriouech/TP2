@@ -1,12 +1,13 @@
 package com.example.tp2.GameObjects.Projectiles;
 
+import com.example.tp2.GameController;
 import com.example.tp2.GameObjects.EnemyFish;
 import com.example.tp2.GameObjects.GameObject;
 import javafx.geometry.Point2D;
 import javafx.scene.canvas.GraphicsContext;
 import javafx.scene.paint.Color;
 
-public class Hamecon extends Projectile{
+public class Hamecon extends Projectile {
     private static int YROTATION = 0;
     private Point2D positionInitial;
     private Point2D centerOfRotation;
@@ -14,8 +15,8 @@ public class Hamecon extends Projectile{
 
     private boolean isHooking = false;
 
-    public Hamecon(Point2D spawnPosition, GameObject whatFiredIt) {
-        super(spawnPosition, "hamecon.png", whatFiredIt);
+    public Hamecon(Point2D spawnPosition, GameController controller, GameObject whatFiredIt) {
+        super(spawnPosition, controller, "hamecon.png", whatFiredIt);
         this.positionInitial = spawnPosition;
         this.centerOfRotation = new Point2D(spawnPosition.getX(), YROTATION);
         this.velocite = new Point2D(1000, 0);
@@ -64,5 +65,12 @@ public class Hamecon extends Projectile{
         context.setStroke(Color.BROWN);
         context.strokeLine(centerOfRotation.getX(), centerOfRotation.getY(), position.getX(), position.getY());
         context.drawImage(image, position.getX(), position.getY(), 36, 36);
+    }
+
+    @Override
+    public void checkForDespawn() {
+        if (position.getY() + taille.getY() < camera.getY()) {
+            controller.deleteObject(this);
+        }
     }
 }

@@ -4,32 +4,67 @@ import com.example.tp2.*;
 import javafx.geometry.Point2D;
 import javafx.scene.canvas.GraphicsContext;
 import javafx.scene.image.Image;
-import jdk.jshell.execution.Util;
 
 import java.util.Random;
 
-public class Requin extends Enemy {
-    private Point2D eyePosition;
-    private double lifespan;
+import static com.example.tp2.MainJavaFX.SCREEN_WIDTH;
 
-    public Requin(double cameraPositionX) {
+public class Requin extends Enemy implements Despawnable {
+    public static int LEVEL_APPEARANCE = 5;
+    private static double PREP_TIME = 5;
+    private static double LOCKING_TIME = 0.75;
+    private static double CHARGING_VELOCITY = 2000;
+
+    private Point2D eyePosition;
+    private Image eyeImage;
+    private double preparationStartingTime;
+
+    private boolean preparing = false;
+    private boolean locking = false;
+    private boolean charging = false;
+
+    public Requin(GameController controller) {
+        this.controller = controller;
+        this.camera = controller.getCamera();
+
         var rng = new Random();
         this.healthPoints = 100;
         this.image = new Image("shark.png");
         this.taille = new Point2D(image.getWidth(), image.getHeight());
         this.position = new Point2D(
-                cameraPositionX/*-taille.getX()*/,
+                camera.getX()-taille.getX()-100,
                 rng.nextDouble(0, MainJavaFX.SCREEN_HEIGHT-taille.getY())
         );
         this.hitbox = new Hitbox(position.getX(), position.getY(), taille.getX(), taille.getY(), 0);
         this.velocite = new Point2D(0,0);
         this.acceleration = new Point2D(0,0);
         this.charge = 0;
+        this.eyeImage = new Image("eyeShark.png");
+        this.eyePosition = new Point2D(163, 8);
+    }
+
+    @Override
+    public void updatePhysics(double deltaTime) {
+        if (!preparing && getCenterPosition().getX() + eyePosition.getX() < camera.getX()) {
+            velocite = new Point2D(100, 0);
+            preparationStartingTime = lifespan;
+        } else {
+            velocite = new Point2D(0, 0);
+            preparing = true;
+        }
+        if (charging) {
+            velocite = new Point2D(CHARGING_VELOCITY*Math.cos(Math.toRadians(angle)), -CHARGING_VELOCITY*Math.sin(Math.toRadians(angle)));
+        } else if (lifespan - preparationStartingTime > PREP_TIME) {
+            charging = true;
+        } else if (lifespan - preparationStartingTime > PREP_TIME-LOCKING_TIME) {
+            locking = true;
+        }
+        System.out.println(lifespan);
+        super.updatePhysics(deltaTime);
     }
 
     @Override
     protected double updateAngle(double deltaTime) {
-        lifespan += deltaTime;
         return angle;
     }
 
@@ -48,8 +83,34 @@ public class Requin extends Enemy {
 
     @Override
     public void draw(GraphicsContext context) {
-        angle = -Math.toDegrees(Math.atan2(controller.getJoueur().getCenterPosition().getY()-getCenterPosition().getY(), controller.getJoueur().getCenterPosition().getX()-getCenterPosition().getX()));
+        if (!locking) {
+            angle = -Math.toDegrees(Math.atan2(controller.getJoueur().getCenterPosition().getY()-getCenterPosition().getY(), controller.getJoueur().getCenterPosition().getX()-getCenterPosition().getX()));
+        }
         //System.out.println(angle);
         UtilitairesDessins.drawRotatedImage(context, image, position.getX(), position.getY(), angle);
+
+        if (locking) {
+            drawEye(context);
+        }
+    }
+
+    private void drawEye(GraphicsContext context) {
+        context.save();
+        context.rotate(-angle);
+        double cx = getCenterPosition().getX();
+        double cy = getCenterPosition().getY();
+        context.drawImage(
+                eyeImage,
+                UtilitairesDessins.rotateShape(cx, -cy, angle).getX()+eyePosition.getX(),
+                -UtilitairesDessins.rotateShape(cx, -cy, angle).getY()+eyePosition.getY()
+        );
+        context.restore();
+    }
+
+    @Override
+    public void checkForDespawn() {
+        if (position.getX() > camera.getX() + SCREEN_WIDTH) {
+            controller.deleteObject(this);
+        }
     }
 }

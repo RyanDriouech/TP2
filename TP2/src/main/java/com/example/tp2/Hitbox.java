@@ -35,7 +35,7 @@ public class Hitbox {
     }
 
     /**
-     * {@code NOTICE} : the polygon that you need to enter must be convexe
+     * {@code NOTICE} : the polygon that you need to enter must be convex
      */
     public Hitbox(double[] xPoints, double[] yPoints, double angle) {
         if (xPoints.length != yPoints.length) {throw new IndexOutOfBoundsException("There isn't as many x points as there is y points");}

@@ -14,7 +14,7 @@ public class ShockwaveTorpedo extends Projectile {
     private double lifespan;
 
     public ShockwaveTorpedo(Point2D position, GameController controller, GameObject whatFiredIt) {
-        super(position, /*"shockwaveTorpedo_icon*/"fragTorpedo.png", whatFiredIt);
+        super(position, controller, /*"shockwaveTorpedo_icon*/"fragTorpedo.png", whatFiredIt);
         this.velocite = new Point2D(0,0);
         this.VELOCITE_MAX = -1;
         this.acceleration = new Point2D(0,0);

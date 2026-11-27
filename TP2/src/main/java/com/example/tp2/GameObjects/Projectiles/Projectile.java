@@ -1,18 +1,17 @@
 package com.example.tp2.GameObjects.Projectiles;
 
-import com.example.tp2.Collidable;
-import com.example.tp2.Despawnable;
+import com.example.tp2.*;
 import com.example.tp2.GameObjects.*;
-import com.example.tp2.Hitbox;
-import com.example.tp2.ResourcesManager;
 import javafx.geometry.Point2D;
+
+import static com.example.tp2.MainJavaFX.SCREEN_WIDTH;
 
 public class Projectile extends GameObject implements Collidable, Despawnable {
     protected GameObject whatFiredIt;
     protected double damage = 1;
     protected double secondsOfInvul = 0;
 
-    public Projectile(Point2D spawnPosition, String URL, GameObject whatFiredIt) {
+    public Projectile(Point2D spawnPosition, GameController controller, String URL, GameObject whatFiredIt) {
         this.image = ResourcesManager.getImageFromPackage("/projectiles/" + URL);
         this.taille = new Point2D(image.getWidth(), image.getHeight());
         this.position = new Point2D(spawnPosition.getX() - taille.getY() / 2, spawnPosition.getY() - taille.getY() / 2);
@@ -21,6 +20,8 @@ public class Projectile extends GameObject implements Collidable, Despawnable {
         this.VELOCITE_MAX = -1;
         this.acceleration = new Point2D(0, 0);
         this.whatFiredIt = whatFiredIt;
+        this.controller = controller;
+        this.camera = controller.getCamera();
     }
 
     public void dealDamage(DamageableObject object) {
@@ -57,6 +58,8 @@ public class Projectile extends GameObject implements Collidable, Despawnable {
 
     @Override
     public void checkForDespawn() {
-
+        if (position.getX() > camera.getX() + SCREEN_WIDTH) {
+            controller.deleteObject(this);
+        }
     }
 }

@@ -5,6 +5,8 @@ import javafx.geometry.Point2D;
 
 import java.util.Random;
 
+import static com.example.tp2.MainJavaFX.SCREEN_WIDTH;
+
 public class EnemyFish extends Enemy implements Despawnable {
     private final double MIN_HEIGHT = 50, MAX_HEIGHT = 120;
     private final double WIDTH_TO_HEIGHT_RATIO = 120.0 / 104;
@@ -33,6 +35,7 @@ public class EnemyFish extends Enemy implements Despawnable {
         this.image = ResourcesManager.getFish(taille.getX(), tailleY);
         this.controller = controller;
         this.maxHealth = 1;
+        this.camera = controller.getCamera();
     }
 
     public double getDAMAGE() {
@@ -71,6 +74,8 @@ public class EnemyFish extends Enemy implements Despawnable {
 
     @Override
     public void checkForDespawn() {
-
+        if (position.getX() + taille.getX() < camera.getX()) {
+            controller.deleteObject(this);
+        }
     }
 }

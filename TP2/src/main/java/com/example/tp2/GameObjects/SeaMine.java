@@ -42,18 +42,20 @@ public class SeaMine extends GameObject {
 
     private boolean attached = true;
 
-    public SeaMine(double cameraPositionX, GameController controller) {
+    public SeaMine(GameController controller) {
+        this.controller = controller;
+        this.camera = controller.getCamera();
+
         var rng = new Random();
         this.taille = new Point2D(125, 125);
         this.position = new Point2D(
-                MainJavaFX.SCREEN_WIDTH - 10 + cameraPositionX,
+                MainJavaFX.SCREEN_WIDTH - 10 + camera.getX(),
                 rng.nextDouble(MainJavaFX.SCREEN_HEIGHT / 5, MainJavaFX.SCREEN_HEIGHT * 4 / 5)
         );
         this.hitbox = new Hitbox(position.getX(), position.getY(), taille.getX(), taille.getY(), 0);
         this.velocite = new Point2D(0, 0);
         this.acceleration = new Point2D(0, 0);
         this.image = new Image("seamine.png", taille.getX(), taille.getY(), true, true);
-        this.controller = controller;
         initMaillons();
     }
 

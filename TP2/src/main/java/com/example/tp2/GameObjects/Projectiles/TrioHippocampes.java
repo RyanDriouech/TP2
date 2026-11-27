@@ -13,12 +13,12 @@ public class TrioHippocampes extends Projectile {
     private double lifespan;
 
     public TrioHippocampes(Point2D position, GameController controller, GameObject whatFiredIt) {
-        this(position, whatFiredIt);
+        this(position, controller, whatFiredIt, true);
         triplicate(controller);
     }
 
-    public TrioHippocampes(Point2D position, GameObject whatFiredIt) {
-        super(position, "hippocampe.png", whatFiredIt);
+    public TrioHippocampes(Point2D position, GameController controller, GameObject whatFiredIt, boolean PLACEHOLDER) {
+        super(position, controller, "hippocampe.png", whatFiredIt);
         this.velocite = new Point2D(500, 0);
 
         Random rng = new Random();
@@ -41,7 +41,7 @@ public class TrioHippocampes extends Projectile {
      */
     private void triplicate(GameController controller) {
         for (int i = 0; i < 2; i++) {
-            var newHippocampe = new TrioHippocampes(position, this.whatFiredIt);
+            var newHippocampe = new TrioHippocampes(position, controller, this.whatFiredIt);
             controller.addObject(newHippocampe);
         }
     }

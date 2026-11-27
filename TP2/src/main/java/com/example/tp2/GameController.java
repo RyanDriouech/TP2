@@ -27,6 +27,7 @@ public class GameController {
     private Joueur joueur;
     private Baril baril;
     private SeaMine seaMine;
+    private Requin requin;
     private double lastEnemySpawn = 0;
     private double enemyCooldown;
 
@@ -155,8 +156,8 @@ public class GameController {
         for (GameObject object : OBJECTS) {
             object.updatePhysics(deltaTime);
             checkCollisions(object);
-            if (object instanceof Despawnable) {
-                flagForDespawn(object);
+            if (object instanceof Despawnable despawnable) {
+                despawnable.checkForDespawn();
             }
 
             if (debugging) {
@@ -298,18 +299,6 @@ public class GameController {
         return this.limitLineX;
     }
 
-    private void flagForDespawn(GameObject object) {
-        if (
-                object.getPosition().getX() + object.getTaille().getX() < camera.getX() ||
-                object.getPosition().getX() > camera.getX() + SCREEN_WIDTH
-        ) {
-            TRASH_LIST.add(object);
-            if (object instanceof Enemy enemy) {
-                ENEMIES.remove(enemy);
-            }
-        }
-    }
-
     public void spawnProjectile(Point2D projectileSpawn, Projectiles projectile, GameObject whatFiredIt) {
         var projectileFired = Projectiles.getProjectile(projectile, projectileSpawn, this, whatFiredIt);
         addObject(projectileFired);
@@ -325,8 +314,13 @@ public class GameController {
         }
 
         if (!OBJECTS.contains(seaMine) && camera.getX() < levelWidth-SCREEN_WIDTH-10) {
-            seaMine = new SeaMine(camera.getX(), this);
+            seaMine = new SeaMine(this);
             addObject(seaMine);
+        }
+
+        if (!OBJECTS.contains(seaMine) && currentLevel % Requin.LEVEL_APPEARANCE == 0) {
+            requin = new Requin(this);
+            addObject(requin);
         }
     }
 
