@@ -10,16 +10,20 @@ import java.util.Random;
 
 public class UBoat extends Enemy {
     private int currentPhase = 1;
+    private int torpedoesFired = 0;
+
     private double currentTime = 0;
     private double timeSinceLastFired = 0;
-    private Point2D destination;
     private double speed = 10;
     private double phase1DefXPos;
+    private double marginOfError = 1;
+
+    private Point2D destination;
     private Random rng = new Random();
 
     private final double PERIOD = 20;
 
-    private boolean attacking = true;
+    private boolean attacking = false;
     private boolean returning = false;
 
     //Spawn positions: Measured relative to the U-Boat sprite.
@@ -30,7 +34,7 @@ public class UBoat extends Enemy {
     private final Point2D MG_POS = new Point2D(1024,77);
 
     public UBoat(double cameraPositionX) {
-        this.maxHealth = 50;
+        this.maxHealth = 26;
         regenerateMaxHealth();
         this.image = new Image("uboat.png");
         this.taille = new Point2D(image.getWidth(), image.getHeight());
@@ -55,21 +59,23 @@ public class UBoat extends Enemy {
         }
     }
 
-    public void setDestination(Point2D destination) {
-        this.destination = destination;
+    public void setDestination(double xPos, double yPos) {
+        this.destination = new Point2D(xPos, yPos);
     }
 
     private void checkDestination() {
-        var marginOfError = 1;
-        System.out.println(Math.abs(destination.subtract(position).magnitude()) < marginOfError);
         if (Math.abs(destination.subtract(position).magnitude()) < marginOfError) {
-            System.out.println(velocite.magnitude());
-            System.out.println(destination);
             destination = null;
-            if (!returning) {
-                returning = true;
+            if (returning) {
+                timeSinceLastFired = currentTime;
+                attacking = false;
             }
         }
+    }
+
+    private void returnToPosition() {
+        returning = true;
+        marginOfError = 2;
     }
 
     @Override
@@ -88,6 +94,10 @@ public class UBoat extends Enemy {
     protected double updateYPos(double deltaTime) {
         if (destination != null) {
             return super.updateYPos(deltaTime);
+        }
+
+        if (currentPhase == 2) {
+            return position.getY();
         }
 
         return calculateSine();
@@ -109,29 +119,21 @@ public class UBoat extends Enemy {
         var cooldown = 3;
 
         if (currentTime >= timeSinceLastFired + cooldown) {
-            //switch (rng.nextInt(4)) {
-            //    case 0 -> fireMagneticTorpedo();
-            //    case 1 -> fireFragTorpedo();
-            //    case 2 -> fireNavalMine();
-            //    case 3 -> fireGuns();
-            //}
-            //timeSinceLastFired = currentTime;
-            setDestination(new Point2D(0,0));
+            attacking = true;
+            switch (rng.nextInt(3)) {
+                case 0 -> fireTorpedoes();
+                case 1 -> fireNavalMine();
+                case 2 -> fireGuns();
+            }
             timeSinceLastFired = currentTime;
         }
     }
 
-
-    public void fireMagneticTorpedo() {
+    private void fireTorpedoes() {
         Point2D spawnPoint = rng.nextInt(2) == 0 ? UPPER_TORP_TUBE_POS : LOWER_TORP_TUBE_POS;
         spawnPoint = spawnPoint.add(position);
-        controller.spawnProjectile(spawnPoint, Projectiles.MagneticTorpedo, this);
-    }
-
-    public void fireFragTorpedo() {
-        Point2D spawnPoint = rng.nextInt(2) == 0 ? UPPER_TORP_TUBE_POS : LOWER_TORP_TUBE_POS;
-        spawnPoint = spawnPoint.add(position);
-        controller.spawnProjectile(spawnPoint, Projectiles.FragTorpedo, this);
+        Projectiles torpedoType = rng.nextInt(2) == 0 ? Projectiles.FragTorpedo : Projectiles.MagneticTorpedo;
+        controller.spawnProjectile(spawnPoint, torpedoType, this);
     }
 
     public void fireNavalMine() {
@@ -159,7 +161,12 @@ public class UBoat extends Enemy {
         currentPhase++;
         switch (currentPhase) {
             case 1 -> {}
-            case 2 -> {}
+            case 2 -> {
+                var distXBetweenGuns = Math.abs(STERN_GUN_POS.getX() - BOW_GUN_POS.getX());
+                var gunToWallSpace = (MainJavaFX.SCREEN_WIDTH - distXBetweenGuns) / 2;
+                var newXPos = controller.getCamera().getX() + gunToWallSpace - BOW_GUN_POS.getX();
+                destination = new Point2D(newXPos, taille.getY() * 4 / 5);
+            }
         }
     }
 
