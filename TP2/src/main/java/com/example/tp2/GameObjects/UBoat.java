@@ -12,9 +12,15 @@ public class UBoat extends Enemy {
     private int currentPhase = 1;
     private double currentTime = 0;
     private double timeSinceLastFired = 0;
+    private Point2D destination;
+    private double speed = 10;
+    private double phase1DefXPos;
     private Random rng = new Random();
 
     private final double PERIOD = 20;
+
+    private boolean attacking = true;
+    private boolean returning = false;
 
     //Spawn positions: Measured relative to the U-Boat sprite.
     private final Point2D UPPER_TORP_TUBE_POS = new Point2D(72, 213);
@@ -32,6 +38,7 @@ public class UBoat extends Enemy {
                 MainJavaFX.SCREEN_WIDTH * 2/3 + cameraPositionX,
                 MainJavaFX.SCREEN_HEIGHT / 2
         );
+        this.phase1DefXPos = position.getX();
         this.hitbox = new Hitbox(position.getX(), position.getY(), taille.getX(), taille.getY(), 0);
         this.velocite = new Point2D(0,0);
         this.acceleration = new Point2D(0,0);
@@ -43,10 +50,50 @@ public class UBoat extends Enemy {
         currentTime += deltaTemps;
         manageBattle();
         super.updatePhysics(deltaTemps);
+        if (destination != null) {
+            checkDestination();
+        }
+    }
+
+    public void setDestination(Point2D destination) {
+        this.destination = destination;
+    }
+
+    private void checkDestination() {
+        var marginOfError = 1;
+        System.out.println(Math.abs(destination.subtract(position).magnitude()) < marginOfError);
+        if (Math.abs(destination.subtract(position).magnitude()) < marginOfError) {
+            System.out.println(velocite.magnitude());
+            System.out.println(destination);
+            destination = null;
+            if (!returning) {
+                returning = true;
+            }
+        }
+    }
+
+    @Override
+    protected void updateVelocity(double deltaTemps) {
+        if (destination == null) {
+            velocite = new Point2D(0,0);
+        } else {
+            if (returning) {
+                destination = new Point2D(phase1DefXPos, calculateSine());
+            }
+            velocite = destination.subtract(position);
+        }
     }
 
     @Override
     protected double updateYPos(double deltaTime) {
+        if (destination != null) {
+            return super.updateYPos(deltaTime);
+        }
+
+        return calculateSine();
+    }
+
+    private double calculateSine() {
         var padding = 10;
         var torpHeight = 24;
         var upperSineLimit = padding - UPPER_TORP_TUBE_POS.getY();
@@ -62,12 +109,14 @@ public class UBoat extends Enemy {
         var cooldown = 3;
 
         if (currentTime >= timeSinceLastFired + cooldown) {
-            switch (rng.nextInt(4)) {
-                case 0 -> fireMagneticTorpedo();
-                case 1 -> fireFragTorpedo();
-                case 2 -> fireNavalMine();
-                case 3 -> fireGuns();
-            }
+            //switch (rng.nextInt(4)) {
+            //    case 0 -> fireMagneticTorpedo();
+            //    case 1 -> fireFragTorpedo();
+            //    case 2 -> fireNavalMine();
+            //    case 3 -> fireGuns();
+            //}
+            //timeSinceLastFired = currentTime;
+            setDestination(new Point2D(0,0));
             timeSinceLastFired = currentTime;
         }
     }
@@ -97,9 +146,20 @@ public class UBoat extends Enemy {
     public void takeDamage(double damage, double addedSecondsOfInvul) {
         System.out.println(healthPoints);
         super.takeDamage(damage, addedSecondsOfInvul);
+        if (this.healthPoints == 25) {
+            nextPhase();
+        }
         if (this.healthPoints == 0) {
             controller.deleteObject(this);
             controller.disableCameraLock();
+        }
+    }
+
+    private void nextPhase() {
+        currentPhase++;
+        switch (currentPhase) {
+            case 1 -> {}
+            case 2 -> {}
         }
     }
 

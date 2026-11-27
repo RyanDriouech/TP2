@@ -81,7 +81,7 @@ public abstract class GameObject {
     public boolean checkCollisions(GameObject otherObject) {
         if (!(this instanceof Collidable)) return false;
 
-        if (hitbox.intersect(otherObject.getHitbox())) {System.out.println(true);}
+        //if (hitbox.intersect(otherObject.getHitbox())) {System.out.println(true);}
         return hitbox.intersect(otherObject.getHitbox());
     }
 
