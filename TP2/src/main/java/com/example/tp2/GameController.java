@@ -123,6 +123,13 @@ public class GameController {
         OBJECTS.removeAll(ENEMIES);
         ENEMIES.clear();
         currentLevel = level;
+
+        if (testMode) {
+            deleteObject(baril);
+        } else {
+            addObject(baril);
+        }
+
         if (level == 1) {
             gameOver = false;
             joueur.regenerateMaxHealth();
@@ -160,6 +167,7 @@ public class GameController {
 
         if (joueur.crossFinishLine()) {
             nextLevel();
+            return;
         }
 
         if (debugging) {
@@ -175,6 +183,7 @@ public class GameController {
 
         if (testMode && !bossSpawned) {
             addObject(testBoss);
+            testBoss.regenerateMaxHealth();
             limitLineX = SCREEN_WIDTH * 1 / 2;
             cameraLocked = true;
             bossSpawned = true;
@@ -343,10 +352,10 @@ public class GameController {
         if (Input.isKeyPressed(KeyCode.R)) {
             joueur.regenerateMaxHealth();
         }
-        if (Input.isKeyPressed(KeyCode.T)) {
+        if (Input.isKeyPressed(KeyCode.T) && !isCameraLocked()) {
             nextLevel();
         }
-        if (Input.isKeyPressed(KeyCode.Y)) {
+        if (Input.isKeyPressed(KeyCode.Y) && !isCameraLocked()) {
             camera.adjustPositionX(6000 - camera.getX());
             joueur.setPosition(new Point2D(6000, 250));
         }

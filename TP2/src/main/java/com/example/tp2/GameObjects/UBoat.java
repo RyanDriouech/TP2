@@ -3,7 +3,6 @@ package com.example.tp2.GameObjects;
 import com.example.tp2.Hitbox;
 import com.example.tp2.MainJavaFX;
 import com.example.tp2.types.Projectiles;
-import com.example.tp2.types.Plan;
 import javafx.geometry.Point2D;
 import javafx.scene.image.Image;
 
@@ -25,7 +24,8 @@ public class UBoat extends Enemy {
     private final Point2D MG_POS = new Point2D(1024,77);
 
     public UBoat(double cameraPositionX) {
-        this.healthPoints = 50;
+        this.maxHealth = 50;
+        regenerateMaxHealth();
         this.image = new Image("uboat.png");
         this.taille = new Point2D(image.getWidth(), image.getHeight());
         this.position = new Point2D(
@@ -95,9 +95,11 @@ public class UBoat extends Enemy {
 
     @Override
     public void takeDamage(double damage, double addedSecondsOfInvul) {
+        System.out.println(healthPoints);
         super.takeDamage(damage, addedSecondsOfInvul);
         if (this.healthPoints == 0) {
             controller.deleteObject(this);
+            controller.disableCameraLock();
         }
     }
 

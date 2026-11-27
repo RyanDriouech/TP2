@@ -169,8 +169,4 @@ public class Joueur extends DamageableObject {
         super.takeDamage(damage, addedSecondsOfInvul);
         if (healthPoints == 0) controller.sendGameOver();
     }
-
-    public void regenerateMaxHealth() {
-        this.healthPoints = maxHealth;
-    }
 }

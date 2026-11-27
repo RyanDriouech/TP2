@@ -8,6 +8,7 @@ import javafx.geometry.Point2D;
 public class FragTorpedo extends Projectile {
     public FragTorpedo(Point2D position, GameController controller, GameObject whatFiredIt) {
         super(position, "fragTorpedo.png", whatFiredIt);
+        this.secondsOfInvul = 2;
         this.velocite = new Point2D(-400,0);
         this.VELOCITE_MAX = 400;
         this.acceleration = new Point2D(0,0);

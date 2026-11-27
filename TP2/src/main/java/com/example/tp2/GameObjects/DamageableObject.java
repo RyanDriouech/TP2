@@ -43,4 +43,8 @@ public abstract class DamageableObject extends GameObject {
             invulnerable = false;
         }
     }
+
+    public void regenerateMaxHealth() {
+        this.healthPoints = maxHealth;
+    }
 }

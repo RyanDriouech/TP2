@@ -10,7 +10,7 @@ import javafx.geometry.Point2D;
 public class Projectile extends GameObject implements Collidable, Despawnable {
     protected GameObject whatFiredIt;
     protected double damage = 1;
-    protected double secondsOfInvul = 2;
+    protected double secondsOfInvul = 0;
 
     public Projectile(Point2D spawnPosition, String URL, GameObject whatFiredIt) {
         this.image = ResourcesManager.getImageFromPackage("/projectiles/" + URL);

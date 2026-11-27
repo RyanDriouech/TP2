@@ -3,6 +3,7 @@ package com.example.tp2;
 
 import com.example.tp2.GameObjects.Requin;
 import com.example.tp2.GameObjects.Test;
+import com.example.tp2.GameObjects.UBoat;
 import com.example.tp2.types.Plan;
 import javafx.animation.AnimationTimer;
 import javafx.application.Application;
@@ -169,15 +170,20 @@ public class MainJavaFX extends Application {
         Button btnJouer = new Button("Jouer !");
 
         //REPLACE U-BOAT IN THE TEST () WITH ANY FIGHT!
-        Button btnTest = new Button("Test a boss Fight");
+        Button btnUBoatTest = new Button("Test UBoat Fight");
+        Button btnSharkTest = new Button("Test Shark Fight");
+        Button btnTest = new Button("Testing Stage");
+
         btnTest.setOnAction(_ -> {loadNewScreen(Plan.TEST.set(new Test(controller.getCamera().getX())));});
+        btnSharkTest.setOnAction(_ -> {loadNewScreen(Plan.TEST.set(new Requin(controller.getCamera().getX())));});
+        btnUBoatTest.setOnAction(_ -> {loadNewScreen(Plan.TEST.set(new UBoat(controller.getCamera().getX())));});
 
         Button btnInfos = new Button("Infos");
 
         btnJouer.setOnAction(_ -> loadNewScreen(Plan.GAMEPLAY));
         btnInfos.setOnAction(_ -> loadNewScreen(Plan.INFOS));
 
-        buttons.getChildren().addAll(btnJouer, btnTest, btnInfos);
+        buttons.getChildren().addAll(btnJouer, btnUBoatTest, btnTest, btnSharkTest, btnInfos);
 
         accueil.getChildren().addAll(logo, buttons);
         hBox.getChildren().add(accueil);
