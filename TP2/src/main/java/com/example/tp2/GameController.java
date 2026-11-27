@@ -17,9 +17,14 @@ public class GameController {
     private final double START_LEVEL_TIME_PERIOD = 4;
     private final double END_LEVEL_TIME_PERIOD = 3;
     private final ArrayList<GameObject> OBJECTS = new ArrayList<>();
+
+    //To avoid ConcurrentModificationError.
     private final ArrayList<GameObject> TEMP_OBJ = new ArrayList<>();
     private final ArrayList<GameObject> TRASH_LIST = new ArrayList<>();
+
+    //For sardines functionality.
     private final ArrayList<Enemy> ENEMIES = new ArrayList<>();
+    private final ArrayList<Integer> DECOR_POSITIONS = new ArrayList<>();
     private MainJavaFX vue;
     private Camera camera;
     private Joueur joueur;
@@ -37,18 +42,47 @@ public class GameController {
     private boolean showingForces = false;
     private boolean gameOver = false;
 
-    public GameController(MainJavaFX vue) {
-        this.init();
-        this.vue = vue;
-    }
+    private Random rng = new Random();
 
-    public void init() {
+    public GameController(MainJavaFX vue) {
+        this.vue = vue;
         this.camera = new Camera(this);
         this.joueur = new Joueur(this);
         this.baril = new Baril();
-        updateSpawnCooldown();
         OBJECTS.add(this.joueur);
         OBJECTS.add(this.baril);
+    }
+
+    public void loadLevel(int level) {
+        currentLevel = level;
+        camera.reset();
+        joueur.reset();
+        baril.init();
+
+        timeSinceGameOver = gameOver ? timeSinceGameOver - time : -1;
+        time = 0;
+        lastEnemySpawn = 0;
+
+        updateSpawnCooldown();
+        DECOR_POSITIONS.clear();
+        OBJECTS.removeAll(ENEMIES);
+        OBJECTS.removeIf(obj -> obj instanceof Decor);
+        ENEMIES.clear();
+
+        int position = 0;
+        while (position <= LEVEL_WIDTH) {
+            var decorWidth = 80;
+            DECOR_POSITIONS.add(position);
+            position += rng.nextInt(50, 101) + decorWidth;
+        }
+
+        if (level == 1) {
+            gameOver = false;
+            joueur.setHealthPoints(joueur.MAX_HEALTH);
+        }
+
+        vue.randomizeColor();
+        vue.loadLevel(level);
     }
 
     public int getNbFish() {
@@ -79,10 +113,6 @@ public class GameController {
         return joueur;
     }
 
-    public Baril getBaril() {
-        return baril;
-    }
-
     public Projectiles getCurrentProjectileType() {
         return currentProjectileType;
     }
@@ -91,36 +121,34 @@ public class GameController {
         TEMP_OBJ.add(object);
     }
 
-    public void reset(int level) {
-        camera.reset();
-        joueur.reset();
-        baril.init();
-        timeSinceGameOver = gameOver ? timeSinceGameOver - time : -1;
-        time = 0;
-        lastEnemySpawn = 0;
-        OBJECTS.removeAll(ENEMIES);
-        ENEMIES.clear();
-        currentLevel = level;
-        if (level == 1) {
-            gameOver = false;
-            joueur.setHealthPoints(joueur.MAX_HEALTH);
-        }
-    }
-
-    public void nextLevel() {
-        reset(currentLevel + 1);
-        updateSpawnCooldown();
-        System.out.println("x : " + this.baril.getWorldPosition().getX() + ", y : " + this.baril.getWorldPosition().getY());
-        //vue.loadNewScreen(Type.Plan.GAMEPLAY);
-        vue.loadGameplay();
-    }
-
     private void updateSpawnCooldown() {
         enemyCooldown = 0.75 + 1 / Math.sqrt(currentLevel);
     }
 
     public void nextTick(double deltaTime, GraphicsContext graphicsContext) {
         time += deltaTime;
+
+        vue.updateBackground();
+
+        for (Integer position : DECOR_POSITIONS) {
+            if (position < camera.getX() || position > camera.getX() + SCREEN_WIDTH) { continue; }
+
+            var slotBlank = true;
+            for (GameObject object : OBJECTS) {
+                if (!(object instanceof Decor decor)) {
+                    continue;
+                }
+                if (decor.getXPosition() == position) {
+                    slotBlank = false;
+                    break;
+                }
+            }
+
+            if (slotBlank) {
+                OBJECTS.add(new Decor(position));
+            }
+        }
+
         for (GameObject object : OBJECTS) {
             if (!(object instanceof Baril)) {
                 object.updatePhysics(deltaTime);
@@ -140,7 +168,7 @@ public class GameController {
         //System.out.println(OBJECTS.contains(this.baril));
 
         if (joueur.crossFinishLine()) {
-            nextLevel();
+            loadLevel(currentLevel + 1);
         }
 
         if (debugging) {
@@ -170,11 +198,11 @@ public class GameController {
         }
 
         if (showingForces) {
-            for (double x = 0; x < LEVEL_WIDTH; x += 50) {
+            var rightmostVisibleDot = Math.ceil((camera.getWorldPosition().getX() + LEVEL_WIDTH) / 50) * 50;
+            var leftmostVisibleDot = Math.floor(camera.getWorldPosition().getX() / 50) * 50;
+            for (double x = leftmostVisibleDot; x < rightmostVisibleDot; x += 50) {
                 for (double y = 0; y < LEVEL_HEIGHT; y += 50) {
                     var positionMonde = new Point2D(x, y);
-                    //var positionEcran = // calculez ça selon votre objet Camera
-                    // TODO: Seulement faire ça si la position (x, y) est visible dans l'écran
                     Point2D force = getElectricalField(positionMonde);
                     UtilitairesDessins.dessinerVecteurForce(
                             positionMonde,
@@ -284,7 +312,7 @@ public class GameController {
             joueur.setHealthPoints(joueur.MAX_HEALTH);
         }
         if (Input.isKeyPressed(KeyCode.T)) {
-            nextLevel();
+            loadLevel(currentLevel + 1);
         }
         if (Input.isKeyPressed(KeyCode.Y)) {
             camera.adjustPositionX(6000 - camera.getX());
@@ -292,7 +320,6 @@ public class GameController {
         }
         if (Input.isKeyPressed(KeyCode.BACK_SPACE)) {
             joueur.takeDamage(25);
-            System.out.println(joueur.getPercentageHealth());
         }
         if (Input.isKeyPressed(KeyCode.F)) {
             showingForces = !showingForces;

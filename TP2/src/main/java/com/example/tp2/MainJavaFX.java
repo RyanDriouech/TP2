@@ -45,7 +45,8 @@ public class MainJavaFX extends Application {
 
     public boolean paused = false;
 
-    public Random random = new Random();
+    public Random rng = new Random();
+    public Color bgColor;
 
     @Override
     public void start(Stage stage) {
@@ -126,7 +127,7 @@ public class MainJavaFX extends Application {
             case ACCUEIL -> loadMainMenu();
             case GAMEPLAY -> {
                 loadGameplay();
-                controller.reset(1);
+                controller.loadLevel(1);
             }
             case INFOS -> loadInfos();
         }
@@ -171,19 +172,12 @@ public class MainJavaFX extends Application {
         camera.getChildren().add(actionCanvas);
         root.getChildren().add(camera);
         root.getChildren().add(GUICanvas);
+    }
 
-        //eau
-        bgContext.setFill(Color.hsb(random.nextInt(190, 270), 0.84, 1));
+    public void updateBackground() {
+        bgContext.clearRect(0, 0, LEVEL_WIDTH, LEVEL_HEIGHT);
+        bgContext.setFill(bgColor);
         bgContext.fillRect(0, 0, LEVEL_WIDTH, LEVEL_HEIGHT);
-
-        //Decor
-        int spacing = 0;
-        for (int i = 0; i * 120 < LEVEL_WIDTH; i++) {
-            bgContext.drawImage(ResourcesManager.getDecor(-1, -1), 80 * i + spacing, LEVEL_HEIGHT - 119 + 10);
-            spacing += random.nextInt(50, 100);
-        }
-
-        loadGUI();
     }
 
     public void loadGUI() {
@@ -260,5 +254,9 @@ public class MainJavaFX extends Application {
         GUIContext.fillText("NB Projectiles:  " + controller.getNbProjectiles(), 20, 100);
         GUIContext.fillText("Position Gontrand: " + (controller.getJoueur().getWorldPosition().getX() * 100 / LEVEL_WIDTH) + "%", 20, 120);
         //GUIContext.fillText("Baril: "+controller.getBaril().estOuvert(), 20, 140);
+    }
+
+    public void randomizeColor() {
+        bgColor = Color.hsb(rng.nextInt(190, 270), 0.84, 1);
     }
 }
