@@ -4,6 +4,7 @@ module com.example.tp2 {
     requires jdk.compiler;
     requires java.management;
     requires jdk.jshell;
+    requires javafx.graphics;
 
 
     opens com.example.tp2 to javafx.fxml;

@@ -37,18 +37,25 @@ public class Hitbox {
     /**
      * {@code NOTICE} : the polygon that you need to enter must be convexe
      */
-    public Hitbox(double[] xPoints, double[] yPoints) {
+    public Hitbox(double[] xPoints, double[] yPoints, double angle) {
         if (xPoints.length != yPoints.length) {throw new IndexOutOfBoundsException("There isn't as many x points as there is y points");}
         if (findSamePoints(xPoints, yPoints)) {throw new IllegalArgumentException("There is two coordinates at the same place");}
-        setPoints(xPoints, yPoints);
-        findCenterPoints();
+        setPoints(xPoints, yPoints, angle);
+
         findEquation();
         findMaxMin();
     }
 
-    private void setPoints(double[] xPoints, double[] yPoints) {
+    private void setPoints(double[] xPoints, double[] yPoints, double angle) {
         this.xPoints = xPoints;
         this.yPoints = yPoints;
+        findCenterPoints();
+        for (int i = 0; i < xPoints.length; i++) {
+            double diagonale = Math.hypot((yPoints[i]-yCenter), (xPoints[i]-xCenter));
+            double anglei = Math.atan2((yPoints[i]-yCenter), (xPoints[i]-xCenter));
+            xPoints[i] = xCenter+diagonale*Math.cos(anglei+Math.toRadians(-angle));
+            yPoints[i] = yCenter+diagonale*Math.sin(anglei+Math.toRadians(-angle));
+        }
     }
 
     private boolean findSamePoints(double[] xPoints, double[] yPoints) {

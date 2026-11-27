@@ -2,6 +2,7 @@ package com.example.tp2;
 
 
 import com.example.tp2.GameObjects.Requin;
+import com.example.tp2.GameObjects.Test;
 import com.example.tp2.types.Plan;
 import javafx.animation.AnimationTimer;
 import javafx.application.Application;
@@ -169,7 +170,7 @@ public class MainJavaFX extends Application {
 
         //REPLACE U-BOAT IN THE TEST () WITH ANY FIGHT!
         Button btnTest = new Button("Test a boss Fight");
-        btnTest.setOnAction(_ -> {loadNewScreen(Plan.TEST.set(new Requin(controller.getCamera().getX())));});
+        btnTest.setOnAction(_ -> {loadNewScreen(Plan.TEST.set(new Test(controller.getCamera().getX())));});
 
         Button btnInfos = new Button("Infos");
 

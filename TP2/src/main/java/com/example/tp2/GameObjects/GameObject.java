@@ -1,9 +1,6 @@
 package com.example.tp2.GameObjects;
 
-import com.example.tp2.Camera;
-import com.example.tp2.Collidable;
-import com.example.tp2.GameController;
-import com.example.tp2.Hitbox;
+import com.example.tp2.*;
 import javafx.geometry.Point2D;
 import javafx.scene.canvas.GraphicsContext;
 import javafx.scene.image.Image;
@@ -53,7 +50,7 @@ public abstract class GameObject {
 
         this.position = new Point2D(newXPos, newYPos);
 
-        hitbox = new Hitbox(position.getX(), position.getY(), taille.getX(), taille.getY(), angle);
+        hitbox = updateHitbox();
     }
 
     protected void updateVelocity(double deltaTemps) {
@@ -75,6 +72,8 @@ public abstract class GameObject {
 
     protected double updateAngle(double deltaTime) {return 0;}
 
+    protected Hitbox updateHitbox() {return new Hitbox(position.getX(), position.getY(), taille.getX(), taille.getY(), angle);}
+
     public boolean checkCollisions(GameObject otherObject) {
         if (!(this instanceof Collidable)) return false;
 
@@ -83,7 +82,7 @@ public abstract class GameObject {
     }
 
     public void draw(GraphicsContext context) {
-        context.drawImage(image, position.getX(), position.getY());
+        UtilitairesDessins.drawRotatedImage(context, image, position.getX(), position.getY(), angle);
     }
 
     public void debugDraw(GraphicsContext context) {
