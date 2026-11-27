@@ -7,17 +7,23 @@ import javafx.scene.image.Image;
 
 import java.util.Random;
 
+import static com.example.tp2.MainJavaFX.SCREEN_HEIGHT;
 import static com.example.tp2.MainJavaFX.SCREEN_WIDTH;
 
 public class Requin extends Enemy implements Despawnable {
     public static int LEVEL_APPEARANCE = 5;
-    private static double PREP_TIME = 5;
-    private static double LOCKING_TIME = 0.75;
-    private static double CHARGING_VELOCITY = 2000;
+    private final static double PREP_TIME = 3;
+    private final static double LOCKING_TIME = 0.75;
+    private final static double CHARGING_VELOCITY = 2000;
+    private final static double DAMAGE = 15;
+    private final static double CHARGING_DAMAGE = 45;
+    private final double SECONDS_OF_INVUL = 2;
+
 
     private Point2D eyePosition;
     private Image eyeImage;
     private double preparationStartingTime;
+    private Point2D lockedPosition;
 
     private boolean preparing = false;
     private boolean locking = false;
@@ -46,11 +52,16 @@ public class Requin extends Enemy implements Despawnable {
     @Override
     public void updatePhysics(double deltaTime) {
         if (!preparing && getCenterPosition().getX() + eyePosition.getX() < camera.getX()) {
-            velocite = new Point2D(100, 0);
+            velocite = new Point2D(100+controller.getJoueur().getVelocite().getX(), 0);
             preparationStartingTime = lifespan;
+            lockedPosition = new Point2D(position.getX()-camera.getX(), position.getY());
         } else {
             velocite = new Point2D(0, 0);
             preparing = true;
+        }
+        if (!charging) {
+            position = new Point2D(lockedPosition.getX()+camera.getX(), position.getY());
+
         }
         if (charging) {
             velocite = new Point2D(CHARGING_VELOCITY*Math.cos(Math.toRadians(angle)), -CHARGING_VELOCITY*Math.sin(Math.toRadians(angle)));
@@ -74,11 +85,20 @@ public class Requin extends Enemy implements Despawnable {
         if (this.healthPoints == 0) {
             controller.deleteObject(this);
         }
+        if (preparing) {
+            preparationStartingTime = lifespan;
+        }
     }
 
     @Override
     public void manageCollision(GameObject otherObject) {
-
+        if (otherObject instanceof Joueur) {
+            if (charging) {
+                controller.getJoueur().takeDamage(CHARGING_DAMAGE, SECONDS_OF_INVUL);
+            } else {
+                controller.getJoueur().takeDamage(DAMAGE, SECONDS_OF_INVUL);
+            }
+        }
     }
 
     @Override
@@ -109,8 +129,13 @@ public class Requin extends Enemy implements Despawnable {
 
     @Override
     public void checkForDespawn() {
-        if (position.getX() > camera.getX() + SCREEN_WIDTH) {
+        if (
+                position.getX() > camera.getX() + SCREEN_WIDTH ||
+                position.getY() > camera.getY() + SCREEN_HEIGHT ||
+                getEndPosition().getY() < camera.getY()
+        ) {
             controller.deleteObject(this);
+            System.out.println("SUCCESS");
         }
     }
 }

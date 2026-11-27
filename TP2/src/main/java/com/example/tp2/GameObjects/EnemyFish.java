@@ -14,6 +14,7 @@ public class EnemyFish extends Enemy implements Despawnable {
     private final double SECONDS_OF_INVUL = 2;
     private Point2D hookPos;
     private boolean isHooked = false;
+    private boolean isPulled = false;
 
     public EnemyFish(double levelNumber, double cameraPositionX, GameController controller) {
         var rng = new Random();
@@ -51,18 +52,20 @@ public class EnemyFish extends Enemy implements Despawnable {
     protected double updateXPos(double deltaTime) {
         if (!isHooked) {
             return super.updateXPos(deltaTime);
-        } else {
+        } else if (!isPulled) {
             return hookPos.getX();
         }
+        return position.getX();
     }
 
     @Override
     protected double updateYPos(double deltaTime) {
         if (!isHooked) {
             return super.updateYPos(deltaTime);
-        } else {
+        } else if (!isPulled) {
             return hookPos.getY();
         }
+        return position.getY();
     }
 
     @Override
@@ -74,8 +77,15 @@ public class EnemyFish extends Enemy implements Despawnable {
 
     @Override
     public void checkForDespawn() {
-        if (position.getX() + taille.getX() < camera.getX()) {
+        if (
+                getEndPosition().getX() < camera.getX() ||
+                getEndPosition().getY() < camera.getY()
+        ) {
             controller.deleteObject(this);
+        }
+        if (isHooked && hookPos.getY() < camera.getY()) {
+            position = new Point2D(hookPos.getX(), position.getY()-10);
+            isPulled = true;
         }
     }
 }

@@ -32,6 +32,10 @@ public abstract class GameObject {
         return new Point2D(position.getX()+taille.getX(), position.getY()+taille.getY());
     }
 
+    public Point2D getVelocite() {
+        return velocite;
+    }
+
     public void setPosition(Point2D pos) {
         position = pos;
     }

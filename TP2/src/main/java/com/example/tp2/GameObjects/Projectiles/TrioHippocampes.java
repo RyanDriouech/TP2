@@ -41,7 +41,7 @@ public class TrioHippocampes extends Projectile {
      */
     private void triplicate(GameController controller) {
         for (int i = 0; i < 2; i++) {
-            var newHippocampe = new TrioHippocampes(position, controller, this.whatFiredIt);
+            var newHippocampe = new TrioHippocampes(position, controller, this.whatFiredIt, true);
             controller.addObject(newHippocampe);
         }
     }

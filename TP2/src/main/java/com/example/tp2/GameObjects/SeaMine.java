@@ -1,10 +1,7 @@
 package com.example.tp2.GameObjects;
 
-import com.example.tp2.Collidable;
-import com.example.tp2.GameController;
+import com.example.tp2.*;
 import com.example.tp2.GameObjects.Projectiles.Projectile;
-import com.example.tp2.Hitbox;
-import com.example.tp2.MainJavaFX;
 import javafx.geometry.Point2D;
 import javafx.scene.canvas.GraphicsContext;
 import javafx.scene.image.Image;
@@ -12,7 +9,10 @@ import javafx.scene.image.Image;
 import java.util.ArrayList;
 import java.util.Random;
 
-public class SeaMine extends GameObject {
+import static com.example.tp2.MainJavaFX.SCREEN_HEIGHT;
+import static com.example.tp2.MainJavaFX.SCREEN_WIDTH;
+
+public class SeaMine extends GameObject implements Collidable, Despawnable {
     public class Maillon extends GameObject implements Collidable {
         private SeaMine seaMine;
 
@@ -38,9 +38,13 @@ public class SeaMine extends GameObject {
         }
     }
 
+    private final double DAMAGE = 50;
+    private final double SECONDS_OF_INVUL = 5;
+
     private ArrayList<Maillon> maillons = new ArrayList<>();
 
     private boolean attached = true;
+    private boolean explosed = false;
 
     public SeaMine(GameController controller) {
         this.controller = controller;
@@ -104,6 +108,10 @@ public class SeaMine extends GameObject {
         }
     }
 
+    public void deleteMaillons() {
+        this.maillons.clear();
+    }
+
     @Override
     public boolean checkCollisions(GameObject otherObject) {
         for (Maillon maillon : maillons) {
@@ -114,9 +122,30 @@ public class SeaMine extends GameObject {
 
     @Override
     public void draw(GraphicsContext context) {
+        if (explosed) {
+            image = new Image("explosion.png", taille.getX(), taille.getY(), true, true);
+        }
         super.draw(context);
         for (Maillon maillon : maillons) {
             maillon.draw(context);
+        }
+    }
+
+    @Override
+    public void manageCollision(GameObject otherObject) {
+        if (otherObject instanceof Joueur) {
+            explosed = true;
+            controller.getJoueur().takeDamage(DAMAGE, SECONDS_OF_INVUL);
+        }
+    }
+
+    @Override
+    public void checkForDespawn() {
+        if (
+                getEndPosition().getX() < camera.getX() ||
+                getEndPosition().getY() < camera.getY()
+        ) {
+            controller.deleteObject(this);
         }
     }
 }

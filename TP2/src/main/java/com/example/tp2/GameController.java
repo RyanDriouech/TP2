@@ -106,6 +106,9 @@ public class GameController {
     public void deleteObject(GameObject object) {
         if (object instanceof Enemy) {
             ENEMIES.remove(object);
+        } else if (object instanceof SeaMine seaMine) {
+            System.out.println(true);
+            seaMine.deleteMaillons();
         }
         TRASH_LIST.add(object);
     }
@@ -318,7 +321,7 @@ public class GameController {
             addObject(seaMine);
         }
 
-        if (!OBJECTS.contains(seaMine) && currentLevel % Requin.LEVEL_APPEARANCE == 0) {
+        if (!OBJECTS.contains(requin) && currentLevel % Requin.LEVEL_APPEARANCE == 0) {
             requin = new Requin(this);
             addObject(requin);
         }

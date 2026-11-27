@@ -31,6 +31,8 @@ public class Projectile extends GameObject implements Collidable, Despawnable {
             damageEnemyFish(enemyFish);
         } else if (object instanceof UBoat uBoat) {
             damageUBoat(uBoat);
+        } else if (object instanceof Requin requin) {
+            damageRequin(requin);
         }
     }
 
@@ -40,6 +42,11 @@ public class Projectile extends GameObject implements Collidable, Despawnable {
 
     public void damageUBoat(UBoat uBoat) {
         uBoat.takeDamage(this.damage, this.secondsOfInvul);
+        controller.deleteObject(this);
+    }
+
+    public void damageRequin(Requin requin) {
+        requin.takeDamage(this.damage, 0.1);
         controller.deleteObject(this);
     }
 
