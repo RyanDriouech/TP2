@@ -141,26 +141,23 @@ public class Joueur extends DamageableObject {
         String URL;
 
         if (!invulnerable) {
-            if (isMoving && isFacingRight) {
-                URL = "/gontrand/gontrand-avant.png";
-            } else if (isMoving) {
-                URL = "/gontrand/gontrand-arriere.png";
-            } else if (isFacingRight) {
-                URL = "/gontrand/gontrand.png";
+            if (isMoving) {
+                URL = "gontrand-avant.png";
             } else {
-                URL = "/gontrand/gontrand-flotter-arriere.png";
+                URL = "gontrand.png";
             }
         } else {
-            if (isFacingRight) {
-                URL = "/gontrand/gontrand-outch.png";
-            } else {
-                URL = "/gontrand/gontrand-outch-arriere.png";
-            }
+            URL = "gontrand-outch.png";
         }
 
         if (!(invulnerable && ((lifespan-timeSinceLastHit) * 4 % 2 < 0.5))) {
-            this.image = ResourcesManager.getImageFromPackage(URL);
-            super.draw(context);
+            this.image = ResourcesManager.getImageFromPackage("/gontrand/" + URL);
+            if (isFacingRight) {
+                context.drawImage(image, position.getX(), position.getY());
+            } else {
+                UtilitairesDessins.drawReversedImage(context, image, position.getX(), position.getY(), taille.getX());
+            }
+            controller.getCurrentSkin().draw(context, position, isFacingRight);
         }
     }
 

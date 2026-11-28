@@ -74,6 +74,13 @@ public class Requin extends Enemy implements Despawnable {
     }
 
     @Override
+    protected void updateAngle(double deltaTime) {
+        if (!locking) {
+            angle = -Math.toDegrees(Math.atan2(controller.getJoueur().getCenterPosition().getY()-getCenterPosition().getY(), controller.getJoueur().getCenterPosition().getX()-getCenterPosition().getX()));
+        }
+    }
+
+    @Override
     public void takeDamage(double damage, double addedSecondsOfInvul) {
         super.takeDamage(damage, addedSecondsOfInvul);
         if (this.healthPoints == 0) {
@@ -97,9 +104,6 @@ public class Requin extends Enemy implements Despawnable {
 
     @Override
     public void draw(GraphicsContext context) {
-        if (!locking) {
-            angle = -Math.toDegrees(Math.atan2(controller.getJoueur().getCenterPosition().getY()-getCenterPosition().getY(), controller.getJoueur().getCenterPosition().getX()-getCenterPosition().getX()));
-        }
         //System.out.println(angle);
         UtilitairesDessins.drawRotatedImage(context, image, position.getX(), position.getY(), angle);
 

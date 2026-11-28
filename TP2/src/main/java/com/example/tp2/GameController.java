@@ -4,6 +4,7 @@ import com.example.tp2.GameObjects.*;
 import com.example.tp2.GameObjects.Projectiles.Projectile;
 import com.example.tp2.types.Projectiles;
 import com.example.tp2.types.Plan;
+import com.example.tp2.types.Skins;
 import javafx.geometry.Point2D;
 import javafx.scene.canvas.GraphicsContext;
 import javafx.scene.input.KeyCode;
@@ -36,6 +37,7 @@ public class GameController {
     public double timeSinceGameOver = -1;
 
     private Projectiles currentProjectileType = Projectiles.EtoileDeMer;
+    private Skins currentSkin = Skins.STRIPPED_HAT;
 
     private boolean debugging = false;
     private boolean showingForces = false;
@@ -92,6 +94,10 @@ public class GameController {
 
     public Projectiles getCurrentProjectileType() {
         return currentProjectileType;
+    }
+
+    public Skins getCurrentSkin() {
+        return currentSkin;
     }
 
     public boolean isTestMode() {return testMode;}
