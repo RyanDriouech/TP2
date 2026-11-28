@@ -4,6 +4,8 @@ import com.example.tp2.Despawnable;
 import com.example.tp2.GameController;
 import com.example.tp2.GameObjects.Enemy;
 import com.example.tp2.GameObjects.GameObject;
+import com.example.tp2.GameObjects.Requin;
+import com.example.tp2.GameObjects.UBoat;
 import com.example.tp2.UtilitairesDessins;
 import javafx.geometry.Point2D;
 import javafx.scene.canvas.GraphicsContext;
@@ -50,6 +52,18 @@ public class Anchor extends Projectile {
     public void manageCollision(GameObject otherObject) {
         super.manageCollision(otherObject);
         if (otherObject instanceof Enemy) {hasTouched = true;}
+    }
+
+    @Override
+    public void damageUBoat(UBoat uBoat) {
+        super.damageUBoat(uBoat);
+        controller.getJoueur().setAnchored(false);
+    }
+
+    @Override
+    public void damageRequin(Requin requin) {
+        super.damageRequin(requin);
+        controller.getJoueur().setAnchored(false);
     }
 
     @Override
