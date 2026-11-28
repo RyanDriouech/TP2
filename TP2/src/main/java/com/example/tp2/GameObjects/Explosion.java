@@ -1,0 +1,52 @@
+package com.example.tp2.GameObjects;
+
+import com.example.tp2.Collidable;
+import com.example.tp2.Despawnable;
+import com.example.tp2.Hitbox;
+import javafx.geometry.Point2D;
+import javafx.scene.canvas.GraphicsContext;
+import javafx.scene.image.Image;
+
+public class Explosion extends GameObject implements Despawnable, Collidable {
+    private double lifespan = 0;
+    private double despawnTime = 3;
+    private double damage;
+    private double secondsOfInvul = 2;
+
+    public Explosion(Point2D position, double size, double damage) {
+        this.velocite = new Point2D(0, 0);
+        this.acceleration = new Point2D(0, 0);
+        this.image = new Image("explosion.png", size, size, true, true);
+        this.taille = new Point2D(size, size);
+        this.position = position.subtract(taille.multiply(0.5));
+        this.damage = damage;
+        this.hitbox = new Hitbox(this.position.getX(), this.position.getY(), taille.getX(), taille.getY(), 0);
+    }
+
+    @Override
+    public void updatePhysics(double deltaTemps) {
+        lifespan += deltaTemps;
+        super.updatePhysics(deltaTemps);
+    }
+
+    @Override
+    public void draw(GraphicsContext context) {
+        context.setGlobalAlpha(Math.clamp((despawnTime - lifespan) / despawnTime, 0, 1));
+        super.draw(context);
+        context.setGlobalAlpha(1);
+    }
+
+    @Override
+    public void manageCollision(GameObject otherObject) {
+        if (otherObject instanceof DamageableObject damageable) {
+            damageable.takeDamage(damage, secondsOfInvul);
+        }
+    }
+
+    @Override
+    public void checkForDespawn() {
+        if (lifespan >= despawnTime) {
+            controller.deleteObject(this);
+        }
+    }
+}

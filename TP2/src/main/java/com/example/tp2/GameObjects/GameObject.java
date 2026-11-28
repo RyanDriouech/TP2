@@ -17,7 +17,6 @@ public abstract class GameObject {
     protected Point2D taille;
     protected Hitbox hitbox;
     protected double angle = 0;
-    protected Color color;
     protected Camera camera;
 
     public Point2D getPosition() {
@@ -25,11 +24,11 @@ public abstract class GameObject {
     }
 
     public Point2D getCenterPosition() {
-        return new Point2D(position.getX()+(taille.getX()/2), position.getY()+(taille.getY()/2));
+        return position.add(taille.multiply(0.5));
     }
 
     public Point2D getEndPosition() {
-        return new Point2D(position.getX()+taille.getX(), position.getY()+taille.getY());
+        return position.add(taille);
     }
 
     public Point2D getVelocite() {

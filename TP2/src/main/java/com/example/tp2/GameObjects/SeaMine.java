@@ -5,14 +5,10 @@ import com.example.tp2.GameObjects.Projectiles.Projectile;
 import javafx.geometry.Point2D;
 import javafx.scene.canvas.GraphicsContext;
 import javafx.scene.image.Image;
-
 import java.util.ArrayList;
 import java.util.Random;
 
-import static com.example.tp2.MainJavaFX.SCREEN_HEIGHT;
-import static com.example.tp2.MainJavaFX.SCREEN_WIDTH;
-
-public class SeaMine extends GameObject implements Collidable, Despawnable {
+public class SeaMine extends GameObject implements Collidable, Despawnable, Explodable {
     public class Maillon extends GameObject implements Collidable {
         private SeaMine seaMine;
 
@@ -40,11 +36,16 @@ public class SeaMine extends GameObject implements Collidable, Despawnable {
 
     private final double DAMAGE = 50;
     private final double SECONDS_OF_INVUL = 5;
+    private double explosiveForce;
 
     private ArrayList<Maillon> maillons = new ArrayList<>();
 
     private boolean attached = true;
-    private boolean explosed = false;
+
+    public SeaMine(GameController controller, double explosiveForce) {
+        this(controller);
+        this.explosiveForce = explosiveForce;
+    }
 
     public SeaMine(GameController controller) {
         this.controller = controller;
@@ -60,6 +61,7 @@ public class SeaMine extends GameObject implements Collidable, Despawnable {
         this.velocite = new Point2D(0, 0);
         this.acceleration = new Point2D(0, 0);
         this.image = new Image("seamine.png", taille.getX(), taille.getY(), true, true);
+        this.explosiveForce = this.taille.getX();
         initMaillons();
     }
 
@@ -94,17 +96,15 @@ public class SeaMine extends GameObject implements Collidable, Despawnable {
     private void destroyMaillon(Maillon destroyedMaillon) {
         maillons.remove(destroyedMaillon);
         controller.deleteObject(destroyedMaillon);
-        if (attached) {
-            attached = false;
-            acceleration = new Point2D(0, -100);
-            for (Maillon maillon : maillons) {
-                if (maillon.position.getY() >= destroyedMaillon.position.getY()) {
-                    maillon.acceleration = new Point2D(0, 100);
-                } else {
-                    maillon.acceleration = new Point2D(0, -100);
-                }
+        if (!attached) {
+            return;
+        }
 
-            }
+        attached = false;
+        acceleration = new Point2D(0, -100);
+        for (Maillon maillon : maillons) {
+            var accelerationDirection = maillon.position.getY() >= destroyedMaillon.position.getY() ? 100 : -100;
+            maillon.acceleration = new Point2D(0, accelerationDirection);
         }
     }
 
@@ -122,9 +122,6 @@ public class SeaMine extends GameObject implements Collidable, Despawnable {
 
     @Override
     public void draw(GraphicsContext context) {
-        if (explosed) {
-            image = new Image("explosion.png", taille.getX(), taille.getY(), true, true);
-        }
         super.draw(context);
         for (Maillon maillon : maillons) {
             maillon.draw(context);
@@ -133,9 +130,11 @@ public class SeaMine extends GameObject implements Collidable, Despawnable {
 
     @Override
     public void manageCollision(GameObject otherObject) {
-        if (otherObject instanceof Joueur) {
-            explosed = true;
-            controller.getJoueur().takeDamage(DAMAGE, SECONDS_OF_INVUL);
+        if (otherObject instanceof Joueur || otherObject instanceof Projectile) {
+            for (Maillon maillon : maillons) {
+                maillon.acceleration = new Point2D(0, 100);
+            }
+            detonate(controller);
         }
     }
 
@@ -147,5 +146,20 @@ public class SeaMine extends GameObject implements Collidable, Despawnable {
         ) {
             controller.deleteObject(this);
         }
+    }
+
+    @Override
+    public Point2D calculateWarheadPosition() {
+        return getCenterPosition();
+    }
+
+    @Override
+    public double getExplosivePower() {
+        return explosiveForce;
+    }
+
+    @Override
+    public double getDamage() {
+        return DAMAGE;
     }
 }

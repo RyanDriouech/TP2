@@ -68,12 +68,15 @@ public class Anchor extends Projectile {
 
     @Override
     public void checkForDespawn() {
-        if (getCenterPosition().getY() > camera.getY() + SCREEN_HEIGHT) {
-            controller.deleteObject(this);
-            controller.getJoueur().setAnchored(false);
-            if (!hasTouched) {
-                controller.getJoueur().takeDamage(DAMAGE, SECONDS_OF_INVUL);
-            }
+        if (getCenterPosition().getY() <= camera.getY() + SCREEN_HEIGHT) {
+            return;
+        }
+
+        controller.deleteObject(this);
+        controller.getJoueur().setAnchored(false);
+
+        if (!hasTouched) {
+            controller.getJoueur().takeDamage(DAMAGE, SECONDS_OF_INVUL);
         }
     }
 }
