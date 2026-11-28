@@ -134,7 +134,9 @@ public class GameController {
         if (testMode) {
             deleteObject(baril);
         } else {
-            addObject(baril);
+            if (!OBJECTS.contains(baril)) {
+                addObject(baril);
+            }
         }
 
         if (level == 1) {

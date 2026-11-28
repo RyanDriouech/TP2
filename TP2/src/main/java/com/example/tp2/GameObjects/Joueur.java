@@ -1,6 +1,7 @@
 package com.example.tp2.GameObjects;
 
 import com.example.tp2.*;
+import com.example.tp2.types.Keybinds;
 import javafx.geometry.Point2D;
 import javafx.scene.canvas.GraphicsContext;
 import javafx.scene.input.KeyCode;
@@ -58,10 +59,10 @@ public class Joueur extends DamageableObject {
     }
 
     private void mouvement() {
-        boolean haut = Input.isKeyPressed(KeyCode.W);
-        boolean bas = Input.isKeyPressed(KeyCode.S);
-        boolean gauche = Input.isKeyPressed(KeyCode.A);
-        boolean droite = Input.isKeyPressed(KeyCode.D);
+        boolean haut = Input.isKeyPressed(Keybinds.MOVING_UP.getCode());
+        boolean bas = Input.isKeyPressed(Keybinds.MOVING_DOWN.getCode());
+        boolean gauche = Input.isKeyPressed(Keybinds.MOVING_LEFT.getCode());
+        boolean droite = Input.isKeyPressed(Keybinds.MOVING_RIGHT.getCode());
 
         double newAccelerationX, newAccelerationY;
 
@@ -121,7 +122,7 @@ public class Joueur extends DamageableObject {
     }
 
     private void tirerBalle() {
-        boolean space = Input.isKeyPressed(KeyCode.SPACE);
+        boolean space = Input.isKeyPressed(Keybinds.FIRING_PROJECTILE.getCode());
 
         if (lifespan - firedTime > COOLDOWN) {
             inCooldown = false;

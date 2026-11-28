@@ -4,6 +4,7 @@ package com.example.tp2;
 import com.example.tp2.GameObjects.Requin;
 import com.example.tp2.GameObjects.Test;
 import com.example.tp2.GameObjects.UBoat;
+import com.example.tp2.types.Keybinds;
 import com.example.tp2.types.Plan;
 import javafx.animation.AnimationTimer;
 import javafx.application.Application;
@@ -22,6 +23,7 @@ import javafx.scene.layout.VBox;
 import javafx.scene.paint.Color;
 import javafx.scene.shape.Rectangle;
 import javafx.scene.text.Font;
+import javafx.scene.text.FontWeight;
 import javafx.stage.Stage;
 
 import java.util.Random;
@@ -39,14 +41,13 @@ public class MainJavaFX extends Application {
     public GraphicsContext bgContext = bgCanvas.getGraphicsContext2D();
     public GraphicsContext actionContext = actionCanvas.getGraphicsContext2D();
     public GraphicsContext GUIContext = GUICanvas.getGraphicsContext2D();
-    public Label lpaused = new Label("PAUSED");
-    public GameController controller = new GameController(this);
+    public VBox pauseMenu = new VBox(10);
 
     public Plan currentPlan = Plan.ACCUEIL;
+    public GameController controller = new GameController(this);
+    public Random random = new Random();
 
     public boolean paused = false;
-
-    public Random random = new Random();
 
     @Override
     public void start(Stage stage) {
@@ -78,23 +79,12 @@ public class MainJavaFX extends Application {
                         return;
                     }
                     loadNewScreen(Plan.ACCUEIL);
+                    paused = false;
                 }
                 case P -> {
                     if (currentPlan == Plan.GAMEPLAY || currentPlan == Plan.TEST) {
                         paused = !paused;
-
-                        GUIContext.setFill(Color.color(0, 0, 0, 0.5));
-                        GUIContext.fillRect(0, 0, SCREEN_WIDTH, SCREEN_HEIGHT);
-
-                        if (!paused) {
-                            root.getChildren().remove(lpaused);
-                        } else {
-                            lpaused.setLayoutX((SCREEN_WIDTH - 225) / 2);
-                            lpaused.setLayoutY((SCREEN_HEIGHT - 125) / 2);
-                            lpaused.setFont(Font.font(64));
-                            lpaused.setTextFill(Color.WHITE);
-                            root.getChildren().add(lpaused);
-                        }
+                        loadPausedMenu();
                     }
                 }
                 default -> {
@@ -116,6 +106,71 @@ public class MainJavaFX extends Application {
         stage.setResizable(false);
         stage.setScene(scene);
         stage.show();
+    }
+
+    private void loadPausedMenu() {
+        GUIContext.setFill(Color.color(0, 0, 0, 0.5));
+        GUIContext.fillRect(0, 0, SCREEN_WIDTH, SCREEN_HEIGHT);
+
+
+        pauseMenu.getChildren().clear();
+        root.getChildren().remove(pauseMenu);
+
+        if (paused) {
+            pauseMenu.setPrefSize(SCREEN_WIDTH, SCREEN_HEIGHT);
+            pauseMenu.setAlignment(Pos.CENTER);
+
+            Label lpaused = new Label("PAUSED");
+            lpaused.setFont(Font.font(64));
+            lpaused.setTextFill(Color.WHITE);
+
+            Button btnKeybinds = new Button("Change keybinds");
+            btnKeybinds.setOnAction(event -> {
+                loadKeybindsMenu();
+            });
+
+            pauseMenu.getChildren().addAll(lpaused, btnKeybinds);
+            root.getChildren().add(pauseMenu);
+        }
+    }
+
+    private void loadKeybindsMenu() {
+        pauseMenu.getChildren().clear();
+
+        Label titleKeybinds = new Label("Controls : ");
+        titleKeybinds.setTextFill(Color.WHITE);
+        titleKeybinds.setFont(Font.font("Arial", FontWeight.BOLD, 40));
+
+        pauseMenu.getChildren().add(titleKeybinds);
+
+        for (Keybinds keybind : Keybinds.values()) {
+            HBox hBox = new HBox(20);
+            hBox.setPrefSize(500, 50);
+            hBox.setAlignment(Pos.CENTER);
+
+            Label lKeybind = new Label(keybind.toString());
+            lKeybind.setTextFill(Color.WHITE);
+            lKeybind.setFont(Font.font(25));
+
+            Button btnKeybind = new Button(keybind.getCode().toString());
+            btnKeybind.setOnAction(event -> {
+                setKeybind(keybind, btnKeybind);
+            });
+
+            hBox.getChildren().addAll(lKeybind, btnKeybind);
+            pauseMenu.getChildren().add(hBox);
+        }
+    }
+
+    private void setKeybind(Keybinds keybind, Button btnKeybind) {
+        if (btnKeybind.getText().equals("> <")) {
+            scene.setOnKeyPressed(keyEvent -> {
+                keybind.setCode(keyEvent.getCode());
+                btnKeybind.setText(keybind.getCode().toString());
+            });
+        } else {
+            btnKeybind.setText("> <");
+        }
     }
 
     public void refreshCamera(double x, double y) {
