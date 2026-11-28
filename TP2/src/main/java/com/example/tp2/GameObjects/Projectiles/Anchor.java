@@ -2,6 +2,7 @@ package com.example.tp2.GameObjects.Projectiles;
 
 import com.example.tp2.Despawnable;
 import com.example.tp2.GameController;
+import com.example.tp2.GameObjects.Enemy;
 import com.example.tp2.GameObjects.GameObject;
 import com.example.tp2.UtilitairesDessins;
 import javafx.geometry.Point2D;
@@ -11,7 +12,12 @@ import javafx.scene.paint.Color;
 import static com.example.tp2.MainJavaFX.SCREEN_HEIGHT;
 
 public class Anchor extends Projectile {
+    private final double DAMAGE = 5;
+    private final double SECONDS_OF_INVUL = 0.5;
+
     private Point2D centerPositionJoueur;
+
+    private boolean hasTouched = false;
 
     public Anchor(Point2D spawnPosition, GameController controller, GameObject whatFiredIt) {
         super(spawnPosition, controller, "anchor.png", whatFiredIt);
@@ -41,10 +47,19 @@ public class Anchor extends Projectile {
     }
 
     @Override
+    public void manageCollision(GameObject otherObject) {
+        super.manageCollision(otherObject);
+        if (otherObject instanceof Enemy) {hasTouched = true;}
+    }
+
+    @Override
     public void checkForDespawn() {
         if (getCenterPosition().getY() > camera.getY() + SCREEN_HEIGHT) {
             controller.deleteObject(this);
             controller.getJoueur().setAnchored(false);
+            if (!hasTouched) {
+                controller.getJoueur().takeDamage(DAMAGE, SECONDS_OF_INVUL);
+            }
         }
     }
 }
