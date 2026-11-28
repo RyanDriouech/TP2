@@ -61,7 +61,6 @@ public class Requin extends Enemy implements Despawnable {
         }
         if (!charging) {
             position = new Point2D(lockedPosition.getX()+camera.getX(), position.getY());
-
         }
         if (charging) {
             velocite = new Point2D(CHARGING_VELOCITY*Math.cos(Math.toRadians(angle)), -CHARGING_VELOCITY*Math.sin(Math.toRadians(angle)));

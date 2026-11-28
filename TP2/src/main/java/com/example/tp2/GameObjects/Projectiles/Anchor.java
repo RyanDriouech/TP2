@@ -15,7 +15,7 @@ public class Anchor extends Projectile {
 
     public Anchor(Point2D spawnPosition, GameController controller, GameObject whatFiredIt) {
         super(spawnPosition, controller, "anchor.png", whatFiredIt);
-        this.taille = new Point2D(150, 150);
+        this.taille = new Point2D(175, 175);
         this.position = new Point2D(spawnPosition.getX() - taille.getY() / 2, spawnPosition.getY() - taille.getY() / 2);
         this.centerPositionJoueur = spawnPosition;
         this.velocite = new Point2D(0, 400);
@@ -25,12 +25,13 @@ public class Anchor extends Projectile {
     @Override
     protected void updateVelocity(double deltaTemps) {
         controller.getJoueur().setAnchored(true);
-        controller.getJouer().setPosition(
+        controller.getJoueur().setPosition(
             new Point2D(
-                    centerPositionJoueur.getX() - controller.getJoueur().getTaille().getX() / 2,
-                    centerPositionJoueur.getY() - controller.getJoueur().getTaille().getY() / 2 + getCenterPosition().getY()
+                    getCenterPosition().getX() - controller.getJoueur().getTaille().getX() / 2,
+                    getCenterPosition().getY() - controller.getJoueur().getTaille().getY() / 2
             )
         );
+        //System.out.println(controller.getJoueur().getPosition()+" "+getCenterPosition());
         super.updateVelocity(deltaTemps);
     }
 
@@ -41,7 +42,7 @@ public class Anchor extends Projectile {
 
     @Override
     public void checkForDespawn() {
-        if (position.getY() > camera.getY() + SCREEN_HEIGHT) {
+        if (getCenterPosition().getY() > camera.getY() + SCREEN_HEIGHT) {
             controller.deleteObject(this);
             controller.getJoueur().setAnchored(false);
         }

@@ -51,7 +51,7 @@ public class Joueur extends DamageableObject {
             mouvement();
             super.updatePhysics(deltaTemps);
         } else {
-            super.updateHitbox();
+            hitbox = updateHitbox();
         }
         adjustPosition();
         tirerBalle();

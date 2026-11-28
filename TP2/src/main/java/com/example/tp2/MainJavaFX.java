@@ -298,6 +298,7 @@ public class MainJavaFX extends Application {
         GUIContext.fillText("NB Projectiles:  " + controller.getNbProjectiles(), 20, 100);
         GUIContext.fillText("Position Gontrand: " + (controller.getJoueur().getPosition().getX() * 100 / levelWidth) + "%", 20, 120);
         //GUIContext.fillText("Baril: "+controller.getBaril().estOuvert(), 20, 140);
+        GUIContext.fillText("Test mode activated : " + controller.isTestMode(), 20, 160);
     }
 
     public static double getLevelWidth() {

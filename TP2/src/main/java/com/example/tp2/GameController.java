@@ -56,7 +56,6 @@ public class GameController {
         this.baril = new Baril(time);
         updateSpawnCooldown();
         addObject(joueur);
-        addObject(baril);
     }
 
     public int getNbFish() {
@@ -95,6 +94,8 @@ public class GameController {
         return currentProjectileType;
     }
 
+    public boolean isTestMode() {return testMode;}
+
     public void addObject(GameObject object) {
         object.setController(this);
         TEMP_OBJ.add(object);
@@ -106,7 +107,7 @@ public class GameController {
     public void deleteObject(GameObject object) {
         if (object instanceof Enemy) {
             ENEMIES.remove(object);
-        } else if (object instanceof SeaMine seaMine) {
+        } else if (object instanceof SeaMine) {
             System.out.println(true);
             seaMine.deleteMaillons();
         }

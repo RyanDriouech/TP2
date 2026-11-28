@@ -1,5 +1,7 @@
 package com.example.tp2;
 
+import java.util.Arrays;
+
 //SUBJECT TO CHANGE BY OLIVER
 public class Hitbox {
     private double[] xPoints;
@@ -245,5 +247,15 @@ public class Hitbox {
         } else {
             return 0;
         }
+    }
+
+    @Override
+    public String toString() {
+        return "Hitbox{" +
+                "xPoints=" + Arrays.toString(xPoints) +
+                ", yPoints=" + Arrays.toString(yPoints) +
+                ", xCenter=" + xCenter +
+                ", yCenter=" + yCenter +
+                '}';
     }
 }
