@@ -56,7 +56,7 @@ public class Hamecon extends Projectile {
     }
 
     @Override
-    public void damageEnemyFish(EnemyFish enemyFish) {
+    protected void damageEnemyFish(EnemyFish enemyFish) {
         hookFish();
         enemyFish.gettingHooked(position);
     }

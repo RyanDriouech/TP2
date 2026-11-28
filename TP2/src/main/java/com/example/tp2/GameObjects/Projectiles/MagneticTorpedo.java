@@ -1,6 +1,7 @@
 package com.example.tp2.GameObjects.Projectiles;
 
 import com.example.tp2.GameController;
+import com.example.tp2.GameObjects.DamageableObject;
 import com.example.tp2.GameObjects.GameObject;
 import com.example.tp2.GameObjects.UBoat;
 import com.example.tp2.UtilitairesDessins;
@@ -23,8 +24,7 @@ public class MagneticTorpedo extends Torpedo {
 
     @Override
     public void draw(GraphicsContext context) {
-        angle = -Math.toDegrees(Math.atan2(velocite.getY(), velocite.getX())) + 180;
-        System.out.println(angle);
+        this.angle = -Math.toDegrees(Math.atan2(velocite.getY(), velocite.getX())) + 180;
         UtilitairesDessins.drawRotatedImage(context, image, position.getX(), position.getY(), angle);
     }
 
@@ -36,17 +36,7 @@ public class MagneticTorpedo extends Torpedo {
     }
 
     @Override
-    public Point2D calculateWarheadPosition() {
-        return null;
-    }
-
-    @Override
-    public double getExplosivePower() {
-        return 0;
-    }
-
-    @Override
-    public double getDamage() {
-        return 0;
+    protected void dealDamage(DamageableObject damageableObject) {
+        detonate(controller);
     }
 }

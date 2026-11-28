@@ -1,6 +1,5 @@
 package com.example.tp2.GameObjects.Projectiles;
 
-import com.example.tp2.Despawnable;
 import com.example.tp2.GameController;
 import com.example.tp2.GameObjects.Enemy;
 import com.example.tp2.GameObjects.GameObject;
@@ -9,7 +8,6 @@ import com.example.tp2.GameObjects.UBoat;
 import com.example.tp2.UtilitairesDessins;
 import javafx.geometry.Point2D;
 import javafx.scene.canvas.GraphicsContext;
-import javafx.scene.paint.Color;
 
 import static com.example.tp2.MainJavaFX.SCREEN_HEIGHT;
 
@@ -55,13 +53,13 @@ public class Anchor extends Projectile {
     }
 
     @Override
-    public void damageUBoat(UBoat uBoat) {
+    protected void damageUBoat(UBoat uBoat) {
         super.damageUBoat(uBoat);
         controller.getJoueur().setAnchored(false);
     }
 
     @Override
-    public void damageRequin(Requin requin) {
+    protected void damageRequin(Requin requin) {
         super.damageRequin(requin);
         controller.getJoueur().setAnchored(false);
     }

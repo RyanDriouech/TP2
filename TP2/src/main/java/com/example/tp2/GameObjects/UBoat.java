@@ -140,6 +140,8 @@ public class UBoat extends Enemy {
     private void checkDestination() {
         if (Math.abs(destination.subtract(position).magnitude()) >= marginOfError) return;
 
+        fireTorpedoes();
+
         if (currentPhase == 2) {
             destination = null;
             return;

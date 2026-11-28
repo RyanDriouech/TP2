@@ -24,7 +24,7 @@ public class Projectile extends GameObject implements Collidable, Despawnable {
         this.camera = controller.getCamera();
     }
 
-    public void dealDamage(DamageableObject object) {
+    protected void dealDamage(DamageableObject object) {
         if (object instanceof Joueur joueur) {
             joueur.takeDamage(this.damage, this.secondsOfInvul);
         } else if (object instanceof EnemyFish enemyFish) {
@@ -36,16 +36,16 @@ public class Projectile extends GameObject implements Collidable, Despawnable {
         }
     }
 
-    public void damageEnemyFish(EnemyFish enemyFish) {
+    protected void damageEnemyFish(EnemyFish enemyFish) {
         controller.deleteObject(enemyFish);
     }
 
-    public void damageUBoat(UBoat uBoat) {
+    protected void damageUBoat(UBoat uBoat) {
         uBoat.takeDamage(this.damage, this.secondsOfInvul);
         controller.deleteObject(this);
     }
 
-    public void damageRequin(Requin requin) {
+    protected void damageRequin(Requin requin) {
         requin.takeDamage(this.damage, 0.1);
         controller.deleteObject(this);
     }

@@ -77,7 +77,7 @@ public abstract class GameObject {
         return position.getY() + velocite.getY() * deltaTime;
     }
 
-    protected void updateAngle(double deltaTime) { angle = 0; }
+    protected void updateAngle(double deltaTime) {}
 
     protected void updateHitbox() {hitbox = new Hitbox(position.getX(), position.getY(), taille.getX(), taille.getY(), angle);}
 

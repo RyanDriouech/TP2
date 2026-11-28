@@ -2,11 +2,14 @@ package com.example.tp2.GameObjects.Projectiles;
 
 import com.example.tp2.Explodable;
 import com.example.tp2.GameController;
+import com.example.tp2.GameObjects.DamageableObject;
 import com.example.tp2.GameObjects.GameObject;
+import com.example.tp2.GameObjects.Joueur;
 import javafx.geometry.Point2D;
 
-public class Torpedo extends Projectile implements Explodable {
-    private Point2D explosivePosition = new Point2D(15, 11);
+public abstract class Torpedo extends Projectile implements Explodable {
+    protected double explosivePower = 300;
+    protected final double DAMAGE = 50;
 
     public Torpedo(Point2D spawnPosition, GameController controller, String URL, GameObject whatFiredIt) {
         super(spawnPosition, controller, URL, whatFiredIt);
@@ -14,16 +17,16 @@ public class Torpedo extends Projectile implements Explodable {
 
     @Override
     public Point2D calculateWarheadPosition() {
-        return null;
+        return getCenterPosition();
     }
 
     @Override
     public double getExplosivePower() {
-        return 0;
+        return explosivePower;
     }
 
     @Override
     public double getDamage() {
-        return 0;
+        return DAMAGE;
     }
 }
