@@ -74,11 +74,6 @@ public class Requin extends Enemy implements Despawnable {
     }
 
     @Override
-    protected double updateAngle(double deltaTime) {
-        return angle;
-    }
-
-    @Override
     public void takeDamage(double damage, double addedSecondsOfInvul) {
         super.takeDamage(damage, addedSecondsOfInvul);
         if (this.healthPoints == 0) {

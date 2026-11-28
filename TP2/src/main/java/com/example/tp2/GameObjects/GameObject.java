@@ -51,13 +51,13 @@ public abstract class GameObject {
 
     public void updatePhysics(double deltaTemps) {
         updateVelocity(deltaTemps);
+        updateAngle(deltaTemps);
+
         var newXPos = updateXPos(deltaTemps);
         var newYPos = updateYPos(deltaTemps);
-        angle = updateAngle(deltaTemps);
-
         this.position = new Point2D(newXPos, newYPos);
 
-        hitbox = updateHitbox();
+        updateHitbox();
     }
 
     protected void updateVelocity(double deltaTemps) {
@@ -77,9 +77,9 @@ public abstract class GameObject {
         return position.getY() + velocite.getY() * deltaTime;
     }
 
-    protected double updateAngle(double deltaTime) {return 0;}
+    protected void updateAngle(double deltaTime) { angle = 0; }
 
-    protected Hitbox updateHitbox() {return new Hitbox(position.getX(), position.getY(), taille.getX(), taille.getY(), angle);}
+    protected void updateHitbox() {hitbox = new Hitbox(position.getX(), position.getY(), taille.getX(), taille.getY(), angle);}
 
     public boolean checkCollisions(GameObject otherObject) {
         if (!(this instanceof Collidable)) return false;

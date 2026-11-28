@@ -47,13 +47,12 @@ public class Hamecon extends Projectile {
     }
 
     @Override
-    protected double updateAngle(double deltaTime) {
+    protected void updateAngle(double deltaTime) {
         lifespan += deltaTime;
         //System.out.println("time = "+lifespan);
         if (!isHooking) {
             angle = Math.toDegrees(2 * lifespan + (3 * Math.PI / 2));
         }
-        return angle;
     }
 
     @Override

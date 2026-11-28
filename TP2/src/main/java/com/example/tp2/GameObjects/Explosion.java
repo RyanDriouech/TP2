@@ -16,7 +16,7 @@ public class Explosion extends GameObject implements Despawnable, Collidable {
     public Explosion(Point2D position, double size, double damage) {
         this.velocite = new Point2D(0, 0);
         this.acceleration = new Point2D(0, 0);
-        this.image = new Image("explosion.png", size, size, true, true);
+        this.image = new Image("explosion.png", size, size, false, true);
         this.taille = new Point2D(size, size);
         this.position = position.subtract(taille.multiply(0.5));
         this.damage = damage;
@@ -38,8 +38,8 @@ public class Explosion extends GameObject implements Despawnable, Collidable {
 
     @Override
     public void manageCollision(GameObject otherObject) {
-        if (otherObject instanceof DamageableObject damageable) {
-            damageable.takeDamage(damage, secondsOfInvul);
+        if (otherObject instanceof Joueur joueur) {
+            joueur.takeDamage(damage, secondsOfInvul);
         }
     }
 

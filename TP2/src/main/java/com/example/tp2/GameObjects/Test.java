@@ -30,18 +30,17 @@ public class Test extends Enemy {
     }
 
     @Override
-    protected double updateAngle(double deltaTime) {
+    protected void updateAngle(double deltaTime) {
         //lifespan += deltaTime;
 
         angleVelocity += angleAcceleration*deltaTime;
         angle += angleVelocity*deltaTime;
-        return angle;
     }
 
     @Override
-    protected Hitbox updateHitbox() {
+    protected void updateHitbox() {
         double x = position.getX(), y = position.getY();
-        return new Hitbox(new double[]{x+51, x+117, x+150, x+116, x+49, x+16}, new double[]{y+16, y+17, y+75, y+133, y+132, y+75}, angle);
+        hitbox = new Hitbox(new double[]{x+51, x+117, x+150, x+116, x+49, x+16}, new double[]{y+16, y+17, y+75, y+133, y+132, y+75}, angle);
     }
 
     @Override

@@ -6,15 +6,13 @@ import com.example.tp2.UtilitairesDessins;
 import javafx.geometry.Point2D;
 import javafx.scene.canvas.GraphicsContext;
 
-import javax.management.AttributeNotFoundException;
-
-public class ShockwaveTorpedo extends Projectile {
+public class ShockwaveTorpedo extends Torpedo {
     private static double[] accelerations_spike_time = {3, 3.5, 4, 4.5, 5};
     private double index_acc_spike = 1;
     private double lifespan;
 
     public ShockwaveTorpedo(Point2D position, GameController controller, GameObject whatFiredIt) {
-        super(position, controller, /*"shockwaveTorpedo_icon*/"fragTorpedo.png", whatFiredIt);
+        super(position, controller, /*"shockwaveTorpedo_icon*/"shockwaveTorpedo.png", whatFiredIt);
         this.velocite = new Point2D(0,0);
         this.VELOCITE_MAX = -1;
         this.acceleration = new Point2D(0,0);

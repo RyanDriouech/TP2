@@ -5,7 +5,8 @@ import com.example.tp2.GameObjects.GameObject;
 import com.example.tp2.MainJavaFX;
 import javafx.geometry.Point2D;
 
-public class BoiteSardines extends ChargedProjectile {
+public class BoiteSardines extends Projectile {
+    private final int CHARGE = 900;
     public BoiteSardines(Point2D position, GameController controller, GameObject whatFiredIt) {
         super(position, controller, "sardines.png", whatFiredIt);
         this.velocite = new Point2D(0,0);
