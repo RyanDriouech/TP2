@@ -4,6 +4,7 @@ package com.example.tp2;
 import com.example.tp2.GameObjects.Requin;
 import com.example.tp2.GameObjects.Test;
 import com.example.tp2.GameObjects.UBoat;
+import com.example.tp2.types.Achievements;
 import com.example.tp2.types.Keybinds;
 import com.example.tp2.types.Plan;
 import javafx.animation.AnimationTimer;
@@ -405,17 +406,17 @@ public class MainJavaFX extends Application {
             achievementRow.setPrefSize(SCREEN_WIDTH, SCREEN_HEIGHT);
             achievementRow.setAlignment(Pos.CENTER);
 
-            for (int i = 0; i < achievements.length; i++) {
+            for (int i = 0; i < Achievements.values().length; i++) {
                 VBox achievementEmplacement = new VBox();
                 achievementRow.setPrefSize(SCREEN_WIDTH, 50);
                 achievementEmplacement.setAlignment(Pos.CENTER);
 
-                ImageView achievementBadge = new ImageView(achievementImages[i]);
+                ImageView achievementBadge = new ImageView(Achievements.images[i]);
                 achievementBadge.setPreserveRatio(true);
                 achievementBadge.setFitHeight(50);
 
-                Label achievementTitle = new Label(achievements[i]);
-                if (achievementObtained[i]) {
+                Label achievementTitle = new Label(Achievements.names[i]);
+                if (Achievements.values()[i].isObtained) {
                     achievementTitle.setTextFill(Color.color(0, 1, 0, 1));
                 } else {
                     achievementTitle.setTextFill(Color.RED);
