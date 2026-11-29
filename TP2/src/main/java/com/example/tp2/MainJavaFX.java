@@ -6,6 +6,7 @@ import com.example.tp2.GameObjects.Test;
 import com.example.tp2.GameObjects.UBoat;
 import com.example.tp2.types.Achievements;
 import com.example.tp2.types.Keybinds;
+import com.example.tp2.types.Music;
 import com.example.tp2.types.Plan;
 import javafx.animation.AnimationTimer;
 import javafx.application.Application;
@@ -58,6 +59,7 @@ public class MainJavaFX extends Application {
     public void start(Stage stage) {
         loadMainMenu();
         SavingSystemManager.loadData();
+        MusicSystemManager.play(Music.MENUS.getPath());
 
         AnimationTimer timer = new AnimationTimer() {
             long lastTime = System.nanoTime();
@@ -121,7 +123,10 @@ public class MainJavaFX extends Application {
 
         scene.setOnKeyReleased(e -> Input.setKeyPressed(e.getCode(), false));
 
-        scene.setOnMousePressed(e -> System.out.println("x : "+e.getX()+",y : "+e.getY()));
+        scene.setOnMousePressed(e -> {
+            System.out.println("x : "+e.getX()+",y : "+e.getY());
+            MusicSystemManager.getStatus();
+        });
     }
 
     private void loadPausedMenu() {
