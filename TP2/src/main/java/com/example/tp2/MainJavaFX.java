@@ -44,6 +44,7 @@ public class MainJavaFX extends Application {
     public GraphicsContext actionContext = actionCanvas.getGraphicsContext2D();
     public GraphicsContext GUIContext = GUICanvas.getGraphicsContext2D();
     public VBox pauseMenu = new VBox(10);
+    public VBox optionMenu = new VBox(10);
 
     public Plan currentPlan = Plan.ACCUEIL;
     public GameController controller = new GameController(this);
@@ -87,6 +88,8 @@ public class MainJavaFX extends Application {
                 case P -> {
                     if (currentPlan == Plan.GAMEPLAY || currentPlan == Plan.TEST) {
                         paused = !paused;
+                        GUIContext.setFill(Color.color(0, 0, 0, 0.5));
+                        GUIContext.fillRect(0, 0, SCREEN_WIDTH, SCREEN_HEIGHT);
                         loadPausedMenu();
                     }
                 }
@@ -112,12 +115,10 @@ public class MainJavaFX extends Application {
     }
 
     private void loadPausedMenu() {
-        GUIContext.setFill(Color.color(0, 0, 0, 0.5));
-        GUIContext.fillRect(0, 0, SCREEN_WIDTH, SCREEN_HEIGHT);
-
-
         pauseMenu.getChildren().clear();
+        optionMenu.getChildren().clear();
         root.getChildren().remove(pauseMenu);
+        root.getChildren().remove(optionMenu);
 
         if (paused) {
             pauseMenu.setPrefSize(SCREEN_WIDTH, SCREEN_HEIGHT);
@@ -127,24 +128,62 @@ public class MainJavaFX extends Application {
             lpaused.setFont(Font.font(64));
             lpaused.setTextFill(Color.WHITE);
 
-            Button btnKeybinds = new Button("Change keybinds");
-            btnKeybinds.setOnAction(event -> {
-                loadKeybindsMenu();
+            Button btnOptions = new Button("Options");
+
+            Button btnRetour = new Button("Retour");
+
+            btnOptions.setOnAction(event -> {loadOptions();});
+            btnRetour.setOnAction(_ ->{
+                paused = false;
+                loadPausedMenu();
             });
 
-            pauseMenu.getChildren().addAll(lpaused, btnKeybinds);
+            pauseMenu.getChildren().addAll(lpaused, btnOptions, btnRetour);
             root.getChildren().add(pauseMenu);
         }
     }
 
+    public void loadOptions() {
+        pauseMenu.getChildren().clear();
+        optionMenu.getChildren().clear();
+        root.getChildren().remove(pauseMenu);
+        root.getChildren().remove(optionMenu);
+
+        optionMenu.setPrefSize(SCREEN_WIDTH, SCREEN_HEIGHT);
+        optionMenu.setAlignment(Pos.CENTER);
+
+        Label titre = new Label("OPTIONS");
+        titre.setFont(Font.font(64));
+        titre.setTextFill(Color.WHITE);
+
+        Button btnKeybinds = new Button("Change keybinds");
+
+        Button btnRetour = new Button("Retour");
+
+        btnKeybinds.setOnAction(_ -> loadKeybindsMenu());
+        btnRetour.setOnAction(_ ->{
+            if (paused) {
+                loadPausedMenu();
+            } else {
+                loadNewScreen(Plan.GAMEPLAY);
+            }
+        });
+
+        optionMenu.getChildren().addAll(btnKeybinds, btnRetour);
+        root.getChildren().add(optionMenu);
+    }
+
     private void loadKeybindsMenu() {
         pauseMenu.getChildren().clear();
+        optionMenu.getChildren().clear();
+        root.getChildren().remove(pauseMenu);
+        root.getChildren().remove(optionMenu);
 
         Label titleKeybinds = new Label("Controls : ");
         titleKeybinds.setTextFill(Color.WHITE);
         titleKeybinds.setFont(Font.font("Arial", FontWeight.BOLD, 40));
 
-        pauseMenu.getChildren().add(titleKeybinds);
+        optionMenu.getChildren().add(titleKeybinds);
 
         for (Keybinds keybind : Keybinds.values()) {
             HBox hBox = new HBox(20);
@@ -161,8 +200,15 @@ public class MainJavaFX extends Application {
             });
 
             hBox.getChildren().addAll(lKeybind, btnKeybind);
-            pauseMenu.getChildren().add(hBox);
+            optionMenu.getChildren().add(hBox);
         }
+
+        Button btnRetour = new Button("Retour");
+
+        btnRetour.setOnAction(_ -> loadOptions());
+
+        optionMenu.getChildren().add(btnRetour);
+        root.getChildren().add(optionMenu);
     }
 
     private void setKeybind(Keybinds keybind, Button btnKeybind) {
@@ -202,7 +248,12 @@ public class MainJavaFX extends Application {
                 controller.enableTestMode(selectedPlan.getTestBoss());
                 controller.reset(1);
             }
-            case ACHIEVEMENTS -> loadAchievements();
+            case OPTIONS -> {
+                Rectangle background = new Rectangle(SCREEN_WIDTH, SCREEN_HEIGHT, Color.color((double) 42 / 255, (double) 127 / 255, 1));
+                root.getChildren().add(background);
+                loadOptions();
+            }
+            case STATS -> loadStats();
             case INFOS -> loadInfos();
         }
     }
@@ -228,7 +279,8 @@ public class MainJavaFX extends Application {
 
         Button btnJouer = new Button("Jouer !");
 
-        //REPLACE U-BOAT IN THE TEST () WITH ANY FIGHT!
+        VBox testBox = new VBox();
+
         Button btnUBoatTest = new Button("Test UBoat Fight");
         Button btnSharkTest = new Button("Test Shark Fight");
         Button btnTest = new Button("Testing Stage");
@@ -237,15 +289,20 @@ public class MainJavaFX extends Application {
         btnSharkTest.setOnAction(_ -> {loadNewScreen(Plan.TEST.set(new Requin(controller)));});
         btnUBoatTest.setOnAction(_ -> {loadNewScreen(Plan.TEST.set(new UBoat(controller.getCamera().getX())));});
 
-        Button btnAchievements = new Button("Achievements");
+        testBox.getChildren().addAll(btnUBoatTest, btnSharkTest, btnTest);
+
+        Button btnOptions = new Button("Options");
+
+        Button btnStats = new Button("Stats");
 
         Button btnInfos = new Button("Infos");
 
         btnJouer.setOnAction(_ -> loadNewScreen(Plan.GAMEPLAY));
-        btnAchievements.setOnAction(_ -> loadNewScreen(Plan.ACHIEVEMENTS));
+        btnOptions.setOnAction(_ -> loadNewScreen(Plan.OPTIONS));
+        btnStats.setOnAction(_ -> loadNewScreen(Plan.STATS));
         btnInfos.setOnAction(_ -> loadNewScreen(Plan.INFOS));
 
-        buttons.getChildren().addAll(btnJouer, btnUBoatTest, btnTest, btnSharkTest, btnAchievements, btnInfos);
+        buttons.getChildren().addAll(btnJouer, testBox, btnOptions, btnStats, btnInfos);
 
         accueil.getChildren().addAll(logo, buttons);
         hBox.getChildren().add(accueil);
@@ -297,6 +354,11 @@ public class MainJavaFX extends Application {
 
         //Icon Projectile
         GUIContext.drawImage(ResourcesManager.getResizedImageFromPackage(controller.getCurrentProjectileType().getImagePath(), 36, 36), 180, 20);
+    }
+
+    public void loadStats() {
+        //PLACEHOLDER
+        loadAchievements();
     }
 
     public void loadAchievements() {
