@@ -1,10 +1,10 @@
 package com.example.tp2.GameObjects.Projectiles;
 
 import com.example.tp2.GameController;
-import com.example.tp2.GameObjects.Enemy;
+import com.example.tp2.GameObjects.Enemies.Enemy;
 import com.example.tp2.GameObjects.GameObject;
-import com.example.tp2.GameObjects.Requin;
-import com.example.tp2.GameObjects.UBoat;
+import com.example.tp2.GameObjects.Enemies.Requin;
+import com.example.tp2.GameObjects.Enemies.UBoat;
 import com.example.tp2.UtilitairesDessins;
 import javafx.geometry.Point2D;
 import javafx.scene.canvas.GraphicsContext;

@@ -1,6 +1,10 @@
 package com.example.tp2;
 
 import com.example.tp2.GameObjects.*;
+import com.example.tp2.GameObjects.Enemies.Enemy;
+import com.example.tp2.GameObjects.Enemies.EnemyFish;
+import com.example.tp2.GameObjects.Enemies.Piranha;
+import com.example.tp2.GameObjects.Enemies.Requin;
 import com.example.tp2.GameObjects.Projectiles.Projectile;
 import com.example.tp2.types.Projectiles;
 import com.example.tp2.types.Plan;
@@ -321,6 +325,12 @@ public class GameController {
 
         for (int i = 0; i < numEnemies; i++) {
             var enemy = new EnemyFish(currentLevel, camera.getX(), this);
+            addObject(enemy);
+        }
+
+        var numPiranhas = rng.nextInt(0, 3);
+        for (int i = 0; i < numPiranhas; i++) {
+            var enemy = new Piranha(currentLevel, this);
             addObject(enemy);
         }
 

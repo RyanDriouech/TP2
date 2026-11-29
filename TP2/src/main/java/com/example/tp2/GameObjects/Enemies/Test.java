@@ -1,5 +1,6 @@
-package com.example.tp2.GameObjects;
+package com.example.tp2.GameObjects.Enemies;
 
+import com.example.tp2.GameObjects.GameObject;
 import com.example.tp2.Hitbox;
 import com.example.tp2.MainJavaFX;
 import javafx.geometry.Point2D;

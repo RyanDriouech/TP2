@@ -1,11 +1,11 @@
-package com.example.tp2.GameObjects;
+package com.example.tp2.GameObjects.Enemies;
 
 import com.example.tp2.*;
+import com.example.tp2.GameObjects.GameObject;
+import com.example.tp2.GameObjects.Joueur;
 import javafx.geometry.Point2D;
 
 import java.util.Random;
-
-import static com.example.tp2.MainJavaFX.SCREEN_WIDTH;
 
 public class EnemyFish extends Enemy implements Despawnable {
     private final double MIN_HEIGHT = 50, MAX_HEIGHT = 120;
