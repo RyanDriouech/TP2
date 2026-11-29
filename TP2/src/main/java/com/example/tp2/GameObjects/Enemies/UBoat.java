@@ -3,7 +3,6 @@ package com.example.tp2.GameObjects.Enemies;
 import com.example.tp2.Camera;
 import com.example.tp2.GameObjects.GameObject;
 import com.example.tp2.GameObjects.Projectiles.FlakBullet;
-import com.example.tp2.GameObjects.Projectiles.Torpedo;
 import com.example.tp2.GameObjects.SeaMine;
 import com.example.tp2.GameObjects.Projectiles.Bullet;
 import com.example.tp2.Hitbox;
@@ -18,7 +17,6 @@ import java.util.Random;
 
 public class UBoat extends Enemy {
     private int currentPhase = 1;
-    private int torpedoesFired = 0;
 
     private double currentTime = 0;
     private double timeSinceLastFired = 0;
@@ -34,7 +32,7 @@ public class UBoat extends Enemy {
 
     private final double PERIOD = 20;
 
-    private int maxAttacks = 1;
+    private int maxAttacks = 2;
     private final ArrayList<Attacks> currentAttacks = new ArrayList<>();
 
     private boolean battleStart = false;
@@ -56,7 +54,7 @@ public class UBoat extends Enemy {
 
     private enum Attacks {
         TORPEDO(2,3),
-        FLAK(0.3,5),
+        FLAK(0.3,7),
         MG(0.05,15),
         MINES(5,1);
 
@@ -86,7 +84,7 @@ public class UBoat extends Enemy {
 
     public UBoat(Camera camera) {
         var cameraPositionX = camera.getX();
-        this.maxHealth = 50;
+        this.maxHealth = 100;
         regenerateMaxHealth();
         this.image = new Image("uboat.png");
         this.taille = new Point2D(image.getWidth(), image.getHeight());
@@ -161,7 +159,7 @@ public class UBoat extends Enemy {
             fireAttacks();
         }
 
-        var cooldownBetweenAttacks = 3;
+        var cooldownBetweenAttacks = 2;
 
         if (currentTime < timeSinceLastFired + cooldownBetweenAttacks || currentAttacks.size() == maxAttacks) return;
 
@@ -315,17 +313,15 @@ public class UBoat extends Enemy {
 
     private void nextPhase() {
         currentPhase++;
-        switch (currentPhase) {
-            case 1 -> {}
-            case 2 -> {
-                battleStart = true;
-                controller.setLimitLineX(MainJavaFX.SCREEN_WIDTH - controller.getJoueur().getTaille().getX() - 10);
-                var distXBetweenGuns = Math.abs(STERN_GUN_POS.getX() - BOW_GUN_POS.getX());
-                var gunToWallSpace = (MainJavaFX.SCREEN_WIDTH - distXBetweenGuns) / 2;
-                var newXPos = controller.getCamera().getX() + gunToWallSpace - BOW_GUN_POS.getX();
-                queueDestination(newXPos, taille.getY() * 7 / 8, 0);
-                startMovement();
-            }
+        if (currentPhase == 2) {
+            maxAttacks = 1;
+            battleStart = true;
+            controller.setLimitLineX(MainJavaFX.SCREEN_WIDTH - controller.getJoueur().getTaille().getX() - 10);
+            var distXBetweenGuns = Math.abs(STERN_GUN_POS.getX() - BOW_GUN_POS.getX());
+            var gunToWallSpace = (MainJavaFX.SCREEN_WIDTH - distXBetweenGuns) / 2;
+            var newXPos = controller.getCamera().getX() + gunToWallSpace - BOW_GUN_POS.getX();
+            queueDestination(newXPos, taille.getY() * 7 / 8, 0);
+            startMovement();
         }
     }
 
