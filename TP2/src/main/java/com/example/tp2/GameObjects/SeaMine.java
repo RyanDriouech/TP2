@@ -134,7 +134,7 @@ public class SeaMine extends GameObject implements Collidable, Despawnable, Expl
             for (Maillon maillon : maillons) {
                 maillon.acceleration = new Point2D(0, 100);
             }
-            detonate(controller);
+            detonate(controller,3);
         }
     }
 

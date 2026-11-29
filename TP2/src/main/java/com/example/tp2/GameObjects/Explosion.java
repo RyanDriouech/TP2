@@ -13,7 +13,7 @@ public class Explosion extends GameObject implements Despawnable, Collidable {
     private double damage;
     private double secondsOfInvul = 2;
 
-    public Explosion(Point2D position, double size, double damage) {
+    public Explosion(Point2D position, double size, double damage, double lifeDuration) {
         this.velocite = new Point2D(0, 0);
         this.acceleration = new Point2D(0, 0);
         this.image = new Image("explosion.png", size, size, false, true);

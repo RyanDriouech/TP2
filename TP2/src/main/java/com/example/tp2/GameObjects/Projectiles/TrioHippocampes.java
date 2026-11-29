@@ -26,6 +26,7 @@ public class TrioHippocampes extends Projectile {
         boolean positive = rng.nextBoolean();
         this.amplitude = positive ? this.amplitude : -this.amplitude;
 
+        this.damage = 1/3.0;
         this.period = rng.nextDouble(1, 3);
         this.initialY = position.getY();
     }
