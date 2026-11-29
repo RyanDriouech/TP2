@@ -1,20 +1,20 @@
-package com.example.tp2.GameObjects;
+package com.example.tp2.GameObjects.Enemies;
 
 import com.example.tp2.*;
+import com.example.tp2.GameObjects.GameObject;
+import com.example.tp2.GameObjects.Joueur;
 import javafx.geometry.Point2D;
 
 import java.util.Random;
-
-import static com.example.tp2.MainJavaFX.SCREEN_WIDTH;
 
 public class EnemyFish extends Enemy implements Despawnable {
     private final double MIN_HEIGHT = 50, MAX_HEIGHT = 120;
     private final double WIDTH_TO_HEIGHT_RATIO = 120.0 / 104;
     private final double DAMAGE = 25;
     private final double SECONDS_OF_INVUL = 2;
-    private Point2D hookPos;
-    private boolean isHooked = false;
-    private boolean isPulled = false;
+    protected Point2D hookPos;
+    protected boolean isHooked = false;
+    protected boolean isPulled = false;
 
     public EnemyFish(double levelNumber, double cameraPositionX, GameController controller) {
         var rng = new Random();

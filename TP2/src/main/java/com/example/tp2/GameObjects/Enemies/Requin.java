@@ -1,6 +1,8 @@
-package com.example.tp2.GameObjects;
+package com.example.tp2.GameObjects.Enemies;
 
 import com.example.tp2.*;
+import com.example.tp2.GameObjects.GameObject;
+import com.example.tp2.GameObjects.Joueur;
 import javafx.geometry.Point2D;
 import javafx.scene.canvas.GraphicsContext;
 import javafx.scene.image.Image;

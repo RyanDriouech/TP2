@@ -1,6 +1,6 @@
 package com.example.tp2.types;
 
-import com.example.tp2.GameObjects.Enemy;
+import com.example.tp2.GameObjects.Enemies.Enemy;
 
 public enum Plan {
     ACCUEIL, GAMEPLAY, INFOS, OPTIONS, STATS, TEST;

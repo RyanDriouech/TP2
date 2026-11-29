@@ -2,6 +2,9 @@ package com.example.tp2.GameObjects.Projectiles;
 
 import com.example.tp2.*;
 import com.example.tp2.GameObjects.*;
+import com.example.tp2.GameObjects.Enemies.EnemyFish;
+import com.example.tp2.GameObjects.Enemies.Requin;
+import com.example.tp2.GameObjects.Enemies.UBoat;
 import javafx.geometry.Point2D;
 
 import static com.example.tp2.MainJavaFX.SCREEN_WIDTH;

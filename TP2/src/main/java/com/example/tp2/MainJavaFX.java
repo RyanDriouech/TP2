@@ -1,9 +1,9 @@
 package com.example.tp2;
 
 
-import com.example.tp2.GameObjects.Requin;
-import com.example.tp2.GameObjects.Test;
-import com.example.tp2.GameObjects.UBoat;
+import com.example.tp2.GameObjects.Enemies.Requin;
+import com.example.tp2.GameObjects.Enemies.Test;
+import com.example.tp2.GameObjects.Enemies.UBoat;
 import com.example.tp2.types.Achievements;
 import com.example.tp2.types.Keybinds;
 import com.example.tp2.types.Music;
@@ -30,8 +30,6 @@ import javafx.scene.text.FontWeight;
 import javafx.stage.Stage;
 
 import java.util.Random;
-
-import static com.example.tp2.SavingSystemManager.*;
 
 public class MainJavaFX extends Application {
     public static final double SCREEN_WIDTH = 900, SCREEN_HEIGHT = 520;
