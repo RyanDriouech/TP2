@@ -41,7 +41,7 @@ public class GameController {
     public double timeSinceGameOver = -1;
 
     private Projectiles currentProjectileType = Projectiles.EtoileDeMer;
-    private Skins currentSkin = Skins.OXYGEN_MASK;
+    private Skins currentSkin = Skins.SUNGLASSES;
 
     private boolean debugging = false;
     private boolean showingForces = false;

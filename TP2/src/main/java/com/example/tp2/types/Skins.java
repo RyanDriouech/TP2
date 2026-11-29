@@ -9,7 +9,8 @@ import javafx.scene.image.Image;
 public enum Skins {
     NONE("NONE", new Point2D(0, 0), null),
     FEDORA_HAT("fedora_hat.png", new Point2D(12, -32), new Point2D(80, 60)),
-    OXYGEN_MASK("oxygen_mask.png", new Point2D(50, -22), new Point2D(70, 100));;
+    SUNGLASSES("sunglasses.png", new Point2D(50, 0), new Point2D(80, 60)),
+    OXYGEN_MASK("oxygen_mask.png", new Point2D(50, -22), new Point2D(70, 100));
 
     private Image image;
     private Point2D position;
