@@ -52,7 +52,7 @@ public class MainJavaFX extends Application {
     @Override
     public void start(Stage stage) {
         loadMainMenu();
-        SavingSystemManager.loadData();
+        controller.loadSave();
         MusicSystemManager.play(Music.MENUS.getPath());
 
         AnimationTimer timer = new AnimationTimer() {
@@ -232,7 +232,10 @@ public class MainJavaFX extends Application {
         btnRetour.setFocusTraversable(false);
         btnRetour.setDefaultButton(false);
 
-        btnRetour.setOnAction(_ -> loadOptions());
+        btnRetour.setOnAction(_ -> {
+            controller.saveData();
+            loadOptions();
+        });
 
         optionMenu.getChildren().add(btnRetour);
         root.getChildren().add(optionMenu);
@@ -307,7 +310,10 @@ public class MainJavaFX extends Application {
 
         Button btnRetour = new Button("Retour");
 
-        btnRetour.setOnAction(_ -> loadOptions());
+        btnRetour.setOnAction(_ -> {
+            controller.saveData();
+            loadOptions();
+        });
 
         optionMenu.getChildren().add(btnRetour);
         root.getChildren().add(optionMenu);
@@ -453,7 +459,6 @@ public class MainJavaFX extends Application {
     }
 
     public void loadAchievements() {
-        SavingSystemManager.saveData();
         Rectangle background = new Rectangle(SCREEN_WIDTH, SCREEN_HEIGHT, Color.color((double) 42 / 255, (double) 127 / 255, 1));
         root.getChildren().add(background);
 
