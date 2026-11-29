@@ -28,6 +28,8 @@ import javafx.stage.Stage;
 
 import java.util.Random;
 
+import static com.example.tp2.SavingSystemManager.*;
+
 public class MainJavaFX extends Application {
     public static final double SCREEN_WIDTH = 900, SCREEN_HEIGHT = 520;
     public static double levelWidth = SCREEN_WIDTH * 8, levelHeight = 520;
@@ -52,6 +54,7 @@ public class MainJavaFX extends Application {
     @Override
     public void start(Stage stage) {
         loadMainMenu();
+        SavingSystemManager.loadData();
 
         AnimationTimer timer = new AnimationTimer() {
             long lastTime = System.nanoTime();
@@ -199,6 +202,7 @@ public class MainJavaFX extends Application {
                 controller.enableTestMode(selectedPlan.getTestBoss());
                 controller.reset(1);
             }
+            case ACHIEVEMENTS -> loadAchievements();
             case INFOS -> loadInfos();
         }
     }
@@ -233,12 +237,15 @@ public class MainJavaFX extends Application {
         btnSharkTest.setOnAction(_ -> {loadNewScreen(Plan.TEST.set(new Requin(controller)));});
         btnUBoatTest.setOnAction(_ -> {loadNewScreen(Plan.TEST.set(new UBoat(controller.getCamera().getX())));});
 
+        Button btnAchievements = new Button("Achievements");
+
         Button btnInfos = new Button("Infos");
 
         btnJouer.setOnAction(_ -> loadNewScreen(Plan.GAMEPLAY));
+        btnAchievements.setOnAction(_ -> loadNewScreen(Plan.ACHIEVEMENTS));
         btnInfos.setOnAction(_ -> loadNewScreen(Plan.INFOS));
 
-        buttons.getChildren().addAll(btnJouer, btnUBoatTest, btnTest, btnSharkTest, btnInfos);
+        buttons.getChildren().addAll(btnJouer, btnUBoatTest, btnTest, btnSharkTest, btnAchievements, btnInfos);
 
         accueil.getChildren().addAll(logo, buttons);
         hBox.getChildren().add(accueil);
@@ -290,6 +297,57 @@ public class MainJavaFX extends Application {
 
         //Icon Projectile
         GUIContext.drawImage(ResourcesManager.getResizedImageFromPackage(controller.getCurrentProjectileType().getImagePath(), 36, 36), 180, 20);
+    }
+
+    public void loadAchievements() {
+        SavingSystemManager.saveData();
+        Rectangle background = new Rectangle(SCREEN_WIDTH, SCREEN_HEIGHT, Color.color((double) 42 / 255, (double) 127 / 255, 1));
+        root.getChildren().add(background);
+
+        VBox achievementRows = new VBox(30);
+        achievementRows.setPrefSize(SCREEN_WIDTH, SCREEN_HEIGHT);
+        achievementRows.setAlignment(Pos.CENTER);
+
+        Label titre = new Label("Achievements");
+        titre.setFont(Font.font("System", FontWeight.BOLD, 52));
+
+        achievementRows.getChildren().add(titre);
+
+        //int nbAchievementsPerRow = 6; FOR LATER USAGE
+        for (int j = 0; j < 1; j++) {
+            HBox achievementRow = new HBox(10);
+            achievementRow.setPrefSize(SCREEN_WIDTH, SCREEN_HEIGHT);
+            achievementRow.setAlignment(Pos.CENTER);
+
+            for (int i = 0; i < achievements.length; i++) {
+                VBox achievementEmplacement = new VBox();
+                achievementRow.setPrefSize(SCREEN_WIDTH, 50);
+                achievementEmplacement.setAlignment(Pos.CENTER);
+
+                ImageView achievementBadge = new ImageView(achievementImages[i]);
+                achievementBadge.setPreserveRatio(true);
+                achievementBadge.setFitHeight(50);
+
+                Label achievementTitle = new Label(achievements[i]);
+                if (achievementObtained[i]) {
+                    achievementTitle.setTextFill(Color.color(0, 1, 0, 1));
+                } else {
+                    achievementTitle.setTextFill(Color.RED);
+                }
+
+                achievementEmplacement.getChildren().addAll(achievementBadge, achievementTitle);
+                achievementRow.getChildren().add(achievementEmplacement);
+            }
+
+            achievementRows.getChildren().add(achievementRow);
+        }
+
+        Button btnRetour = new Button("Retour");
+
+        btnRetour.setOnAction(_ -> loadNewScreen(Plan.ACCUEIL));
+
+        achievementRows.getChildren().add(btnRetour);
+        root.getChildren().add(achievementRows);
     }
 
     public void loadInfos() {

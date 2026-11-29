@@ -1,1 +1,0 @@
-achievements = 010001010 //works on binary

@@ -2,8 +2,10 @@ package com.example.tp2;
 
 import javafx.scene.image.Image;
 
+import java.io.FileReader;
 import java.io.IOException;
 import java.io.InputStream;
+import java.io.Reader;
 import java.net.URISyntaxException;
 import java.net.URL;
 import java.nio.file.Files;
@@ -16,12 +18,12 @@ public class ResourcesManager {
      * Gets the inputStream of a resource in a package
      * @param resourceName Name of the resource in a package (with the package)
      * @return The researched inputStream
-     * @throws NullPointerException If no image to be found
+     * @throws NullPointerException If no file to be found
      */
-    private static InputStream getInputStream(String resourceName) throws NullPointerException {
+    public static InputStream getInputStream(String resourceName) throws NullPointerException {
         InputStream inputStream = ResourcesManager.class.getResourceAsStream(resourceName);
         if (inputStream == null) {
-            throw new NullPointerException("No image to be found in " + resourceName);
+            throw new NullPointerException("No file to be found in " + resourceName);
         }
         return inputStream;
     }

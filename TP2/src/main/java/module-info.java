@@ -5,6 +5,7 @@ module com.example.tp2 {
     requires java.management;
     requires jdk.jshell;
     requires javafx.graphics;
+    requires com.google.gson;
 
 
     opens com.example.tp2 to javafx.fxml;

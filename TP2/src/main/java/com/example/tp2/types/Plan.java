@@ -3,7 +3,7 @@ package com.example.tp2.types;
 import com.example.tp2.GameObjects.Enemy;
 
 public enum Plan {
-    ACCUEIL, GAMEPLAY, INFOS, TEST;
+    ACCUEIL, GAMEPLAY, INFOS, ACHIEVEMENTS, TEST;
 
     public Enemy testBoss;
 
