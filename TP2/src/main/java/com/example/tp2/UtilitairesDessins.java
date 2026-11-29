@@ -83,15 +83,11 @@ public class UtilitairesDessins {
     }
 
     public static void drawReversedImage(GraphicsContext context, Image image, double xPos, double yPos, double width) {
-        draImageBySymetry(context, image, xPos, yPos, xPos + width / 2);
+        draImageBySymmetry(context, image, xPos, yPos, xPos + width / 2);
     }
 
-    public static void draImageBySymetry(GraphicsContext context, Image image, double xPos, double yPos, double symmetryAxeX) {
-        context.save();
-        context.scale(-1, 1);
-        context.translate(-2*symmetryAxeX, 0);
-        context.drawImage(image, xPos, yPos);
-        context.restore();
+    public static void draImageBySymmetry(GraphicsContext context, Image image, double xPos, double yPos, double symmetryAxeX) {
+        drawRotatedReversedBySymmetryImage(context, image, xPos, yPos, image.getWidth(), image.getHeight(), symmetryAxeX, true, 0);
     }
 
     public static void drawRotatedImage(GraphicsContext context, Image image, double xPos, double yPos, double angle) {
@@ -99,11 +95,20 @@ public class UtilitairesDessins {
     }
 
     public static void drawRotatedImage(GraphicsContext context, Image image, double xPos, double yPos, double width, double height, double angle) {
-        //context.setFill(Color.RED);
-        //context.fillOval(x-2, y-2, 4, 4);
+        drawRotatedReversedBySymmetryImage(context, image, xPos, yPos, width, height, 0, false, angle);
+    }
+
+    public static void drawRotatedReversedImage(GraphicsContext context, Image image, double xPos, double yPos, double width, double height, double angle) {
+        drawRotatedReversedBySymmetryImage(context, image, xPos, yPos, width, height, xPos + width / 2, true, angle);
+    }
+
+    public static void drawRotatedReversedBySymmetryImage(GraphicsContext context, Image image, double xPos, double yPos, double width, double height, double symmetryAxeX, boolean reversed, double angle) {
         context.save();
-        //The context rotate clockwise but we want to rotate it anticlockwise for convention
-        context.rotate(-angle);
+        if (reversed) {
+            context.scale(-1, 1);
+            context.translate(-2 * symmetryAxeX, 0);
+        }
+        context.rotate(-angle); //The context rotate clockwise, but we want to rotate it anticlockwise for convention
         double centerX = xPos+(width/2);
         double centerY = yPos+(height/2);
         context.drawImage(
@@ -112,14 +117,7 @@ public class UtilitairesDessins {
                 -rotateShape(centerX, -centerY, angle).getY()-height/2, //the ys are negative because the axe is pointing down where the convention is up
                 width,
                 height);
-        //context.setFill(Color.LIGHTGREEN);
-        //context.fillOval(rotateShape(cx, -cy, angle).getX()-w/2-2, -rotateShape(cx, -cy, angle).getY()-h/2-2, 4, 4);
-        //context.fillOval(rotateShape(cx, -cy, angle).getX()+w/2-2, -rotateShape(cx, -cy, angle).getY()-h/2-2, 4, 4);
-        //context.fillOval(rotateShape(cx, -cy, angle).getX()+w/2-2, -rotateShape(cx, -cy, angle).getY()+h/2-2, 4, 4);
-        //context.fillOval(rotateShape(cx, -cy, angle).getX()-w/2-2, -rotateShape(cx, -cy, angle).getY()+h/2-2, 4, 4);
         context.restore();
-        //context.setFill(Color.RED);
-        //context.fillOval(cx-2, cy-2, 4, 4);
     }
 
     /**

@@ -4,7 +4,6 @@ import com.example.tp2.*;
 import com.example.tp2.types.Keybinds;
 import javafx.geometry.Point2D;
 import javafx.scene.canvas.GraphicsContext;
-import javafx.scene.input.KeyCode;
 
 import static com.example.tp2.MainJavaFX.SCREEN_HEIGHT;
 
@@ -33,10 +32,8 @@ public class Joueur extends DamageableObject {
     }
 
     public void pushedBack() {
-        if (isFacingRight) {
-            velocite = new Point2D(velocite.getX() - 500, velocite.getY());
-            velociteAngle = 180;
-        }
+        velocite = new Point2D(velocite.getX() - 500, velocite.getY());
+        velociteAngle = 180;
     }
 
     public Joueur() {
@@ -175,7 +172,7 @@ public class Joueur extends DamageableObject {
             if (isFacingRight) {
                 UtilitairesDessins.drawRotatedImage(context, image, position.getX(), position.getY(), angle);
             } else {
-                UtilitairesDessins.drawReversedImage(context, image, position.getX(), position.getY(), taille.getX());
+                UtilitairesDessins.drawRotatedReversedImage(context, image, position.getX(), position.getY(), taille.getX(), taille.getY(), angle);
             }
             controller.getCurrentSkin().draw(context, position, taille, angle, isFacingRight);
         }

@@ -40,12 +40,16 @@ public enum Skins {
             if (isFacingRight) {
                 UtilitairesDessins.drawRotatedImage(context, image, this.position.getX()+position.getX(), this.position.getY()+position.getY(), angle);
             } else {
-                UtilitairesDessins.draImageBySymetry(
+                UtilitairesDessins.drawRotatedReversedBySymmetryImage(
                         context,
                         image,
                         this.position.getX()+position.getX(),
                         this.position.getY()+position.getY(),
-                        position.getX() + taille.getX() / 2
+                        taille.getX(),
+                        taille.getY(),
+                        position.getX() + taille.getX() / 2,
+                        true,
+                        angle
                 );
             }
         }
