@@ -3,6 +3,7 @@ package com.example.tp2.GameObjects.Projectiles;
 import com.example.tp2.GameController;
 import com.example.tp2.GameObjects.DamageableObject;
 import com.example.tp2.GameObjects.GameObject;
+import com.example.tp2.GameObjects.ParticuleGenerator;
 import com.example.tp2.UtilitairesDessins;
 import javafx.geometry.Point2D;
 import javafx.scene.canvas.GraphicsContext;
@@ -11,6 +12,7 @@ public class ShockwaveTorpedo extends Torpedo {
     private static double[] accelerations_spike_time = {3, 3.5, 4, 4.5, 5};
     private double index_acc_spike = 1;
     private double lifespan;
+    private ParticuleGenerator particuleGenerator;
 
     public ShockwaveTorpedo(Point2D position, GameController controller, GameObject whatFiredIt) {
         super(position, controller, /*"shockwaveTorpedo_icon*/"shockwaveTorpedo.png", whatFiredIt);
@@ -18,6 +20,25 @@ public class ShockwaveTorpedo extends Torpedo {
         this.VELOCITE_MAX = -1;
         this.acceleration = new Point2D(0,0);
         this.controller = controller;
+        this.particuleGenerator =
+                new ParticuleGenerator(
+                        position,
+                        5,
+                        10,
+                        300,
+                        800,
+                        95,
+                        85,
+                        new Point2D(position.getX(), position.getY()-100),
+                        accelerations_spike_time[1],
+                        20
+                );
+    }
+
+    @Override
+    public void updatePhysics(double deltaTemps) {
+        particuleGenerator.updatePhysics(deltaTemps);
+        super.updatePhysics(deltaTemps);
     }
 
     @Override
@@ -55,5 +76,12 @@ public class ShockwaveTorpedo extends Torpedo {
     @Override
     public void draw(GraphicsContext context) {
         UtilitairesDessins.drawReversedImage(context, image, position.getX(), position.getY(), taille.getX());
+        particuleGenerator.draw(context);
+    }
+
+    @Override
+    public void checkForDespawn() {
+        super.checkForDespawn();
+        particuleGenerator.checkForDespawn();
     }
 }
