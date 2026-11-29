@@ -86,7 +86,7 @@ public class UBoat extends Enemy {
 
     public UBoat(Camera camera) {
         var cameraPositionX = camera.getX();
-        this.maxHealth = 26;
+        this.maxHealth = 50;
         regenerateMaxHealth();
         this.image = new Image("uboat.png");
         this.taille = new Point2D(image.getWidth(), image.getHeight());
