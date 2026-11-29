@@ -9,7 +9,7 @@ import java.util.ArrayList;
 import java.util.Random;
 
 public class SeaMine extends GameObject implements Collidable, Despawnable, Explodable {
-    public class Maillon extends GameObject implements Collidable {
+    private class Maillon extends GameObject implements Collidable {
         private SeaMine seaMine;
 
         public Maillon(Point2D position, Point2D ratio, SeaMine seaMine) {

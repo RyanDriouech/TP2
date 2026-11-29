@@ -142,7 +142,7 @@ public class ParticuleGenerator extends GameObject implements Despawnable {
 
         @Override
         public void draw(GraphicsContext context) {
-            context.setFill(Color.color(0.9, 0.9, 1, 0.2));
+            context.setFill(Color.color(0.8, 0.8, 1, 0.2));
             context.fillOval(position.getX(), position.getY(), taille.getX(), taille.getY());
         }
     }

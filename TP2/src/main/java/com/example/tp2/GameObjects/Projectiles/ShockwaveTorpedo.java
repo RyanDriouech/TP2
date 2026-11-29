@@ -23,15 +23,15 @@ public class ShockwaveTorpedo extends Torpedo {
         this.particuleGenerator =
                 new ParticuleGenerator(
                         position,
+                        1,
                         5,
-                        10,
                         300,
                         800,
                         95,
                         85,
-                        new Point2D(position.getX(), position.getY()-100),
+                        new Point2D(position.getX(), position.getY()-50),
                         accelerations_spike_time[1],
-                        20
+                        10
                 );
     }
 

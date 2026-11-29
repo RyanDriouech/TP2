@@ -157,7 +157,7 @@ public class Joueur extends DamageableObject {
             } else {
                 UtilitairesDessins.drawReversedImage(context, image, position.getX(), position.getY(), taille.getX());
             }
-            controller.getCurrentSkin().draw(context, position, isFacingRight);
+            controller.getCurrentSkin().draw(context, position, taille, isFacingRight);
         }
     }
 
