@@ -64,14 +64,14 @@ public class SeaMine extends GameObject implements Collidable, Despawnable, Expl
         this.explosiveForce = explosiveForce;
         var rng = new Random();
         this.position = new Point2D(
-                rng.nextDouble(camera.getX(), camera.getX() + SCREEN_WIDTH),
+                rng.nextDouble(camera.getX() + SCREEN_WIDTH / 3, camera.getX() + 2 * SCREEN_WIDTH / 3),
                 -taille.getY()
         );
 
         this.hitbox = new Hitbox(position.getX(), position.getY(), taille.getX(), taille.getY(), 0);
 
         this.velocite = new Point2D(
-                rng.nextDouble(-70, 0),
+                rng.nextDouble(-100, 100),
                 100
         );
     }

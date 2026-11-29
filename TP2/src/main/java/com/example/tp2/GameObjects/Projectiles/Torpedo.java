@@ -9,7 +9,6 @@ import javafx.geometry.Point2D;
 
 public abstract class Torpedo extends Projectile implements Explodable {
     protected double explosivePower = 300;
-    protected final double DAMAGE = 50;
 
     public Torpedo(Point2D spawnPosition, GameController controller, String URL, GameObject whatFiredIt) {
         super(spawnPosition, controller, URL, whatFiredIt);
@@ -27,6 +26,6 @@ public abstract class Torpedo extends Projectile implements Explodable {
 
     @Override
     public double getDamage() {
-        return DAMAGE;
+        return damage;
     }
 }

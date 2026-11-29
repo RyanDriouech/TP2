@@ -13,6 +13,7 @@ public class FragTorpedo extends Torpedo {
         this.velociteMax = 400;
         this.acceleration = new Point2D(0,0);
         this.controller = controller;
+        this.damage = 50;
     }
 
     @Override
