@@ -8,7 +8,8 @@ import javafx.scene.image.Image;
 
 public enum Skins {
     NONE("NONE", new Point2D(0, 0), null),
-    STRIPPED_HAT("black_hat.png", new Point2D(10, -30), new Point2D(80, 60));
+    FEDORA_HAT("fedora_hat.png", new Point2D(12, -32), new Point2D(80, 60)),
+    OXYGEN_MASK("oxygen_mask.png", new Point2D(50, -22), new Point2D(70, 100));;
 
     private Image image;
     private Point2D position;
@@ -34,12 +35,18 @@ public enum Skins {
         return image;
     }
 
-    public void draw(GraphicsContext context, Point2D position, boolean isFacingRight) {
+    public void draw(GraphicsContext context, Point2D position, Point2D taille, boolean isFacingRight) {
         if (image != null) {
             if (isFacingRight) {
                 context.drawImage(image, this.position.getX()+position.getX(), this.position.getY()+position.getY());
             } else {
-                UtilitairesDessins.drawReversedImage(context, image, this.position.getX()+position.getX(), this.position.getY()+position.getY(), taille.getX());
+                UtilitairesDessins.draImageBySymetry(
+                        context,
+                        image,
+                        this.position.getX()+position.getX(),
+                        this.position.getY()+position.getY(),
+                        position.getX() + taille.getX() / 2
+                );
             }
         }
     }
