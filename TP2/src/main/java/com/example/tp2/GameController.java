@@ -328,10 +328,12 @@ public class GameController {
             addObject(enemy);
         }
 
-        var numPiranhas = rng.nextInt(0, 3);
-        for (int i = 0; i < numPiranhas; i++) {
-            var enemy = new Piranha(currentLevel, this);
-            addObject(enemy);
+        if (currentLevel > 5) {
+            var numPiranhas = rng.nextInt(0, 3);
+            for (int i = 0; i < numPiranhas; i++) {
+                var enemy = new Piranha(currentLevel, this);
+                addObject(enemy);
+            }
         }
 
         if (!OBJECTS.contains(seaMine) && camera.getX() < levelWidth - SCREEN_WIDTH - 10) {
