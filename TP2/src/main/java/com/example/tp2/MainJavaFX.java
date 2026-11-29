@@ -17,6 +17,7 @@ import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
+import javafx.scene.input.KeyCode;
 import javafx.scene.layout.HBox;
 import javafx.scene.layout.Pane;
 import javafx.scene.layout.VBox;
@@ -75,6 +76,21 @@ public class MainJavaFX extends Application {
         };
         timer.start();
 
+        resetEventsHandler();
+
+        stage.setTitle("Gontrand le Flétan");
+        Image icone = ResourcesManager.getImageFromPackage("/gontrand/gontrand.png");
+        stage.getIcons().add(icone);
+        stage.setResizable(false);
+        stage.setScene(scene);
+        stage.show();
+    }
+
+    private void resetEventsHandler() {
+        scene.setOnKeyPressed(null);
+        scene.setOnKeyReleased(null);
+        scene.setOnMousePressed(null);
+
         scene.setOnKeyPressed(e -> {
             switch (e.getCode()) {
                 case ESCAPE -> {
@@ -105,13 +121,6 @@ public class MainJavaFX extends Application {
         scene.setOnKeyReleased(e -> Input.setKeyPressed(e.getCode(), false));
 
         scene.setOnMousePressed(e -> System.out.println("x : "+e.getX()+",y : "+e.getY()));
-
-        stage.setTitle("Gontrand le Flétan");
-        Image icone = ResourcesManager.getImageFromPackage("/gontrand/gontrand.png");
-        stage.getIcons().add(icone);
-        stage.setResizable(false);
-        stage.setScene(scene);
-        stage.show();
     }
 
     private void loadPausedMenu() {
@@ -165,7 +174,7 @@ public class MainJavaFX extends Application {
             if (paused) {
                 loadPausedMenu();
             } else {
-                loadNewScreen(Plan.GAMEPLAY);
+                loadNewScreen(Plan.ACCUEIL);
             }
         });
 
@@ -195,6 +204,8 @@ public class MainJavaFX extends Application {
             lKeybind.setFont(Font.font(25));
 
             Button btnKeybind = new Button(keybind.getCode().toString());
+            btnKeybind.setFocusTraversable(false);
+            btnKeybind.setDefaultButton(false);
             btnKeybind.setOnAction(event -> {
                 setKeybind(keybind, btnKeybind);
             });
@@ -204,6 +215,8 @@ public class MainJavaFX extends Application {
         }
 
         Button btnRetour = new Button("Retour");
+        btnRetour.setFocusTraversable(false);
+        btnRetour.setDefaultButton(false);
 
         btnRetour.setOnAction(_ -> loadOptions());
 
@@ -212,13 +225,24 @@ public class MainJavaFX extends Application {
     }
 
     private void setKeybind(Keybinds keybind, Button btnKeybind) {
+        if (!btnKeybind.getText().equals("> <")) {
+            btnKeybind.setText("> <");
+            btnKeybind.setTextFill(Color.BLACK);
+        }
         if (btnKeybind.getText().equals("> <")) {
             scene.setOnKeyPressed(keyEvent -> {
-                keybind.setCode(keyEvent.getCode());
+                if (keyEvent.getCode() != KeyCode.ESCAPE) {
+                    keybind.setCode(keyEvent.getCode());
+                }
                 btnKeybind.setText(keybind.getCode().toString());
+                for (Keybinds keybinds: Keybinds.values()) {
+                    if (keybind == keybinds && keybind.getCode() != keyEvent.getCode()) {
+                        btnKeybind.setTextFill(Color.RED);
+                    }
+                }
+                scene.setOnKeyPressed(null);
+                resetEventsHandler();
             });
-        } else {
-            btnKeybind.setText("> <");
         }
     }
 
