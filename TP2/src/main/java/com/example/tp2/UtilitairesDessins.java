@@ -82,36 +82,36 @@ public class UtilitairesDessins {
         context.restore();
     }
 
-    public static void drawReversedImage(GraphicsContext context, Image image, double x, double y, double w) {
-        draImageBySymetry(context, image, x, y, x + w / 2);
+    public static void drawReversedImage(GraphicsContext context, Image image, double xPos, double yPos, double width) {
+        draImageBySymetry(context, image, xPos, yPos, xPos + width / 2);
     }
 
-    public static void draImageBySymetry(GraphicsContext context, Image image, double x, double y, double axeSymetryX) {
+    public static void draImageBySymetry(GraphicsContext context, Image image, double xPos, double yPos, double symmetryAxeX) {
         context.save();
         context.scale(-1, 1);
-        context.translate(-2*axeSymetryX, 0);
-        context.drawImage(image, x, y);
+        context.translate(-2*symmetryAxeX, 0);
+        context.drawImage(image, xPos, yPos);
         context.restore();
     }
 
-    public static void drawRotatedImage(GraphicsContext context, Image image, double x, double y, double angle) {
-        drawRotatedImage(context, image, x, y, image.getWidth(), image.getHeight(), angle);
+    public static void drawRotatedImage(GraphicsContext context, Image image, double xPos, double yPos, double angle) {
+        drawRotatedImage(context, image, xPos, yPos, image.getWidth(), image.getHeight(), angle);
     }
 
-    public static void drawRotatedImage(GraphicsContext context, Image image, double x, double y, double w, double h, double angle) {
+    public static void drawRotatedImage(GraphicsContext context, Image image, double xPos, double yPos, double width, double height, double angle) {
         //context.setFill(Color.RED);
         //context.fillOval(x-2, y-2, 4, 4);
         context.save();
         //The context rotate clockwise but we want to rotate it anticlockwise for convention
         context.rotate(-angle);
-        double cx = x+(w/2);
-        double cy = y+(h/2);
+        double centerX = xPos+(width/2);
+        double centerY = yPos+(height/2);
         context.drawImage(
                 image,
-                rotateShape(cx, -cy, angle).getX()-w/2,
-                -rotateShape(cx, -cy, angle).getY()-h/2, //the ys are negative because the axe is pointing down where the convention is up
-                w,
-                h);
+                rotateShape(centerX, -centerY, angle).getX()-width/2,
+                -rotateShape(centerX, -centerY, angle).getY()-height/2, //the ys are negative because the axe is pointing down where the convention is up
+                width,
+                height);
         //context.setFill(Color.LIGHTGREEN);
         //context.fillOval(rotateShape(cx, -cy, angle).getX()-w/2-2, -rotateShape(cx, -cy, angle).getY()-h/2-2, 4, 4);
         //context.fillOval(rotateShape(cx, -cy, angle).getX()+w/2-2, -rotateShape(cx, -cy, angle).getY()-h/2-2, 4, 4);
@@ -124,15 +124,15 @@ public class UtilitairesDessins {
 
     /**
      * The context turns at (0, 0), so we recalculate the position to simulate like it's rotate from the (x, y)
-     * @param x The new x coordinate for the center rotation
-     * @param y The new y coordinate for the center rotation (axe pointing up)
+     * @param xPos The new x coordinate for the center rotation
+     * @param yPos The new y coordinate for the center rotation (axe pointing up)
      * @param angle The angle of rotation
      * @return The new coordinate for the rotated object
      */
-    public static Point2D rotateShape(double x, double y, double angle) {
+    public static Point2D rotateShape(double xPos, double yPos, double angle) {
         //System.out.println("x : "+x+",y :"+y);
-        double distance = Math.hypot(x, y);
-        double angle1 = Math.toDegrees(Math.atan2(y, x));
+        double distance = Math.hypot(xPos, yPos);
+        double angle1 = Math.toDegrees(Math.atan2(yPos, xPos));
         //System.out.println(angle1);
         double angle2 = Math.toRadians(angle1-angle);
         //System.out.println(Math.toDegrees(angle2));
