@@ -35,10 +35,10 @@ public enum Skins {
         return image;
     }
 
-    public void draw(GraphicsContext context, Point2D position, Point2D taille, boolean isFacingRight) {
+    public void draw(GraphicsContext context, Point2D position, Point2D taille, double angle, boolean isFacingRight) {
         if (image != null) {
             if (isFacingRight) {
-                context.drawImage(image, this.position.getX()+position.getX(), this.position.getY()+position.getY());
+                UtilitairesDessins.drawRotatedImage(context, image, this.position.getX()+position.getX(), this.position.getY()+position.getY(), angle);
             } else {
                 UtilitairesDessins.draImageBySymetry(
                         context,

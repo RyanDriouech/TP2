@@ -12,6 +12,9 @@ public class Joueur extends DamageableObject {
     private final double CHARGE = -50;
     private final double COOLDOWN = 0.5;
     private final double ACCELERATION_RATE = 1000;
+
+    private double velociteAngle;
+
     //booleans
     private boolean inCooldown = false, isMoving = false, isFacingRight = true, isAnchored = false;
 
@@ -29,6 +32,13 @@ public class Joueur extends DamageableObject {
         invulnerable = false;
     }
 
+    public void pushedBack() {
+        if (isFacingRight) {
+            velocite = new Point2D(velocite.getX() - 500, velocite.getY());
+            velociteAngle = 180;
+        }
+    }
+
     public Joueur() {
         this.healthPoints = 100;
         this.taille = new Point2D(102, 90);
@@ -37,6 +47,7 @@ public class Joueur extends DamageableObject {
         this.VELOCITE_MAX = 400;
         this.velocite = new Point2D(VELOCITE_MAX, 0);
         this.acceleration = new Point2D(0, 0);
+        velociteAngle = 0;
     }
 
     @Override
@@ -56,6 +67,15 @@ public class Joueur extends DamageableObject {
         }
         adjustPosition();
         tirerBalle();
+    }
+
+    @Override
+    protected void updateAngle(double deltaTime) {
+        angle += velociteAngle * deltaTime;
+        if (Math.abs(angle) > 360) {
+            velociteAngle = 0;
+            angle = 0;
+        }
     }
 
     private void mouvement() {
@@ -153,11 +173,11 @@ public class Joueur extends DamageableObject {
         if (!(invulnerable && ((lifespan-timeSinceLastHit) * 4 % 2 < 0.5))) {
             this.image = ResourcesManager.getImageFromPackage("/gontrand/" + URL);
             if (isFacingRight) {
-                context.drawImage(image, position.getX(), position.getY());
+                UtilitairesDessins.drawRotatedImage(context, image, position.getX(), position.getY(), angle);
             } else {
                 UtilitairesDessins.drawReversedImage(context, image, position.getX(), position.getY(), taille.getX());
             }
-            controller.getCurrentSkin().draw(context, position, taille, isFacingRight);
+            controller.getCurrentSkin().draw(context, position, taille, angle, isFacingRight);
         }
     }
 

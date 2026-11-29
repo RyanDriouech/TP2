@@ -20,6 +20,7 @@ public class ShockwaveTorpedo extends Torpedo {
         this.VELOCITE_MAX = -1;
         this.acceleration = new Point2D(0,0);
         this.controller = controller;
+        controller.getJoueur().pushedBack();
         this.particuleGenerator =
                 new ParticuleGenerator(
                         position,
