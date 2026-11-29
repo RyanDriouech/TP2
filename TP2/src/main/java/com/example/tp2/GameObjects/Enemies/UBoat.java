@@ -2,12 +2,14 @@ package com.example.tp2.GameObjects.Enemies;
 
 import com.example.tp2.GameObjects.GameObject;
 import com.example.tp2.GameObjects.SeaMine;
+import com.example.tp2.GameObjects.Projectiles.Bullet;
 import com.example.tp2.Hitbox;
 import com.example.tp2.MainJavaFX;
 import com.example.tp2.types.Projectiles;
 import javafx.geometry.Point2D;
 import javafx.scene.image.Image;
 
+import java.util.ArrayList;
 import java.util.LinkedList;
 import java.util.Random;
 
@@ -29,6 +31,9 @@ public class UBoat extends Enemy {
 
     private final double PERIOD = 20;
 
+    private int maxAttacks = 1;
+    private final ArrayList<Attacks> currentAttacks = new ArrayList<>();
+
     private boolean battleStart = false;
     private boolean attacking = false;
     private boolean fired = false;
@@ -45,6 +50,10 @@ public class UBoat extends Enemy {
     private final double TORP_HEIGHT = 24;
     private double UPPER_FIRING_LIMIT = PADDING - UPPER_TORP_TUBE_POS.getY();
     private double LOWER_FIRING_LIMIT = MainJavaFX.getLevelHeight() - LOWER_TORP_TUBE_POS.getY() - PADDING - TORP_HEIGHT;
+
+    private enum Attacks {
+        TORPEDO, FLAK, MG, MINES
+    }
 
     public UBoat(double cameraPositionX) {
         this.maxHealth = 26;
@@ -118,7 +127,6 @@ public class UBoat extends Enemy {
         if (currentTime < timeSinceLastFired + cooldown || attacking) return;
 
         attacking = true;
-
         switch (rng.nextInt(3)) {
             case 0 -> {
                 for (int i = 0; i < 3; i++) {
@@ -202,7 +210,7 @@ public class UBoat extends Enemy {
     }
 
     public void fireGuns() {
-        System.out.println("Fired Guns");
+        controller.addObject(new Bullet(BOW_GUN_POS.add(position), controller, this));
     }
 
     @Override
