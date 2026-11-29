@@ -100,6 +100,10 @@ public class GameController {
         return currentProjectileType;
     }
 
+    public void setCurrentSkin(Skins currentSkin) {
+        this.currentSkin = currentSkin;
+    }
+
     public Skins getCurrentSkin() {
         return currentSkin;
     }

@@ -55,4 +55,11 @@ public enum Skins {
             }
         }
     }
+
+    @Override
+    public String toString() {
+        String name = this.name().toLowerCase().replace('_', ' ');
+        name = name.toUpperCase().charAt(0)+name.substring(1);
+        return name;
+    }
 }
