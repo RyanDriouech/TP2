@@ -4,8 +4,6 @@ import com.example.tp2.Collidable;
 import com.example.tp2.Hitbox;
 import com.example.tp2.MainJavaFX;
 import com.example.tp2.types.Projectiles;
-import com.example.tp2.types.Projectiles;
-import com.example.tp2.types.Plan;
 import javafx.geometry.Point2D;
 import javafx.scene.canvas.GraphicsContext;
 import javafx.scene.image.Image;
@@ -33,7 +31,7 @@ public class Baril extends GameObject implements Collidable {
         this.taille = new Point2D(image.getWidth(), image.getHeight());
         this.hitbox = new Hitbox(position.getX(), position.getY(), taille.getX(), taille.getY(), 0);
         this.velocite = new Point2D(0, 0);
-        this.VELOCITE_MAX = -1;
+        this.velociteMax = -1;
         this.acceleration = new Point2D(0, 0);
     }
 

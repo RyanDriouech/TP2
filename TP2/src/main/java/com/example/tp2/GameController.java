@@ -415,4 +415,8 @@ public class GameController {
     public void disableCameraLock() {
         cameraLocked = false;
     }
+
+    public void setLimitLineX(double limitLineX) {
+        this.limitLineX = limitLineX;
+    }
 }

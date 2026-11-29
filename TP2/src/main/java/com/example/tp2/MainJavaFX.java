@@ -327,7 +327,7 @@ public class MainJavaFX extends Application {
 
         btnTest.setOnAction(_ -> {loadNewScreen(Plan.TEST.set(new Test(controller.getCamera().getX())));});
         btnSharkTest.setOnAction(_ -> {loadNewScreen(Plan.TEST.set(new Requin(controller)));});
-        btnUBoatTest.setOnAction(_ -> {loadNewScreen(Plan.TEST.set(new UBoat(controller.getCamera().getX())));});
+        btnUBoatTest.setOnAction(_ -> {loadNewScreen(Plan.TEST.set(new UBoat(controller.getCamera())));});
 
         testBox.getChildren().addAll(btnUBoatTest, btnSharkTest, btnTest);
 

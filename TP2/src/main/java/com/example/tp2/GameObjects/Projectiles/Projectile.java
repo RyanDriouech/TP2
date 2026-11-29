@@ -20,7 +20,7 @@ public class Projectile extends GameObject implements Collidable, Despawnable {
         this.position = new Point2D(spawnPosition.getX() - taille.getY() / 2, spawnPosition.getY() - taille.getY() / 2);
         this.hitbox = new Hitbox(position.getX(), position.getY(), taille.getX(), taille.getY(), 0);
         this.velocite = new Point2D(500, 0);
-        this.VELOCITE_MAX = -1;
+        this.velociteMax = -1;
         this.acceleration = new Point2D(0, 0);
         this.whatFiredIt = whatFiredIt;
         this.controller = controller;
@@ -71,5 +71,9 @@ public class Projectile extends GameObject implements Collidable, Despawnable {
         if (position.getX() > camera.getX() + SCREEN_WIDTH) {
             controller.deleteObject(this);
         }
+    }
+
+    public GameObject getWhatFiredIt() {
+        return whatFiredIt;
     }
 }

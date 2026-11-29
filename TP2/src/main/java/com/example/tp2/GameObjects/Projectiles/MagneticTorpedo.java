@@ -16,7 +16,7 @@ public class MagneticTorpedo extends Torpedo {
         this.velocite = new Point2D(300, 0);
         this.secondsOfInvul = 2;
         if (whatFiredIt.getClass().equals(UBoat.class)) this.velocite = this.velocite.multiply(-1);
-        this.VELOCITE_MAX = 500;
+        this.velociteMax = 500;
         this.acceleration = new Point2D(0, 0);
         this.controller = controller;
         this.damage = 50;

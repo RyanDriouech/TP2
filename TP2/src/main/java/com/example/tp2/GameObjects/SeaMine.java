@@ -1,6 +1,7 @@
 package com.example.tp2.GameObjects;
 
 import com.example.tp2.*;
+import com.example.tp2.GameObjects.Enemies.Enemy;
 import com.example.tp2.GameObjects.Projectiles.Projectile;
 import javafx.geometry.Point2D;
 import javafx.scene.canvas.GraphicsContext;
@@ -167,12 +168,17 @@ public class SeaMine extends GameObject implements Collidable, Despawnable, Expl
             return;
         }
 
+        if (otherObject instanceof Projectile projectile && projectile.getWhatFiredIt() instanceof Enemy) {
+            return;
+        }
+
         if (attached && hasMaillons) {
             for (Maillon maillon : maillons) {
                 maillon.acceleration = new Point2D(0, 100);
             }
             attached = false;
         }
+
         detonate(controller,3, 3);
     }
 

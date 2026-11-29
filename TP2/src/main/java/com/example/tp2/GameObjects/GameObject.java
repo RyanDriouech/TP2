@@ -9,7 +9,7 @@ import javafx.scene.paint.Color;
 public abstract class GameObject {
     protected Point2D position;
     protected Point2D velocite;
-    protected double VELOCITE_MAX = -1;
+    protected double velociteMax = -1;
     protected Point2D acceleration;
     protected GameController controller;
     protected Image image;
@@ -62,9 +62,9 @@ public abstract class GameObject {
 
     protected void updateVelocity(double deltaTemps) {
         this.velocite = velocite.add(acceleration.multiply(deltaTemps));
-        if (VELOCITE_MAX != -1) {
+        if (velociteMax != -1) {
             var velocityDirection = this.velocite.normalize();
-            var clampedVelocity = Math.clamp(velocite.magnitude(), 0, VELOCITE_MAX);
+            var clampedVelocity = Math.clamp(velocite.magnitude(), 0, velociteMax);
             this.velocite = velocityDirection.multiply(clampedVelocity);
         }
     }

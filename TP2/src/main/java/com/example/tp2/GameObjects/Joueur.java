@@ -27,7 +27,7 @@ public class Joueur extends DamageableObject {
 
     public void reset() {
         position = new Point2D(0, SCREEN_HEIGHT / 2 - taille.getY() / 2);
-        velocite = new Point2D(VELOCITE_MAX, 0);
+        velocite = new Point2D(velociteMax, 0);
         invulnerable = false;
     }
 
@@ -41,8 +41,8 @@ public class Joueur extends DamageableObject {
         this.taille = new Point2D(102, 90);
         this.position = new Point2D(0, SCREEN_HEIGHT / 2 - this.taille.getY() / 2);
         this.hitbox = new Hitbox(position.getX(), position.getY(), taille.getX(), taille.getY(), 0);
-        this.VELOCITE_MAX = 400;
-        this.velocite = new Point2D(VELOCITE_MAX, 0);
+        this.velociteMax = 400;
+        this.velocite = new Point2D(velociteMax, 0);
         this.acceleration = new Point2D(0, 0);
         velociteAngle = 0;
     }
@@ -88,7 +88,7 @@ public class Joueur extends DamageableObject {
         } else if (bas) {
             newAccelerationY = ACCELERATION_RATE;
         } else { //Pas de flèche appuyée
-            newAccelerationY = -ACCELERATION_RATE * Math.signum(velocite.getY()) * velocite.magnitude() / VELOCITE_MAX;
+            newAccelerationY = -ACCELERATION_RATE * Math.signum(velocite.getY()) * velocite.magnitude() / velociteMax;
         }
 
         isMoving = true;
@@ -101,7 +101,7 @@ public class Joueur extends DamageableObject {
             newAccelerationX = ACCELERATION_RATE;
         } else { //Pas de flèche appuyée
             isMoving = false;
-            newAccelerationX = -ACCELERATION_RATE * Math.signum(velocite.getX()) * velocite.magnitude() / VELOCITE_MAX;
+            newAccelerationX = -ACCELERATION_RATE * Math.signum(velocite.getX()) * velocite.magnitude() / velociteMax;
         }
 
         acceleration = new Point2D(newAccelerationX, newAccelerationY);

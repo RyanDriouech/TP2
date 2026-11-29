@@ -1,7 +1,6 @@
 package com.example.tp2.GameObjects.Projectiles;
 
 import com.example.tp2.GameController;
-import com.example.tp2.GameObjects.DamageableObject;
 import com.example.tp2.GameObjects.GameObject;
 import com.example.tp2.GameObjects.ParticuleGenerator;
 import com.example.tp2.UtilitairesDessins;
@@ -17,7 +16,7 @@ public class ShockwaveTorpedo extends Torpedo {
     public ShockwaveTorpedo(Point2D position, GameController controller, GameObject whatFiredIt) {
         super(position, controller, /*"shockwaveTorpedo_icon*/"shockwaveTorpedo.png", whatFiredIt);
         this.velocite = new Point2D(0,0);
-        this.VELOCITE_MAX = -1;
+        this.velociteMax = -1;
         this.acceleration = new Point2D(0,0);
         this.controller = controller;
         controller.getJoueur().pushedBack();

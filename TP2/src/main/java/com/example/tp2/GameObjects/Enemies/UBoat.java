@@ -1,6 +1,9 @@
 package com.example.tp2.GameObjects.Enemies;
 
+import com.example.tp2.Camera;
 import com.example.tp2.GameObjects.GameObject;
+import com.example.tp2.GameObjects.Projectiles.FlakBullet;
+import com.example.tp2.GameObjects.Projectiles.Torpedo;
 import com.example.tp2.GameObjects.SeaMine;
 import com.example.tp2.GameObjects.Projectiles.Bullet;
 import com.example.tp2.Hitbox;
@@ -52,10 +55,37 @@ public class UBoat extends Enemy {
     private double LOWER_FIRING_LIMIT = MainJavaFX.getLevelHeight() - LOWER_TORP_TUBE_POS.getY() - PADDING - TORP_HEIGHT;
 
     private enum Attacks {
-        TORPEDO, FLAK, MG, MINES
+        TORPEDO(2,3),
+        FLAK(0.3,5),
+        MG(0.05,15),
+        MINES(5,1);
+
+        private double defCooldown;
+        private double cooldownRemaining = 0;
+        private double totalShots;
+        private double shotsTaken = 0;
+
+        Attacks(double defCooldown, int totalShots) {
+            this.defCooldown = defCooldown;
+            this.totalShots = totalShots;
+        }
+
+        private void fired() {
+            shotsTaken++;
+            cooldownRemaining = defCooldown;
+        }
+
+        private void updateCooldown(double deltaTime) {
+            cooldownRemaining = Math.max(cooldownRemaining - deltaTime, 0);
+        }
+
+        private void resetShots() {
+            this.shotsTaken = 0;
+        }
     }
 
-    public UBoat(double cameraPositionX) {
+    public UBoat(Camera camera) {
+        var cameraPositionX = camera.getX();
         this.maxHealth = 26;
         regenerateMaxHealth();
         this.image = new Image("uboat.png");
@@ -71,6 +101,7 @@ public class UBoat extends Enemy {
         this.velocite = new Point2D(0,0);
         this.acceleration = new Point2D(0,0);
         this.charge = this.charge * 10;
+        this.camera = camera;
 
         queueDestination(phase1DefXPos, (MainJavaFX.SCREEN_HEIGHT - taille.getY()) / 2, 1);
         startMovement();
@@ -79,7 +110,7 @@ public class UBoat extends Enemy {
     @Override
     public void updatePhysics(double deltaTemps) {
         currentTime += deltaTemps;
-        manageBattle();
+        manageBattle(deltaTemps);
         if (destination != null) checkDestination();
         super.updatePhysics(deltaTemps);
     }
@@ -117,28 +148,33 @@ public class UBoat extends Enemy {
         return sineLimit * currentSine + sineWaveCenter;
     }
 
-    public void manageBattle() {
+    public void manageBattle(double deltaTemps) {
         if (!battleStart) {
             return;
         }
 
-        var cooldown = 3;
+        for (Attacks atk : Attacks.values()) {
+            atk.updateCooldown(deltaTemps);
+        }
 
-        if (currentTime < timeSinceLastFired + cooldown || attacking) return;
+        if (!currentAttacks.isEmpty()) {
+            fireAttacks();
+        }
+
+        var cooldownBetweenAttacks = 3;
+
+        if (currentTime < timeSinceLastFired + cooldownBetweenAttacks || currentAttacks.size() == maxAttacks) return;
 
         attacking = true;
-        switch (rng.nextInt(3)) {
-            case 0 -> {
-                for (int i = 0; i < 3; i++) {
-                    var firingYHeight = rng.nextDouble(UPPER_FIRING_LIMIT, LOWER_FIRING_LIMIT);
-                    queueDestination(phase1DefXPos, firingYHeight, 1.5);
-                }
-                speed = 5;
-                startMovement();
-            }
-            case 1 -> fireNavalMine();
-            case 2 -> fireGuns();
+        Attacks attack = Attacks.values()[rng.nextInt(Attacks.values().length)];
+        switch (attack) {
+            case TORPEDO -> prepTorpedoes();
+            case MINES -> currentAttacks.add(Attacks.MINES);
+            case FLAK -> currentAttacks.add(Attacks.FLAK);
+            case MG -> currentAttacks.add(Attacks.MG);
         }
+
+        System.out.println(currentAttacks);
         timeSinceLastFired = currentTime;
     }
 
@@ -158,13 +194,12 @@ public class UBoat extends Enemy {
         if (returning) {
             if (!battleStart) {battleStart = true;}
             timeSinceLastFired = currentTime;
-            attacking = false;
             return;
         }
 
         if (attacking && !fired) {
             fired = true;
-            fireTorpedoes();
+            fireAttacks();
         }
 
         if (currentTime < nextMovementTime) { return; }
@@ -195,31 +230,83 @@ public class UBoat extends Enemy {
         marginOfError = 2;
     }
 
-    private void fireTorpedoes() {
-        Point2D spawnPoint = rng.nextInt(2) == 0 ? UPPER_TORP_TUBE_POS : LOWER_TORP_TUBE_POS;
-        spawnPoint = spawnPoint.add(position);
-        Projectiles torpedoType = rng.nextInt(2) == 0 ? Projectiles.FragTorpedo : Projectiles.MagneticTorpedo;
-        controller.spawnProjectile(spawnPoint, torpedoType, this);
-    }
-
-    public void fireNavalMine() {
-        for (int i = 0; i < 3; i++) {
-            var firedMine = new SeaMine(controller, false, 250);
-            controller.addObject(firedMine);
+    private void prepTorpedoes() {
+        currentAttacks.add(Attacks.TORPEDO);
+        if (currentPhase == 2) {
+            return;
         }
+        for (int i = 0; i < Attacks.TORPEDO.totalShots; i++) {
+            var firingYHeight = rng.nextDouble(UPPER_FIRING_LIMIT, LOWER_FIRING_LIMIT);
+            queueDestination(phase1DefXPos, firingYHeight, Attacks.TORPEDO.defCooldown);
+        }
+        speed = 5;
+        startMovement();
     }
 
-    public void fireGuns() {
-        controller.addObject(new Bullet(BOW_GUN_POS.add(position), controller, this));
+    private void fireAttacks() {
+        for (Attacks atk : Attacks.values()) {
+            if (!currentAttacks.contains(atk)) {
+                continue;
+            }
+
+            if (atk.cooldownRemaining != 0) {
+                continue;
+            }
+
+            atk.fired();
+            switch (atk) {
+                case TORPEDO -> {
+                    Point2D spawnPoint;
+                    if (currentPhase == 1) {
+                        spawnPoint = rng.nextInt(2) == 0 ? UPPER_TORP_TUBE_POS : LOWER_TORP_TUBE_POS;
+                        spawnPoint = spawnPoint.add(position);
+                    } else {
+                        spawnPoint = new Point2D(
+                                camera.getX() + MainJavaFX.SCREEN_WIDTH - 10,
+                                rng.nextDouble(0, MainJavaFX.SCREEN_HEIGHT / 2)
+                        );
+                    }
+
+                    Projectiles torpedoType = rng.nextInt(2) == 0 ? Projectiles.FragTorpedo : Projectiles.MagneticTorpedo;
+                    controller.spawnProjectile(spawnPoint, torpedoType, this);
+                }
+
+                case MINES -> {
+                    for (int i = 0; i < 2; i++) {
+                        var firedMine = new SeaMine(controller, false, 250);
+                        controller.addObject(firedMine);
+                    }
+                }
+
+                case FLAK -> {
+                    Point2D selectedGun;
+                    if (currentPhase == 1) {
+                        selectedGun = BOW_GUN_POS;
+                    } else {
+                        selectedGun = rng.nextInt(2) == 0 ? BOW_GUN_POS : STERN_GUN_POS;
+                    }
+                    controller.addObject(new FlakBullet(selectedGun.add(position), controller, this));
+                }
+
+                case MG -> controller.addObject(new Bullet(MG_POS.add(position), controller, this));
+            }
+
+            System.out.println(atk.shotsTaken + "/" + atk.totalShots);
+
+            if (atk.totalShots <= atk.shotsTaken) {
+                atk.resetShots();
+                currentAttacks.remove(atk);
+            }
+        }
     }
 
     @Override
     public void takeDamage(double damage, double addedSecondsOfInvul) {
-        System.out.println(healthPoints);
         super.takeDamage(damage, addedSecondsOfInvul);
         if (this.healthPoints == 25) {
             nextPhase();
         }
+
         if (this.healthPoints == 0) {
             controller.deleteObject(this);
             controller.disableCameraLock();
@@ -231,10 +318,12 @@ public class UBoat extends Enemy {
         switch (currentPhase) {
             case 1 -> {}
             case 2 -> {
+                battleStart = true;
+                controller.setLimitLineX(MainJavaFX.SCREEN_WIDTH - controller.getJoueur().getTaille().getX() - 10);
                 var distXBetweenGuns = Math.abs(STERN_GUN_POS.getX() - BOW_GUN_POS.getX());
                 var gunToWallSpace = (MainJavaFX.SCREEN_WIDTH - distXBetweenGuns) / 2;
                 var newXPos = controller.getCamera().getX() + gunToWallSpace - BOW_GUN_POS.getX();
-                queueDestination(newXPos, taille.getY() * 4 / 5, 0);
+                queueDestination(newXPos, taille.getY() * 7 / 8, 0);
                 startMovement();
             }
         }
