@@ -11,7 +11,7 @@ import java.nio.file.Files;
 import java.nio.file.Path;
 
 public class SavingSystemManager {
-    public static int maxWave;
+    public static int maxLevel;
 
     public static Gson gson = new Gson();
 
@@ -21,7 +21,7 @@ public class SavingSystemManager {
             SaveData saveData =
                     new SaveData(
                             skin,
-                            maxWave,
+                            maxLevel,
                             Achievements.toJson(),
                             Keybinds.values()
                     );
@@ -34,7 +34,7 @@ public class SavingSystemManager {
     public static SaveData loadData() {
         try (Reader reader = new InputStreamReader(ResourcesManager.getInputStream("/save.json"))) {
             SaveData saveData = gson.fromJson(reader, SaveData.class);
-            maxWave = saveData.maxWave;
+            maxLevel = saveData.maxLevel;
             String achievementList = saveData.achievementList;
             for (int i = 0; i < achievementList.length(); i++) {
                 if (achievementList.charAt(i) == '1') {
@@ -54,13 +54,13 @@ public class SavingSystemManager {
 
     public static class SaveData implements Serializable {
         public Skins skin;
-        public int maxWave;
+        public int maxLevel;
         public String achievementList;
         public KeyCode[] keybinds;
 
         public SaveData(Skins skin, int maxWave, String achievementList, Keybinds[] keybinds) {
             this.skin = skin;
-            this.maxWave = maxWave;
+            this.maxLevel = maxWave;
             this.achievementList = achievementList;
             this.keybinds = new KeyCode[keybinds.length];
             for (int i = 0; i < keybinds.length; i++) {
