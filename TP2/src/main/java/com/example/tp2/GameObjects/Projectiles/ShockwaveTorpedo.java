@@ -24,13 +24,13 @@ public class ShockwaveTorpedo extends Torpedo {
                 new ParticuleGenerator(
                         position,
                         1,
-                        5,
+                        8,
                         300,
                         800,
-                        95,
-                        85,
+                        175,
+                        185,
                         new Point2D(position.getX(), position.getY()-50),
-                        accelerations_spike_time[1],
+                        Double.MAX_VALUE,
                         10
                 );
     }
@@ -38,6 +38,7 @@ public class ShockwaveTorpedo extends Torpedo {
     @Override
     public void updatePhysics(double deltaTemps) {
         particuleGenerator.updatePhysics(deltaTemps);
+        particuleGenerator.updateXPos(position.getX());
         super.updatePhysics(deltaTemps);
     }
 

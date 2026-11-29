@@ -84,6 +84,18 @@ public class ParticuleGenerator extends GameObject implements Despawnable {
         }
     }
 
+    @Override
+    public double updateXPos(double spawnPositionX) {
+        spawnPosition = new Point2D(spawnPositionX, spawnPosition.getY());
+        return spawnPosition.getX();
+    }
+
+    @Override
+    public double updateYPos(double spawnPositionY) {
+        spawnPosition = new Point2D(spawnPosition.getX(), spawnPositionY);
+        return spawnPosition.getY();
+    }
+
     private void removeParticule(Particule particule) {
         particules.remove(particule);
     }

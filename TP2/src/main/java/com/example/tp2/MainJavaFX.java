@@ -184,7 +184,7 @@ public class MainJavaFX extends Application {
             }
         });
 
-        optionMenu.getChildren().addAll(btnKeybinds, btnRetour);
+        optionMenu.getChildren().addAll(titre, btnKeybinds, btnRetour);
         root.getChildren().add(optionMenu);
     }
 
