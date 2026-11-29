@@ -100,7 +100,9 @@ public class GameController {
         return currentSkin;
     }
 
-    public boolean isTestMode() {return testMode;}
+    public boolean isTestMode() {
+        return testMode;
+    }
 
     public void addObject(GameObject object) {
         object.setController(this);
@@ -252,7 +254,7 @@ public class GameController {
         for (GameObject otherObject : OBJECTS) {
             if (
                     object.getClass().equals(otherObject.getClass()) ||
-                    object.getClass().getSuperclass().equals(otherObject.getClass().getSuperclass())
+                            object.getClass().getSuperclass().equals(otherObject.getClass().getSuperclass())
             ) {
                 continue;
             }
@@ -322,7 +324,7 @@ public class GameController {
             addObject(enemy);
         }
 
-        if (!OBJECTS.contains(seaMine) && camera.getX() < levelWidth-SCREEN_WIDTH-10) {
+        if (!OBJECTS.contains(seaMine) && camera.getX() < levelWidth - SCREEN_WIDTH - 10) {
             seaMine = new SeaMine(this, true);
             addObject(seaMine);
         }

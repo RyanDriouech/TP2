@@ -116,19 +116,19 @@ public class UBoat extends Enemy {
         if (currentTime < timeSinceLastFired + cooldown || attacking) return;
 
         attacking = true;
-        for (int i = 0; i < 3; i++) {
-            var firingYHeight = rng.nextDouble(UPPER_FIRING_LIMIT, LOWER_FIRING_LIMIT);
-            queueDestination(phase1DefXPos, firingYHeight, 1.5);
+
+        switch (rng.nextInt(3)) {
+            case 0 -> {
+                for (int i = 0; i < 3; i++) {
+                    var firingYHeight = rng.nextDouble(UPPER_FIRING_LIMIT, LOWER_FIRING_LIMIT);
+                    queueDestination(phase1DefXPos, firingYHeight, 1.5);
+                }
+                speed = 5;
+                startMovement();
+            }
+            case 1 -> fireNavalMine();
+            case 2 -> fireGuns();
         }
-        speed = 5;
-        startMovement();
-        //switch (rng.nextInt(3)) {
-        //    case 0 -> {
-        //
-        //    }
-        //    case 1 -> fireNavalMine();
-        //    case 2 -> fireGuns();
-        //}
         timeSinceLastFired = currentTime;
     }
 
@@ -193,7 +193,10 @@ public class UBoat extends Enemy {
     }
 
     public void fireNavalMine() {
-        System.out.println("Fired Naval Mine");
+        for (int i = 0; i < 3; i++) {
+            var firedMine = new SeaMine(controller, false, 250);
+            controller.addObject(firedMine);
+        }
     }
 
     public void fireGuns() {
