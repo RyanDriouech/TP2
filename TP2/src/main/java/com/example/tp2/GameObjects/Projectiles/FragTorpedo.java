@@ -17,6 +17,6 @@ public class FragTorpedo extends Torpedo {
 
     @Override
     protected void dealDamage(DamageableObject damageableObject) {
-        detonate(controller,2);
+        detonate(controller,2, secondsOfInvul);
     }
 }

@@ -5,7 +5,7 @@ import com.example.tp2.GameObjects.GameObject;
 import javafx.geometry.Point2D;
 
 public interface Explodable {
-    default void detonate(GameController controller, double lifeDuration) {
+    default void detonate(GameController controller, double lifeDuration, double secondsOfInvul) {
         if (!(this instanceof GameObject gameObject)) {
             System.out.println("This interface is only applicable to GameObjects.");
             return;
@@ -15,7 +15,8 @@ public interface Explodable {
                 calculateWarheadPosition(),
                 getExplosivePower(),
                 getDamage(),
-                lifeDuration
+                lifeDuration,
+                secondsOfInvul
         );
 
         controller.deleteObject(gameObject);
