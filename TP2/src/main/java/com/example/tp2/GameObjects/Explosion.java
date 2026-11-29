@@ -9,7 +9,7 @@ import javafx.scene.image.Image;
 
 public class Explosion extends GameObject implements Despawnable, Collidable {
     private double lifespan = 0;
-    private double despawnTime = 3;
+    private double lifeDuration;
     private double damage;
     private double secondsOfInvul = 2;
 
@@ -21,6 +21,7 @@ public class Explosion extends GameObject implements Despawnable, Collidable {
         this.position = position.subtract(taille.multiply(0.5));
         this.damage = damage;
         this.hitbox = new Hitbox(this.position.getX(), this.position.getY(), taille.getX(), taille.getY(), 0);
+        this.lifeDuration = lifeDuration;
     }
 
     @Override
@@ -31,7 +32,7 @@ public class Explosion extends GameObject implements Despawnable, Collidable {
 
     @Override
     public void draw(GraphicsContext context) {
-        context.setGlobalAlpha(Math.clamp((despawnTime - lifespan) / despawnTime, 0, 1));
+        context.setGlobalAlpha(Math.clamp((lifeDuration - lifespan) / lifeDuration, 0, 1));
         super.draw(context);
         context.setGlobalAlpha(1);
     }
@@ -45,7 +46,7 @@ public class Explosion extends GameObject implements Despawnable, Collidable {
 
     @Override
     public void checkForDespawn() {
-        if (lifespan >= despawnTime) {
+        if (lifespan >= lifeDuration) {
             controller.deleteObject(this);
         }
     }

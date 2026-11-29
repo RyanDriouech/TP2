@@ -56,12 +56,12 @@ public class SeaMine extends GameObject implements Collidable, Despawnable, Expl
 
     private boolean attached = true;
 
-    public SeaMine(GameController controller, double explosiveForce) {
-        this(controller);
+    public SeaMine(GameController controller, boolean withMaillons, double explosiveForce) {
+        this(controller, withMaillons);
         this.explosiveForce = explosiveForce;
     }
 
-    public SeaMine(GameController controller) {
+    public SeaMine(GameController controller, boolean withMaillons) {
         this.controller = controller;
         this.camera = controller.getCamera();
 
@@ -76,7 +76,9 @@ public class SeaMine extends GameObject implements Collidable, Despawnable, Expl
         this.acceleration = new Point2D(0, 0);
         this.image = new Image("seamine.png", taille.getX(), taille.getY(), true, true);
         this.explosiveForce = this.taille.getX();
-        initMaillons();
+        if (withMaillons) {
+            initMaillons();
+        }
     }
 
     private void initMaillons() {
@@ -94,6 +96,7 @@ public class SeaMine extends GameObject implements Collidable, Despawnable, Expl
         var yPosition = maillons.isEmpty() ?
                 getEndPosition().getY() :
                 maillons.getLast().getEndPosition().getY() + maillons.getLast().getTaille().getY() / 4;
+
         var newMaillon = new Maillon(
                 new Point2D(
                         getCenterPosition().getX(),
@@ -125,8 +128,10 @@ public class SeaMine extends GameObject implements Collidable, Despawnable, Expl
 
     @Override
     public boolean checkCollisions(GameObject otherObject) {
-        for (Maillon maillon : maillons) {
-            maillon.checkCollisions(otherObject);
+        if (!maillons.isEmpty()) {
+            for (Maillon maillon : maillons) {
+                maillon.checkCollisions(otherObject);
+            }
         }
         return super.checkCollisions(otherObject);
     }
@@ -141,15 +146,17 @@ public class SeaMine extends GameObject implements Collidable, Despawnable, Expl
 
     @Override
     public void manageCollision(GameObject otherObject) {
-        if (otherObject instanceof Joueur || otherObject instanceof Projectile) {
-            if (attached) {
-                for (Maillon maillon : maillons) {
-                    maillon.acceleration = new Point2D(0, 100);
-                }
-                attached = false;
-            }
-            detonate(controller,3);
+        if (!(otherObject instanceof Joueur || otherObject instanceof Projectile)) {
+            return;
         }
+
+        if (attached && !maillons.isEmpty()) {
+            for (Maillon maillon : maillons) {
+                maillon.acceleration = new Point2D(0, 100);
+            }
+            attached = false;
+        }
+        detonate(controller,3);
     }
 
     @Override

@@ -323,7 +323,7 @@ public class GameController {
         }
 
         if (!OBJECTS.contains(seaMine) && camera.getX() < levelWidth-SCREEN_WIDTH-10) {
-            seaMine = new SeaMine(this);
+            seaMine = new SeaMine(this, true);
             addObject(seaMine);
         }
 
