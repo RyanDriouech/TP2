@@ -82,18 +82,14 @@ public class UtilitairesDessins {
         context.restore();
     }
 
+    public static void drawReversedImage(GraphicsContext context, Image image, double x, double y, double w) {
+        draImageBySymetry(context, image, x, y, x + w / 2);
+    }
+
     public static void draImageBySymetry(GraphicsContext context, Image image, double x, double y, double axeSymetryX) {
         context.save();
         context.scale(-1, 1);
         context.translate(-2*axeSymetryX, 0);
-        context.drawImage(image, x, y);
-        context.restore();
-    }
-
-    public static void drawReversedImage(GraphicsContext context, Image image, double x, double y, double w) {
-        context.save();
-        context.scale(-1, 1);
-        context.translate(-2*x-w, 0);
         context.drawImage(image, x, y);
         context.restore();
     }

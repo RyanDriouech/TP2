@@ -113,9 +113,6 @@ public class GameController {
     public void deleteObject(GameObject object) {
         if (object instanceof Enemy) {
             ENEMIES.remove(object);
-        } else if (object instanceof SeaMine) {
-            System.out.println(true);
-            seaMine.deleteMaillons();
         }
         TRASH_LIST.add(object);
     }

@@ -8,11 +8,15 @@ import javafx.scene.image.Image;
 import java.util.ArrayList;
 import java.util.Random;
 
+import static com.example.tp2.MainJavaFX.SCREEN_HEIGHT;
+
 public class SeaMine extends GameObject implements Collidable, Despawnable, Explodable {
-    private class Maillon extends GameObject implements Collidable {
+    private class Maillon extends GameObject implements Collidable, Despawnable {
         private SeaMine seaMine;
 
-        public Maillon(Point2D position, Point2D ratio, SeaMine seaMine) {
+        public Maillon(Point2D position, Point2D ratio, GameController controller, SeaMine seaMine) {
+            this.controller = controller;
+            this.camera = controller.getCamera();
             this.seaMine = seaMine;
             this.image = new Image("maillon.png");
             this.taille = new Point2D(image.getWidth() * ratio.getX(), image.getHeight() * ratio.getY());
@@ -29,6 +33,16 @@ public class SeaMine extends GameObject implements Collidable, Despawnable, Expl
         @Override
         public void manageCollision(GameObject otherObject) {
             if (otherObject instanceof Projectile) {
+                seaMine.destroyMaillon(this);
+            }
+        }
+
+        @Override
+        public void checkForDespawn() {
+            if (
+                    position.getY() > camera.getY() + SCREEN_HEIGHT ||
+                    getEndPosition().getY() < camera.getY()
+            ) {
                 seaMine.destroyMaillon(this);
             }
         }
@@ -86,6 +100,7 @@ public class SeaMine extends GameObject implements Collidable, Despawnable, Expl
                         yPosition
                 ),
                 ratio,
+                controller,
                 this
         );
 
@@ -108,10 +123,6 @@ public class SeaMine extends GameObject implements Collidable, Despawnable, Expl
         }
     }
 
-    public void deleteMaillons() {
-        this.maillons.clear();
-    }
-
     @Override
     public boolean checkCollisions(GameObject otherObject) {
         for (Maillon maillon : maillons) {
@@ -131,8 +142,11 @@ public class SeaMine extends GameObject implements Collidable, Despawnable, Expl
     @Override
     public void manageCollision(GameObject otherObject) {
         if (otherObject instanceof Joueur || otherObject instanceof Projectile) {
-            for (Maillon maillon : maillons) {
-                maillon.acceleration = new Point2D(0, 100);
+            if (attached) {
+                for (Maillon maillon : maillons) {
+                    maillon.acceleration = new Point2D(0, 100);
+                }
+                attached = false;
             }
             detonate(controller,3);
         }
