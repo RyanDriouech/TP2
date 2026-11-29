@@ -17,6 +17,7 @@ import javafx.scene.canvas.Canvas;
 import javafx.scene.canvas.GraphicsContext;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
+import javafx.scene.control.Slider;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
 import javafx.scene.input.KeyCode;
@@ -169,6 +170,17 @@ public class MainJavaFX extends Application {
         titre.setFont(Font.font(64));
         titre.setTextFill(Color.WHITE);
 
+        Slider musicVolumeSlider = new Slider(0, 1, 1);
+        musicVolumeSlider.setMaxWidth(300);
+
+        Label lVolume = new Label("Volume : "+musicVolumeSlider.getValue());
+        lVolume.setTextFill(Color.WHITE);
+
+        musicVolumeSlider.setOnMouseDragged(_ -> {
+            MusicSystemManager.setVolume(musicVolumeSlider.getValue());
+            lVolume.setText("Volume : "+musicVolumeSlider.getValue());
+        });
+
         Button btnKeybinds = new Button("Change keybinds");
 
         Button btnRetour = new Button("Retour");
@@ -182,7 +194,7 @@ public class MainJavaFX extends Application {
             }
         });
 
-        optionMenu.getChildren().addAll(titre, btnKeybinds, btnRetour);
+        optionMenu.getChildren().addAll(titre, lVolume, musicVolumeSlider, btnKeybinds, btnRetour);
         root.getChildren().add(optionMenu);
     }
 

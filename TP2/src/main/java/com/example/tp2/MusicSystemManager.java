@@ -22,6 +22,10 @@ public class MusicSystemManager {
         }
    }
 
+   public static void setVolume(double volume) {
+       mediaPlayer.setVolume(volume);
+   }
+
    public static void getStatus() {
        System.out.println(mediaPlayer.getStatus());
    }
