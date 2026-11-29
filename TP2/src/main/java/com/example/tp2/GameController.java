@@ -41,7 +41,7 @@ public class GameController {
     public double timeSinceGameOver = -1;
 
     private Projectiles currentProjectileType = Projectiles.EtoileDeMer;
-    private Skins currentSkin = Skins.SUNGLASSES;
+    private Skins currentSkin = Skins.NONE;
 
     private boolean debugging = false;
     private boolean showingForces = false;
@@ -405,6 +405,17 @@ public class GameController {
                     showingPlayerForces = true;
                 }
             }
+        }
+    }
+
+    public void saveData() {
+        SavingSystemManager.saveData(currentSkin);
+    }
+
+    public void loadSave() {
+        SavingSystemManager.SaveData saveData = SavingSystemManager.loadData();
+        if (saveData != null) {
+            setCurrentSkin(saveData.skin);
         }
     }
 
