@@ -4,10 +4,7 @@ package com.example.tp2;
 import com.example.tp2.GameObjects.Enemies.Requin;
 import com.example.tp2.GameObjects.Enemies.Test;
 import com.example.tp2.GameObjects.Enemies.UBoat;
-import com.example.tp2.types.Achievements;
-import com.example.tp2.types.Keybinds;
-import com.example.tp2.types.Music;
-import com.example.tp2.types.Plan;
+import com.example.tp2.types.*;
 import javafx.animation.AnimationTimer;
 import javafx.application.Application;
 import javafx.application.Platform;
@@ -15,9 +12,7 @@ import javafx.geometry.Pos;
 import javafx.scene.Scene;
 import javafx.scene.canvas.Canvas;
 import javafx.scene.canvas.GraphicsContext;
-import javafx.scene.control.Button;
-import javafx.scene.control.Label;
-import javafx.scene.control.Slider;
+import javafx.scene.control.*;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
 import javafx.scene.input.KeyCode;
@@ -183,9 +178,12 @@ public class MainJavaFX extends Application {
 
         Button btnKeybinds = new Button("Change keybinds");
 
+        Button btnSkin = new Button("Change skin");
+
         Button btnRetour = new Button("Retour");
 
         btnKeybinds.setOnAction(_ -> loadKeybindsMenu());
+        btnSkin.setOnAction(_ -> loadSkinMenu());
         btnRetour.setOnAction(_ ->{
             if (paused) {
                 loadPausedMenu();
@@ -194,7 +192,7 @@ public class MainJavaFX extends Application {
             }
         });
 
-        optionMenu.getChildren().addAll(titre, lVolume, musicVolumeSlider, btnKeybinds, btnRetour);
+        optionMenu.getChildren().addAll(titre, lVolume, musicVolumeSlider, btnKeybinds, btnSkin, btnRetour);
         root.getChildren().add(optionMenu);
     }
 
@@ -260,6 +258,59 @@ public class MainJavaFX extends Application {
                 resetEventsHandler();
             });
         }
+    }
+
+    private void loadSkinMenu() {
+        pauseMenu.getChildren().clear();
+        optionMenu.getChildren().clear();
+        root.getChildren().remove(pauseMenu);
+        root.getChildren().remove(optionMenu);
+
+        Label titleSkins = new Label("Skins : ");
+        titleSkins.setTextFill(Color.WHITE);
+        titleSkins.setFont(Font.font("Arial", FontWeight.BOLD, 40));
+
+        optionMenu.getChildren().add(titleSkins);
+
+        HBox skinBox = new HBox(20);
+        skinBox.setAlignment(Pos.CENTER);
+
+        VBox skinNameBox = new VBox(20);
+
+        ToggleGroup toggleGroupSkins = new ToggleGroup();
+
+        for (Skins skin : Skins.values()) {
+            RadioButton btnSkin = new RadioButton(skin.toString());
+            btnSkin.setTextFill(Color.WHITE);
+            btnSkin.setToggleGroup(toggleGroupSkins);
+
+            if (skin == controller.getCurrentSkin()) {
+                btnSkin.setSelected(true);
+            }
+
+            btnSkin.setOnAction(_ -> {
+                controller.setCurrentSkin(skin);
+                loadSkinMenu();
+            });
+
+            skinNameBox.getChildren().add(btnSkin);
+        }
+
+        skinBox.getChildren().add(skinNameBox);
+
+        ImageView skinImage = new ImageView(controller.getCurrentSkin().getImage());
+
+        skinBox.getChildren().add(skinImage);
+
+        optionMenu.getChildren().add(skinBox);
+
+
+        Button btnRetour = new Button("Retour");
+
+        btnRetour.setOnAction(_ -> loadOptions());
+
+        optionMenu.getChildren().add(btnRetour);
+        root.getChildren().add(optionMenu);
     }
 
     public void refreshCamera(double x, double y) {
