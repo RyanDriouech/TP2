@@ -3,6 +3,7 @@ package com.example.tp2.GameObjects.Enemies;
 import com.example.tp2.*;
 import com.example.tp2.GameObjects.GameObject;
 import com.example.tp2.GameObjects.Joueur;
+import com.example.tp2.types.Achievements;
 import javafx.geometry.Point2D;
 import javafx.scene.canvas.GraphicsContext;
 import javafx.scene.image.Image;
@@ -87,6 +88,7 @@ public class Requin extends Enemy implements Despawnable {
         super.takeDamage(damage, addedSecondsOfInvul);
         if (this.healthPoints == 0) {
             controller.deleteObject(this);
+            Achievements.SHARK_HUNTER.setObtained(true);
         }
         if (preparing) {
             preparationStartingTime = lifespan;

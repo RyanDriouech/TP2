@@ -6,6 +6,7 @@ import com.example.tp2.GameObjects.Enemies.EnemyFish;
 import com.example.tp2.GameObjects.Enemies.Piranha;
 import com.example.tp2.GameObjects.Enemies.Requin;
 import com.example.tp2.GameObjects.Projectiles.Projectile;
+import com.example.tp2.types.Achievements;
 import com.example.tp2.types.Projectiles;
 import com.example.tp2.types.Plan;
 import com.example.tp2.types.Skins;
@@ -155,7 +156,13 @@ public class GameController {
         if (level == 1) {
             gameOver = false;
             joueur.regenerateMaxHealth();
+            Achievements.NEW_HORIZONS.setObtained(true);
         }
+        if (level == 6) {
+            Achievements.FLEE_MASTER.setObtained(true);
+        }
+        SavingSystemManager.maxLevel = level;
+        saveData();
     }
 
     public void nextLevel() {

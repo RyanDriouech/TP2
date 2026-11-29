@@ -1,13 +1,14 @@
 package com.example.tp2.types;
 
 import com.example.tp2.ResourcesManager;
+import com.example.tp2.SavingSystemManager;
 import javafx.scene.image.Image;
 
 public enum Achievements {
     NEW_HORIZONS,
-    Flee_Master,
-    Shark_Hunter,
-    Submarine_DESTROYER;
+    FLEE_MASTER,
+    SHARK_HUNTER,
+    SUBMARINE_DESTROYER;
 
     public boolean isObtained = false;
 
