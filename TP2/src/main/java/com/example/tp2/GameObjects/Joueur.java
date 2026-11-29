@@ -83,10 +83,10 @@ public class Joueur extends GameObject {
     }
 
     private void mouvement() {
-        boolean haut = Input.isKeyPressed(KeyCode.W);
-        boolean bas = Input.isKeyPressed(KeyCode.S);
-        boolean gauche = Input.isKeyPressed(KeyCode.A);
-        boolean droite = Input.isKeyPressed(KeyCode.D);
+        boolean haut = Input.isKeyPressed(KeyCode.UP);
+        boolean bas = Input.isKeyPressed(KeyCode.DOWN);
+        boolean gauche = Input.isKeyPressed(KeyCode.LEFT);
+        boolean droite = Input.isKeyPressed(KeyCode.RIGHT);
 
         double newAccelerationX, newAccelerationY;
 

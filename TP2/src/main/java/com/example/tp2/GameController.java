@@ -296,13 +296,13 @@ public class GameController {
     }
 
     public void inputController() {
-        if (Input.isKeyPressed(KeyCode.X)) {//D
+        if (Input.isKeyPressed(KeyCode.D)) {
             debugging = !debugging;
         }
         if (Input.isKeyPressed(KeyCode.Q)) {
             currentProjectileType = Projectiles.EtoileDeMer;
         }
-        if (Input.isKeyPressed(KeyCode.G)) {//W
+        if (Input.isKeyPressed(KeyCode.W)) {
             currentProjectileType = Projectiles.TrioHippocampes;
         }
         if (Input.isKeyPressed(KeyCode.E)) {
