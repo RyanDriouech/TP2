@@ -1,10 +1,7 @@
 package com.example.tp2;
 
 import com.example.tp2.GameObjects.*;
-import com.example.tp2.GameObjects.Enemies.Enemy;
-import com.example.tp2.GameObjects.Enemies.EnemyFish;
-import com.example.tp2.GameObjects.Enemies.Piranha;
-import com.example.tp2.GameObjects.Enemies.Requin;
+import com.example.tp2.GameObjects.Enemies.*;
 import com.example.tp2.GameObjects.Projectiles.Projectile;
 import com.example.tp2.types.Achievements;
 import com.example.tp2.types.Projectiles;
@@ -343,6 +340,14 @@ public class GameController {
             var numPiranhas = rng.nextInt(0, 3);
             for (int i = 0; i < numPiranhas; i++) {
                 var enemy = new Piranha(currentLevel, this);
+                addObject(enemy);
+            }
+        }
+
+        if (currentLevel > 5) {
+            var numPufferfishes = rng.nextInt(0, 3);
+            for (int i = 0; i < numPufferfishes; i++) {
+                var enemy = new Pufferfish(currentLevel, this);
                 addObject(enemy);
             }
         }
