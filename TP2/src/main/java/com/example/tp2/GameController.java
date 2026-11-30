@@ -149,7 +149,7 @@ public class GameController {
             addObject(baril);
         }
 
-        if (level == 1) {
+        if (level == 2) {
             gameOver = false;
             joueur.regenerateMaxHealth();
             Achievements.NEW_HORIZONS.setObtained(true);
@@ -180,7 +180,7 @@ public class GameController {
         time += deltaTime;
 
         currentlyPressedKeys.removeIf(keyCode -> !Input.getTouches().contains(keyCode));
-        
+
         for (GameObject object : OBJECTS) {
             object.updatePhysics(deltaTime);
             checkCollisions(object);

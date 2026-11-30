@@ -3,10 +3,10 @@ package com.example.tp2.types;
 import javafx.scene.input.KeyCode;
 
 public enum Keybinds {
-    MOVING_RIGHT(KeyCode.D),
-    MOVING_LEFT(KeyCode.A),
-    MOVING_UP(KeyCode.W),
-    MOVING_DOWN(KeyCode.S),
+    MOVING_RIGHT(KeyCode.RIGHT),
+    MOVING_LEFT(KeyCode.LEFT),
+    MOVING_UP(KeyCode.UP),
+    MOVING_DOWN(KeyCode.DOWN),
     FIRING_PROJECTILE(KeyCode.SPACE);
 
     private KeyCode code;
