@@ -59,7 +59,6 @@ public class GameController {
         this.joueur = new Joueur();
         this.baril = new Baril(time);
         updateSpawnCooldown();
-        addObject(joueur);
     }
 
     public int getNbFish() {
@@ -137,17 +136,14 @@ public class GameController {
         time = 0;
         baril.init(time);
         lastEnemySpawn = 0;
-        OBJECTS.removeAll(ENEMIES);
+        OBJECTS.clear();
         ENEMIES.clear();
-        deleteObject(seaMine);
         currentLevel = level;
 
-        if (testMode) {
-            deleteObject(baril);
-        } else {
-            if (!OBJECTS.contains(baril)) {
-                addObject(baril);
-            }
+        addObject(joueur);
+
+        if (!testMode && !OBJECTS.contains(baril)) {
+            addObject(baril);
         }
 
         if (level == 1) {
@@ -158,8 +154,11 @@ public class GameController {
         if (level == 6) {
             Achievements.FLEE_MASTER.setObtained(true);
         }
-        SavingSystemManager.maxLevel = level;
-        saveData();
+
+        if (SavingSystemManager.maxLevel < level) {
+            SavingSystemManager.maxLevel = level;
+            saveData();
+        }
     }
 
     public void nextLevel() {
@@ -179,6 +178,7 @@ public class GameController {
         for (GameObject object : OBJECTS) {
             object.updatePhysics(deltaTime);
             checkCollisions(object);
+
             if (object instanceof Despawnable despawnable) {
                 despawnable.checkForDespawn();
             }
@@ -428,6 +428,7 @@ public class GameController {
         SavingSystemManager.SaveData saveData = SavingSystemManager.loadData();
         if (saveData != null) {
             setCurrentSkin(saveData.skin);
+            SavingSystemManager.maxLevel = saveData.maxLevel;
         }
     }
 
