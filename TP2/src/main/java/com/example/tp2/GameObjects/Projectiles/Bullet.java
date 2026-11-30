@@ -43,8 +43,7 @@ public class Bullet extends Projectile {
     public void checkForDespawn() {
         if (
             getEndPosition().getY() > MainJavaFX.SCREEN_HEIGHT ||
-            getEndPosition().getX() < camera.getX() ||
-            getEndPosition().getY() < camera.getY()
+            getEndPosition().getX() < camera.getX()
         ) {
             controller.deleteObject(this);
         }

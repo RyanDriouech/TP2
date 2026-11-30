@@ -17,6 +17,7 @@ import java.util.LinkedList;
 import java.util.Random;
 
 public class UBoat extends Enemy {
+    public static final int APPEARANCE_LEVEL = 10;
     private int currentPhase = 1;
 
     private double currentTime = 0;
@@ -235,16 +236,14 @@ public class UBoat extends Enemy {
 
     private void prepTorpedoes() {
         if (currentPhase == 2) {
-            var replacementAttack = rng.nextInt(Attacks.values().length);
-            if (replacementAttack == Attacks.TORPEDO.ordinal()) {
-                replacementAttack++;
-            }
+            var replacementAttack = rng.nextInt(Attacks.values().length - 1) + 1;
+
 
             currentAttacks.add(Attacks.values()[replacementAttack]);
-
             return;
         }
 
+        currentAttacks.add(Attacks.TORPEDO);
         for (int i = 0; i < Attacks.TORPEDO.totalShots; i++) {
             var firingYHeight = rng.nextDouble(UPPER_FIRING_LIMIT, LOWER_FIRING_LIMIT);
             queueDestination(phase1DefXPos, firingYHeight, Attacks.TORPEDO.defCooldown);

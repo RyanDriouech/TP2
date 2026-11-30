@@ -33,6 +33,7 @@ public class GameController {
     private Joueur joueur;
     private Baril baril;
     private SeaMine seaMine;
+    private UBoat uBoat;
     private Requin requin;
     private double lastEnemySpawn = 0;
     private double enemyCooldown;
@@ -221,7 +222,7 @@ public class GameController {
             bossSpawned = true;
         }
 
-        if (time > START_LEVEL_TIME_PERIOD && time > lastEnemySpawn + enemyCooldown && !testMode) {
+        if (time > START_LEVEL_TIME_PERIOD && time > lastEnemySpawn + enemyCooldown && !testMode && !bossSpawned) {
             spawnEnemies();
             lastEnemySpawn = time;
         }
@@ -272,7 +273,7 @@ public class GameController {
         for (GameObject otherObject : OBJECTS) {
             if (
                     object.getClass().equals(otherObject.getClass()) ||
-                            object.getClass().getSuperclass().equals(otherObject.getClass().getSuperclass())
+                    object.getClass().getSuperclass().equals(otherObject.getClass().getSuperclass())
             ) {
                 continue;
             }
@@ -366,6 +367,24 @@ public class GameController {
         if (!OBJECTS.contains(requin) && currentLevel % Requin.LEVEL_APPEARANCE == 0) {
             requin = new Requin(this);
             addObject(requin);
+        }
+
+        if (
+            camera.getX() >= levelWidth - SCREEN_WIDTH - 10 &&
+            currentLevel % UBoat.APPEARANCE_LEVEL == 0 &&
+            currentLevel >= 10 &&
+            !OBJECTS.contains(uBoat)
+        ) {
+            uBoat = new UBoat(camera);
+            bossSpawned = true;
+            OBJECTS.clear();
+            TEMP_OBJ.clear();
+            ENEMIES.clear();
+            TRASH_LIST.clear();
+            addObject(joueur);
+            addObject(uBoat);
+            limitLineX = SCREEN_WIDTH / 2;
+            enableCameraLock();
         }
     }
 

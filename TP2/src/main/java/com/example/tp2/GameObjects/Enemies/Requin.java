@@ -73,7 +73,7 @@ public class Requin extends Enemy implements Despawnable {
         } else if (lifespan - preparationStartingTime > PREP_TIME-LOCKING_TIME) {
             locking = true;
         }
-        System.out.println(lifespan);
+        //System.out.println(lifespan);
         super.updatePhysics(deltaTime);
     }
 
