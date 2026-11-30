@@ -18,7 +18,7 @@ public class Piranha extends EnemyFish {
         super(levelNumber, controller.getCamera().getX(), controller);
         this.image = new Image("piranha.png", 120, 104, true, true);
         this.taille = new Point2D(image.getWidth(), image.getHeight());
-        this.maxHealth = 2;
+        this.healthPoints = 2;
     }
 
     @Override

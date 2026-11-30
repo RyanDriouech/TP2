@@ -3,6 +3,7 @@ package com.example.tp2.GameObjects.Projectiles;
 import com.example.tp2.*;
 import com.example.tp2.GameObjects.*;
 import com.example.tp2.GameObjects.Enemies.EnemyFish;
+import com.example.tp2.GameObjects.Enemies.Pufferfish;
 import com.example.tp2.GameObjects.Enemies.Requin;
 import com.example.tp2.GameObjects.Enemies.UBoat;
 import javafx.geometry.Point2D;
@@ -12,7 +13,7 @@ import static com.example.tp2.MainJavaFX.SCREEN_WIDTH;
 public class Projectile extends GameObject implements Collidable, Despawnable {
     protected GameObject whatFiredIt;
     protected double damage = 1;
-    protected double secondsOfInvul = 0;
+    protected double secondsOfInvul = 0.1;
 
     public Projectile(Point2D spawnPosition, GameController controller, String URL, GameObject whatFiredIt) {
         this.image = ResourcesManager.getImageFromPackage("/projectiles/" + URL);
@@ -40,6 +41,10 @@ public class Projectile extends GameObject implements Collidable, Despawnable {
     }
 
     protected void damageEnemyFish(EnemyFish enemyFish) {
+        if (enemyFish instanceof Pufferfish pufferfish) {
+            pufferfish.takeDamage(this.damage, this.secondsOfInvul);
+            return;
+        }
         controller.deleteObject(enemyFish);
     }
 

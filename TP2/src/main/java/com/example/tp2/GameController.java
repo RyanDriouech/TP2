@@ -344,7 +344,7 @@ public class GameController {
             }
         }
 
-        if (currentLevel > 5) {
+        if (currentLevel > 10) {
             var numPufferfishes = rng.nextInt(0, 3);
             for (int i = 0; i < numPufferfishes; i++) {
                 var enemy = new Pufferfish(currentLevel, this);
