@@ -37,7 +37,6 @@ public class Piranha extends EnemyFish {
             angle = -Math.atan2(controller.getJoueur().getCenterPosition().getY()-getCenterPosition().getY(), controller.getJoueur().getCenterPosition().getX()-getCenterPosition().getX());
             velocite = new Point2D(NEW_VELOCITE*Math.cos(angle), -NEW_VELOCITE*Math.sin(angle));
             acceleration = new Point2D(0, 0);
-            System.out.println(velocite);
         }
         if (
                 position.getX() > camera.getX() + MainJavaFX.SCREEN_WIDTH ||

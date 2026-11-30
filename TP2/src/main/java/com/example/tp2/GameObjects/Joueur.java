@@ -55,7 +55,6 @@ public class Joueur extends DamageableObject {
 
     @Override
     public void updatePhysics(double deltaTemps) {
-        //System.out.println(lifespan+", "+firedTime+", "+inCooldown);
         if (!isAnchored) {
             mouvement();
             super.updatePhysics(deltaTemps);

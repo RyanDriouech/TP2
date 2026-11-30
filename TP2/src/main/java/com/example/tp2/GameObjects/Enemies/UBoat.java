@@ -178,7 +178,6 @@ public class UBoat extends Enemy {
             case MG -> currentAttacks.add(Attacks.MG);
         }
 
-        System.out.println(currentAttacks);
         timeSinceLastFired = currentTime;
     }
 
@@ -291,8 +290,6 @@ public class UBoat extends Enemy {
 
                 case MG -> controller.addObject(new Bullet(MG_POS.add(position), controller, this));
             }
-
-            System.out.println(atk.shotsTaken + "/" + atk.totalShots);
 
             if (atk.totalShots <= atk.shotsTaken) {
                 atk.resetShots();

@@ -21,7 +21,6 @@ public class Pufferfish extends EnemyFish {
     @Override
     public void takeDamage(double damage, double addedSecondsOfInvul) {
         super.takeDamage(damage, addedSecondsOfInvul);
-        System.out.println(healthPoints);
         if (this.healthPoints == 0) {
             if (hasBeenTouched) {
                 controller.deleteObject(this);
