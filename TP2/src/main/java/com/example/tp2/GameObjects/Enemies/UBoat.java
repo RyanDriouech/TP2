@@ -90,7 +90,7 @@ public class UBoat extends Enemy {
 
     public UBoat(Camera camera) {
         var cameraPositionX = camera.getX();
-        this.maxHealth = 100;
+        this.maxHealth = 75;
         regenerateMaxHealth();
         this.image = new Image("uboat.png");
         this.taille = new Point2D(image.getWidth(), image.getHeight());
@@ -301,7 +301,7 @@ public class UBoat extends Enemy {
     @Override
     public void takeDamage(double damage, double addedSecondsOfInvul) {
         super.takeDamage(damage, addedSecondsOfInvul);
-        if (this.healthPoints == 25) {
+        if (this.healthPoints == 30) {
             nextPhase();
         }
 

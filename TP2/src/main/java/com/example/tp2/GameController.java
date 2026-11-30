@@ -378,11 +378,7 @@ public class GameController {
                 case O -> currentProjectileType = Projectiles.ShockwaveTorpedo;
                 case Z -> currentProjectileType = Projectiles.Anchor;
                 case R -> joueur.regenerateMaxHealth();
-                case T -> {
-                    if (!isCameraLocked()) {
-                        nextLevel();
-                    }
-                }
+                case T -> nextLevel();
                 case Y -> {
                     if (!isCameraLocked()) {
                         camera.adjustPositionX(6000 - camera.getX());
