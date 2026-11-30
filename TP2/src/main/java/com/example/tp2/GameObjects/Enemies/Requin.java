@@ -73,7 +73,6 @@ public class Requin extends Enemy implements Despawnable {
         } else if (lifespan - preparationStartingTime > PREP_TIME-LOCKING_TIME) {
             locking = true;
         }
-        //System.out.println(lifespan);
         super.updatePhysics(deltaTime);
     }
 
@@ -109,7 +108,6 @@ public class Requin extends Enemy implements Despawnable {
 
     @Override
     public void draw(GraphicsContext context) {
-        //System.out.println(angle);
         UtilitairesDessins.drawRotatedImage(context, image, position.getX(), position.getY(), angle);
 
         if (locking) {

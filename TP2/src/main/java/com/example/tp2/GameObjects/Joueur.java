@@ -131,11 +131,6 @@ public class Joueur extends DamageableObject {
                         camera.getY() + SCREEN_HEIGHT - taille.getY()
                 )
         );
-        //System.out.println(dx);
-        //position = new Point2D(
-        //        Math.clamp(this.position.getX(), 0, xLimit),
-        //        Math.clamp(this.position.getY(), 0, SCREEN_HEIGHT - this.taille.getY())
-        //);
     }
 
     private void tirerBalle() {

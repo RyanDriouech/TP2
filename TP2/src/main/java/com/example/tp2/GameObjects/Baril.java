@@ -45,7 +45,6 @@ public class Baril extends GameObject implements Collidable {
     @Override
     protected double updateYPos(double deltaTime) {
         currentTime += deltaTime;
-        //System.out.println(currentTime);
         return ((MainJavaFX.getLevelHeight() - taille.getY()) / 2) * Math.sin(2 * Math.PI * currentTime / periode) + ((MainJavaFX.getLevelHeight() - taille.getY()) / 2);
     }
 

@@ -1,9 +1,5 @@
 package com.example.tp2;
 
-
-import com.example.tp2.GameObjects.Enemies.Requin;
-import com.example.tp2.GameObjects.Enemies.Test;
-import com.example.tp2.GameObjects.Enemies.UBoat;
 import com.example.tp2.types.*;
 import javafx.animation.AnimationTimer;
 import javafx.application.Application;
@@ -62,7 +58,7 @@ public class MainJavaFX extends Application {
             public void handle(long now) {
                 double deltaTemps = (now - lastTime) * 1e-9;
 
-                if ((currentPlan == Plan.GAMEPLAY || currentPlan == Plan.TEST) && !paused) {
+                if (currentPlan == Plan.GAMEPLAY && !paused) {
                     actionContext.clearRect(0, 0, levelWidth, levelHeight);
                     loadGUI();
                     controller.nextTick(deltaTemps, actionContext);
@@ -99,7 +95,7 @@ public class MainJavaFX extends Application {
                     paused = false;
                 }
                 case P -> {
-                    if (currentPlan == Plan.GAMEPLAY || currentPlan == Plan.TEST) {
+                    if (currentPlan == Plan.GAMEPLAY) {
                         paused = !paused;
                         GUIContext.setFill(Color.color(0, 0, 0, 0.5));
                         GUIContext.fillRect(0, 0, SCREEN_WIDTH, SCREEN_HEIGHT);
@@ -108,7 +104,7 @@ public class MainJavaFX extends Application {
                 }
                 default -> {
                     Input.setKeyPressed(e.getCode(), true);
-                    if (currentPlan == Plan.GAMEPLAY || currentPlan == Plan.TEST) {
+                    if (currentPlan == Plan.GAMEPLAY) {
                         controller.inputController();
                     }
                 }
@@ -336,13 +332,7 @@ public class MainJavaFX extends Application {
             case GAMEPLAY -> {
                 levelWidth = SCREEN_WIDTH * 8;
                 loadGameplay();
-                controller.disableTestMode();
                 controller.disableCameraLock();
-                controller.reset(1);
-            }
-            case TEST -> {
-                loadTestField(3);
-                controller.enableTestMode(selectedPlan.getTestBoss());
                 controller.reset(1);
             }
             case OPTIONS -> {
@@ -375,31 +365,18 @@ public class MainJavaFX extends Application {
         buttons.setAlignment(Pos.CENTER);
 
         Button btnJouer = new Button("Jouer !");
-
-        VBox testBox = new VBox();
-
-        Button btnUBoatTest = new Button("Test UBoat Fight");
-        Button btnSharkTest = new Button("Test Shark Fight");
-        Button btnTest = new Button("Testing Stage");
-
-        btnTest.setOnAction(_ -> {loadNewScreen(Plan.TEST.set(new Test(controller.getCamera().getX())));});
-        btnSharkTest.setOnAction(_ -> {loadNewScreen(Plan.TEST.set(new Requin(controller)));});
-        btnUBoatTest.setOnAction(_ -> {loadNewScreen(Plan.TEST.set(new UBoat(controller.getCamera())));});
-
-        testBox.getChildren().addAll(btnUBoatTest, btnSharkTest, btnTest);
+        btnJouer.setOnAction(_ -> loadNewScreen(Plan.GAMEPLAY));
 
         Button btnOptions = new Button("Options");
+        btnOptions.setOnAction(_ -> loadNewScreen(Plan.OPTIONS));
 
         Button btnStats = new Button("Stats");
+        btnStats.setOnAction(_ -> loadNewScreen(Plan.STATS));
 
         Button btnInfos = new Button("Infos");
-
-        btnJouer.setOnAction(_ -> loadNewScreen(Plan.GAMEPLAY));
-        btnOptions.setOnAction(_ -> loadNewScreen(Plan.OPTIONS));
-        btnStats.setOnAction(_ -> loadNewScreen(Plan.STATS));
         btnInfos.setOnAction(_ -> loadNewScreen(Plan.INFOS));
 
-        buttons.getChildren().addAll(btnJouer, testBox, btnOptions, btnStats, btnInfos);
+        buttons.getChildren().addAll(btnJouer, btnOptions, btnStats, btnInfos);
 
         accueil.getChildren().addAll(logo, buttons);
         hBox.getChildren().add(accueil);
@@ -420,7 +397,7 @@ public class MainJavaFX extends Application {
         root.getChildren().add(camera);
         root.getChildren().add(GUICanvas);
 
-        //eau
+        //Eau
         bgContext.setFill(Color.hsb(random.nextInt(190, 270), 0.84, 1));
         bgContext.fillRect(0, 0, levelWidth, levelHeight);
 
@@ -432,12 +409,6 @@ public class MainJavaFX extends Application {
         }
 
         loadGUI();
-    }
-
-    public void loadTestField(int levelWidthFactor) {
-        levelWidth = SCREEN_WIDTH * levelWidthFactor;
-
-        loadGameplay();
     }
 
     public void loadGUI() {
@@ -568,8 +539,6 @@ public class MainJavaFX extends Application {
         GUIContext.fillText("NB Poissons: " + controller.getNbFish(), 20, 80);
         GUIContext.fillText("NB Projectiles:  " + controller.getNbProjectiles(), 20, 100);
         GUIContext.fillText("Position Gontrand: " + (controller.getJoueur().getPosition().getX() * 100 / levelWidth) + "%", 20, 120);
-        //GUIContext.fillText("Baril: "+controller.getBaril().estOuvert(), 20, 140);
-        GUIContext.fillText("Test mode activated : " + controller.isTestMode(), 20, 160);
     }
 
     public static double getLevelWidth() {

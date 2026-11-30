@@ -2,7 +2,6 @@ package com.example.tp2;
 
 import java.util.Arrays;
 
-//SUBJECT TO CHANGE BY OLIVER
 public class Hitbox {
     private double[] xPoints;
     private double[] yPoints;
@@ -106,7 +105,6 @@ public class Hitbox {
         }
         xCenter /= xPoints.length;
         yCenter /= yPoints.length;
-        //System.out.println("x = "+xCenter+",y = "+yCenter);
     }
 
     private void findEquation() {
@@ -119,7 +117,6 @@ public class Hitbox {
             if (x1 > x2) {x2 = xPoints[i]; x1 = xPoints[i2]; y2 = yPoints[i]; y1 = yPoints[i2];}
             double m = (y2-y1)/(x2-x1);
             double b = Double.isFinite(m) ? y1 - m*x1 : x1;//if there is no equation for y, we change to x = b
-            //System.out.println("m = "+m+", b = "+b);
             pentes[i] = m; ordonneeOrigine[i] = b;
         }
     }
@@ -209,7 +206,6 @@ public class Hitbox {
                             contains = false;
                         }
                     }
-                    //case 0 -> ;
                 }
             } else if (Math.signum(m) == 1) {
                 switch (greater(yCenter, m*xCenter+b)) {
@@ -223,7 +219,6 @@ public class Hitbox {
                             contains = false;
                         }
                     }
-                    //case 0 -> ;
                 }
             }
         }

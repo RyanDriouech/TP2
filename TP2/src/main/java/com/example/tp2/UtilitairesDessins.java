@@ -128,16 +128,12 @@ public class UtilitairesDessins {
      * @return The new coordinate for the rotated object
      */
     public static Point2D rotateShape(double xPos, double yPos, double angle) {
-        //System.out.println("x : "+x+",y :"+y);
         double distance = Math.hypot(xPos, yPos);
         double angle1 = Math.toDegrees(Math.atan2(yPos, xPos));
-        //System.out.println(angle1);
         double angle2 = Math.toRadians(angle1-angle);
-        //System.out.println(Math.toDegrees(angle2));
 
         double x2 = distance * Math.cos(angle2);
         double y2 = distance * Math.sin(angle2);
-        //System.out.println("x : "+x2+",y :"+y2);
         return new Point2D(x2, y2);
     }
 }

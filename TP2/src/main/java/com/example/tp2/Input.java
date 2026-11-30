@@ -22,7 +22,6 @@ public class Input {
             touches.add(code);
         else
             touches.remove(code);
-        //System.out.println(touches);
     }
 
     public static Set<KeyCode> getTouches() {

@@ -28,7 +28,6 @@ public class Hamecon extends Projectile {
     @Override
     protected double updateXPos(double deltaTime) {
         if (!isHooking) {
-            //System.out.println("x = " + positionInitial.distance(centerOfRotation) * Math.cos(2 * lifespan + (3 * Math.PI / 2)));
             return positionInitial.distance(centerOfRotation) * Math.cos(Math.toRadians(angle)) + positionInitial.getX();
         } else {
             return positionInitial.getX() * (1 - lifespan) + centerOfRotation.getX();
@@ -38,10 +37,8 @@ public class Hamecon extends Projectile {
     @Override
     protected double updateYPos(double deltaTime) {
         if (!isHooking) {
-            //System.out.println(positionInitial.distance(centerOfRotation) * -Math.sin(2 * lifespan + (3 * Math.PI / 2)));
             return positionInitial.distance(centerOfRotation) * -Math.sin(Math.toRadians(angle));
         } else {
-            //System.out.println(positionInitial.getY() * (1 - lifespan) + centerOfRotation.getY());
             return positionInitial.getY() * (1 - lifespan) + centerOfRotation.getY();
         }
     }
@@ -49,7 +46,6 @@ public class Hamecon extends Projectile {
     @Override
     protected void updateAngle(double deltaTime) {
         lifespan += deltaTime;
-        //System.out.println("time = "+lifespan);
         if (!isHooking) {
             angle = Math.toDegrees(2 * lifespan + (3 * Math.PI / 2));
         }

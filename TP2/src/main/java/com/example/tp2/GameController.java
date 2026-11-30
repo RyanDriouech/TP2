@@ -27,7 +27,6 @@ public class GameController {
     private final ArrayList<GameObject> TRASH_LIST = new ArrayList<>();
     private final ArrayList<Enemy> ENEMIES = new ArrayList<>();
     private final Set<KeyCode> currentlyPressedKeys = new HashSet<>();
-    private Enemy testBoss;
     private MainJavaFX vue;
     private Camera camera;
     private Joueur joueur;
@@ -49,7 +48,6 @@ public class GameController {
     private boolean showingForces = false;
     private boolean showingPlayerForces = false;
     private boolean gameOver = false;
-    private boolean testMode = false;
     private boolean bossSpawned = false;
     private boolean cameraLocked = false;
 
@@ -93,10 +91,6 @@ public class GameController {
         return joueur;
     }
 
-    public Baril getBaril() {
-        return baril;
-    }
-
     public Projectiles getCurrentProjectileType() {
         return currentProjectileType;
     }
@@ -107,10 +101,6 @@ public class GameController {
 
     public Skins getCurrentSkin() {
         return currentSkin;
-    }
-
-    public boolean isTestMode() {
-        return testMode;
     }
 
     public void addObject(GameObject object) {
@@ -145,10 +135,7 @@ public class GameController {
         currentLevel = level;
 
         addObject(joueur);
-
-        if (!testMode && !OBJECTS.contains(baril)) {
-            addObject(baril);
-        }
+        addObject(baril);
 
         if (level == 2) {
             gameOver = false;
@@ -168,8 +155,6 @@ public class GameController {
     public void nextLevel() {
         reset(currentLevel + 1);
         updateSpawnCooldown();
-        //System.out.println("x : " + this.baril.getPosition().getX() + ", y : " + this.baril.getPosition().getY());
-        //vue.loadNewScreen(Plan.GAMEPLAY);
         vue.loadGameplay();
     }
 
@@ -196,7 +181,6 @@ public class GameController {
                 object.draw(graphicsContext);
             }
         }
-        //System.out.println(OBJECTS.contains(this.baril));
 
         if (joueur.crossFinishLine()) {
             nextLevel();
@@ -214,15 +198,7 @@ public class GameController {
             }
         }
 
-        if (testMode && !bossSpawned) {
-            addObject(testBoss);
-            testBoss.regenerateMaxHealth();
-            limitLineX = SCREEN_WIDTH * 1 / 2;
-            cameraLocked = true;
-            bossSpawned = true;
-        }
-
-        if (time > START_LEVEL_TIME_PERIOD && time > lastEnemySpawn + enemyCooldown && !testMode && !bossSpawned) {
+        if (time > START_LEVEL_TIME_PERIOD && time > lastEnemySpawn + enemyCooldown && !bossSpawned) {
             spawnEnemies();
             lastEnemySpawn = time;
         }
@@ -255,18 +231,9 @@ public class GameController {
             }
         }
 
-        if (time < START_LEVEL_TIME_PERIOD && !testMode) {
+        if (time < START_LEVEL_TIME_PERIOD) {
             vue.loadLevel(currentLevel);
         }
-    }
-
-    public void enableTestMode(Enemy boss) {
-        testBoss = boss;
-        testMode = true;
-    }
-
-    public void disableTestMode() {
-        testMode = false;
     }
 
     public void checkCollisions(GameObject object) {

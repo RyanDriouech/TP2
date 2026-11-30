@@ -32,8 +32,6 @@ public class Test extends Enemy {
 
     @Override
     protected void updateAngle(double deltaTime) {
-        //lifespan += deltaTime;
-
         angleVelocity += angleAcceleration*deltaTime;
         angle += angleVelocity*deltaTime;
     }

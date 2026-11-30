@@ -67,9 +67,7 @@ public class ShockwaveTorpedo extends Torpedo {
                 case 3 -> acceleration = new Point2D(acceleration.getX() + 800, 0);
                 case 4 -> acceleration = new Point2D(acceleration.getX() + 1200, 0);
                 case 5 -> acceleration = new Point2D(acceleration.getX() + 10000, 0);
-                //default -> throw new AttributeNotFoundException("ShockwaveTorpedo index acceleration spike time not found");
             }
-            //System.out.println(acceleration);
             index_acc_spike++;
         }
     }

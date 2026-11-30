@@ -37,7 +37,6 @@ public class Anchor extends Projectile {
                     getCenterPosition().getY() - controller.getJoueur().getTaille().getY() / 2
             )
         );
-        //System.out.println(controller.getJoueur().getPosition()+" "+getCenterPosition());
         super.updateVelocity(deltaTemps);
     }
 
