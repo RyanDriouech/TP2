@@ -12,7 +12,9 @@ import javafx.scene.canvas.GraphicsContext;
 import javafx.scene.input.KeyCode;
 
 import java.util.ArrayList;
+import java.util.HashSet;
 import java.util.Random;
+import java.util.Set;
 
 import static com.example.tp2.MainJavaFX.*;
 
@@ -24,6 +26,7 @@ public class GameController {
     private final ArrayList<GameObject> TEMP_OBJ = new ArrayList<>();
     private final ArrayList<GameObject> TRASH_LIST = new ArrayList<>();
     private final ArrayList<Enemy> ENEMIES = new ArrayList<>();
+    private final Set<KeyCode> currentlyPressedKeys = new HashSet<>();
     private Enemy testBoss;
     private MainJavaFX vue;
     private Camera camera;
@@ -175,6 +178,9 @@ public class GameController {
 
     public void nextTick(double deltaTime, GraphicsContext graphicsContext) {
         time += deltaTime;
+
+        currentlyPressedKeys.removeIf(keyCode -> !Input.getTouches().contains(keyCode));
+        
         for (GameObject object : OBJECTS) {
             object.updatePhysics(deltaTime);
             checkCollisions(object);
@@ -371,50 +377,42 @@ public class GameController {
     }
 
     public void inputController() {
-        if (Input.isKeyPressed(KeyCode.X)) {//D
-            debugging = !debugging;
-        }
-        if (Input.isKeyPressed(KeyCode.Q)) {
-            currentProjectileType = Projectiles.EtoileDeMer;
-        }
-        if (Input.isKeyPressed(KeyCode.G)) {//W
-            currentProjectileType = Projectiles.TrioHippocampes;
-        }
-        if (Input.isKeyPressed(KeyCode.E)) {
-            currentProjectileType = Projectiles.BoiteSardines;
-        }
-        if (Input.isKeyPressed(KeyCode.EQUALS)) {
-            currentProjectileType = Projectiles.Hamecon;
-        }
-        if (Input.isKeyPressed(KeyCode.O)) {
-            currentProjectileType = Projectiles.ShockwaveTorpedo;
-        }
-        if (Input.isKeyPressed(KeyCode.Z)) {
-            currentProjectileType = Projectiles.Anchor;
-        }
-        if (Input.isKeyPressed(KeyCode.R)) {
-            joueur.regenerateMaxHealth();
-        }
-        if (Input.isKeyPressed(KeyCode.T) && !isCameraLocked()) {
-            nextLevel();
-        }
-        if (Input.isKeyPressed(KeyCode.Y) && !isCameraLocked()) {
-            camera.adjustPositionX(6000 - camera.getX());
-            joueur.setPosition(new Point2D(6000, 250));
-        }
-        if (Input.isKeyPressed(KeyCode.BACK_SPACE)) {
-            joueur.takeDamage(25, 0);
-            System.out.println(joueur.getPercentageHealth());
-        }
-        if (Input.isKeyPressed(KeyCode.F)) {
-            if (!showingForces) {
-                showingForces = true;
-            } else {
-                if (showingPlayerForces) {
-                    showingPlayerForces = false;
-                    showingForces = false;
-                } else {
-                    showingPlayerForces = true;
+        for (KeyCode keyPressed : Input.getTouches()) {
+            if (currentlyPressedKeys.contains(keyPressed)) {
+                continue;
+            }
+            currentlyPressedKeys.add(keyPressed);
+
+            switch (keyPressed) {
+                case D -> debugging = !debugging;
+                case Q -> currentProjectileType = Projectiles.EtoileDeMer;
+                case W -> currentProjectileType = Projectiles.TrioHippocampes;
+                case E -> currentProjectileType = Projectiles.BoiteSardines;
+                case EQUALS -> currentProjectileType = Projectiles.Hamecon;
+                case O -> currentProjectileType = Projectiles.ShockwaveTorpedo;
+                case Z -> currentProjectileType = Projectiles.Anchor;
+                case R -> joueur.regenerateMaxHealth();
+                case T -> {
+                    if (!isCameraLocked()) {
+                        nextLevel();
+                    }
+                }
+                case Y -> {
+                    if (!isCameraLocked()) {
+                        camera.adjustPositionX(6000 - camera.getX());
+                        joueur.setPosition(new Point2D(6000, 250));
+                    }
+                }
+                case BACK_SPACE -> joueur.takeDamage(25, 0);
+                case F -> {
+                    if (!showingForces) {
+                        showingForces = true;
+                    } else if (showingPlayerForces) {
+                        showingPlayerForces = false;
+                        showingForces = false;
+                    } else {
+                        showingPlayerForces = true;
+                    }
                 }
             }
         }
