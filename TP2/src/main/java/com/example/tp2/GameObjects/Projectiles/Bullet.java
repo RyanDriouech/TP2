@@ -41,7 +41,11 @@ public class Bullet extends Projectile {
 
     @Override
     public void checkForDespawn() {
-        if (getEndPosition().getY() > MainJavaFX.SCREEN_HEIGHT + 10 || getEndPosition().getX() < camera.getX() + 10) {
+        if (
+            getEndPosition().getY() > MainJavaFX.SCREEN_HEIGHT ||
+            getEndPosition().getX() < camera.getX() ||
+            getEndPosition().getY() < camera.getY()
+        ) {
             controller.deleteObject(this);
         }
     }

@@ -81,6 +81,10 @@ public class UBoat extends Enemy {
         private void resetShots() {
             this.shotsTaken = 0;
         }
+
+        private void updateTotalShots(int numShots) {
+            totalShots = numShots;
+        }
     }
 
     public UBoat(Camera camera) {
@@ -230,14 +234,22 @@ public class UBoat extends Enemy {
     }
 
     private void prepTorpedoes() {
-        currentAttacks.add(Attacks.TORPEDO);
         if (currentPhase == 2) {
+            var replacementAttack = rng.nextInt(Attacks.values().length);
+            if (replacementAttack == Attacks.TORPEDO.ordinal()) {
+                replacementAttack++;
+            }
+
+            currentAttacks.add(Attacks.values()[replacementAttack]);
+
             return;
         }
+
         for (int i = 0; i < Attacks.TORPEDO.totalShots; i++) {
             var firingYHeight = rng.nextDouble(UPPER_FIRING_LIMIT, LOWER_FIRING_LIMIT);
             queueDestination(phase1DefXPos, firingYHeight, Attacks.TORPEDO.defCooldown);
         }
+
         speed = 5;
         startMovement();
     }
@@ -255,17 +267,8 @@ public class UBoat extends Enemy {
             atk.fired();
             switch (atk) {
                 case TORPEDO -> {
-                    Point2D spawnPoint;
-                    if (currentPhase == 1) {
-                        spawnPoint = rng.nextInt(2) == 0 ? UPPER_TORP_TUBE_POS : LOWER_TORP_TUBE_POS;
-                        spawnPoint = spawnPoint.add(position);
-                    } else {
-                        spawnPoint = new Point2D(
-                                camera.getX() + MainJavaFX.SCREEN_WIDTH - 10,
-                                rng.nextDouble(0, MainJavaFX.SCREEN_HEIGHT / 2)
-                        );
-                    }
-
+                    var spawnPoint = rng.nextInt(2) == 0 ? UPPER_TORP_TUBE_POS : LOWER_TORP_TUBE_POS;
+                    spawnPoint = spawnPoint.add(position);
                     Projectiles torpedoType = rng.nextInt(2) == 0 ? Projectiles.FragTorpedo : Projectiles.MagneticTorpedo;
                     controller.spawnProjectile(spawnPoint, torpedoType, this);
                 }
@@ -319,11 +322,15 @@ public class UBoat extends Enemy {
             maxAttacks = 1;
             battleStart = true;
             controller.setLimitLineX(MainJavaFX.SCREEN_WIDTH - controller.getJoueur().getTaille().getX() - 10);
+
             var distXBetweenGuns = Math.abs(STERN_GUN_POS.getX() - BOW_GUN_POS.getX());
             var gunToWallSpace = (MainJavaFX.SCREEN_WIDTH - distXBetweenGuns) / 2;
             var newXPos = controller.getCamera().getX() + gunToWallSpace - BOW_GUN_POS.getX();
             queueDestination(newXPos, taille.getY() * 7 / 8, 0);
             startMovement();
+
+            Attacks.FLAK.updateTotalShots(5);
+            Attacks.MG.updateTotalShots(9);
         }
     }
 

@@ -334,10 +334,10 @@ public class MainJavaFX extends Application {
         switch (selectedPlan) {
             case ACCUEIL -> loadMainMenu();
             case GAMEPLAY -> {
+                levelWidth = SCREEN_WIDTH * 8;
                 loadGameplay();
                 controller.disableTestMode();
                 controller.disableCameraLock();
-                levelWidth = SCREEN_WIDTH * 8;
                 controller.reset(1);
             }
             case TEST -> {

@@ -9,7 +9,17 @@ import java.util.Random;
 
 public enum Projectiles {
 
-    EtoileDeMer, TrioHippocampes, BoiteSardines, Hamecon, Anchor, ShockwaveTorpedo, MagneticTorpedo, FragTorpedo, SeaMine, Bullet;
+    EtoileDeMer,
+    TrioHippocampes,
+    BoiteSardines,
+    Hamecon,
+    Anchor,
+    ShockwaveTorpedo,
+
+    MagneticTorpedo,
+    FragTorpedo,
+    SeaMine,
+    Bullet;
 
     public String getImagePath() {
         String imagePath = "/projectiles";
@@ -71,18 +81,16 @@ public enum Projectiles {
     }
 
     public static Projectiles getNewRandomProjectile(Projectiles projectile) {
-        Random random = new Random();
-        Projectiles[] projectiles = Projectiles.values();
-        int index = 0;
-        for (int i = 0; i < projectiles.length; i++) {
-            if (projectiles[i].equals(projectile)) {
-                index = i;
-            }
-        }
-        int newIndex = random.nextInt(projectiles.length - 1);
-        if (newIndex >= index) {
-            newIndex++;
-        }
-        return projectiles[newIndex];
+        Random rng = new Random();
+
+        //MagneticTorpedo est le premier des projectiles que le joueur ne peut pas accéder.
+        int limit = MagneticTorpedo.ordinal();
+        int currentIndex = projectile.ordinal();
+
+        int newIndex = rng.nextInt(limit);
+
+        newIndex = newIndex >= currentIndex ? newIndex + 1 : newIndex;
+
+        return Projectiles.values()[newIndex];
     }
 }

@@ -4,6 +4,7 @@ import com.example.tp2.GameController;
 import com.example.tp2.GameObjects.DamageableObject;
 import com.example.tp2.GameObjects.GameObject;
 import com.example.tp2.GameObjects.Enemies.UBoat;
+import com.example.tp2.MainJavaFX;
 import com.example.tp2.UtilitairesDessins;
 import javafx.geometry.Point2D;
 import javafx.scene.canvas.GraphicsContext;
@@ -38,5 +39,16 @@ public class MagneticTorpedo extends Torpedo {
     @Override
     protected void dealDamage(DamageableObject damageableObject) {
         detonate(controller,2, secondsOfInvul);
+    }
+
+    @Override
+    public void checkForDespawn() {
+        if (
+            getEndPosition().getX() < camera.getX() ||
+            getEndPosition().getY() < camera.getY() ||
+            getEndPosition().getY() > MainJavaFX.SCREEN_HEIGHT
+        ) {
+            controller.deleteObject(this);
+        }
     }
 }
