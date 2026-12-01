@@ -339,7 +339,7 @@ public class GameController {
         }
 
         if (
-            camera.getX() >= levelWidth - SCREEN_WIDTH - 10 &&
+            joueur.getPosition().getX() >= levelWidth - SCREEN_WIDTH / 2 &&
             currentLevel % UBoat.APPEARANCE_LEVEL == 0 &&
             currentLevel >= 10 &&
             !OBJECTS.contains(uBoat)
