@@ -6,7 +6,9 @@ import com.example.tp2.GameObjects.Projectiles.*;
 import com.example.tp2.GameObjects.SeaMine;
 import com.example.tp2.Hitbox;
 import com.example.tp2.MainJavaFX;
+import com.example.tp2.MusicSystemManager;
 import com.example.tp2.types.Achievements;
+import com.example.tp2.types.Music;
 import com.example.tp2.types.Projectiles;
 import javafx.geometry.Point2D;
 import javafx.scene.image.Image;
@@ -310,6 +312,7 @@ public class UBoat extends Enemy {
             controller.deleteObject(this);
             controller.disableCameraLock();
             Achievements.SUBMARINE_DESTROYER.setObtained(true);
+            MusicSystemManager.play(Music.MENUS.musicFilePath);
         }
     }
 

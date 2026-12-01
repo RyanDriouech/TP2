@@ -9,9 +9,9 @@ import static com.example.tp2.MainJavaFX.SCREEN_HEIGHT;
 
 public class Joueur extends DamageableObject {
     private final double CHARGE = -50;
-    private final double COOLDOWN = 2;
     private final double ACCELERATION_RATE = 1000;
 
+    private double cooldown;
     private double velociteAngle;
 
     //booleans
@@ -135,13 +135,14 @@ public class Joueur extends DamageableObject {
     private void tirerBalle() {
         boolean space = Input.isKeyPressed(Keybinds.FIRING_PROJECTILE.getCode());
 
-        if (lifespan - firedTime > COOLDOWN) {
+        if (lifespan - firedTime > cooldown) {
             inCooldown = false;
         }
 
         if (!space || inCooldown) return;
 
         controller.spawnProjectile(getCenterPosition(), controller.getCurrentProjectileType(), this);
+        cooldown = controller.getCurrentProjectileType().getCooldown();
 
         firedTime = lifespan;
         inCooldown = true;

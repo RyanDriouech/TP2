@@ -3,10 +3,7 @@ package com.example.tp2;
 import com.example.tp2.GameObjects.*;
 import com.example.tp2.GameObjects.Enemies.*;
 import com.example.tp2.GameObjects.Projectiles.Projectile;
-import com.example.tp2.types.Achievements;
-import com.example.tp2.types.Projectiles;
-import com.example.tp2.types.Plan;
-import com.example.tp2.types.Skins;
+import com.example.tp2.types.*;
 import javafx.geometry.Point2D;
 import javafx.scene.canvas.GraphicsContext;
 import javafx.scene.input.KeyCode;
@@ -366,6 +363,7 @@ public class GameController {
             addObject(uBoat);
             limitLineX = SCREEN_WIDTH / 2;
             enableCameraLock();
+            MusicSystemManager.play(Music.BOSS.musicFilePath);
         }
     }
 

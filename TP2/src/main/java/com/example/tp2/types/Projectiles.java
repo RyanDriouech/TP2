@@ -26,6 +26,10 @@ public enum Projectiles {
         this.invulTime = invulTime;
     }
 
+    public double getCooldown() {
+        return cooldown;
+    }
+
     public String getImagePath() {
         String imagePath = "/projectiles";
         switch (this) {
