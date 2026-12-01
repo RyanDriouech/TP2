@@ -137,9 +137,11 @@ public class GameController {
         addObject(joueur);
         addObject(baril);
 
-        if (level == 2) {
+        if (level == 1) {
             gameOver = false;
             joueur.regenerateMaxHealth();
+        }
+        if (level == 2) {
             Achievements.NEW_HORIZONS.setObtained(true);
         }
         if (level == 6) {
