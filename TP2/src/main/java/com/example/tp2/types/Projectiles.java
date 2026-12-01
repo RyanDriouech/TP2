@@ -84,7 +84,7 @@ public enum Projectiles {
         Random rng = new Random();
 
         //MagneticTorpedo est le premier des projectiles que le joueur ne peut pas accéder.
-        int limit = MagneticTorpedo.ordinal();
+        int limit = MagneticTorpedo.ordinal() - 1;
         int currentIndex = projectile.ordinal();
 
         int newIndex = rng.nextInt(limit);
