@@ -184,6 +184,8 @@ public class GameController {
             }
         }
 
+        spawnBoss();
+
         if (joueur.crossFinishLine()) {
             nextLevel();
             return;
@@ -337,12 +339,14 @@ public class GameController {
             requin = new Requin(this);
             addObject(requin);
         }
+    }
 
+    public void spawnBoss() {
         if (
-            joueur.getPosition().getX() >= levelWidth - SCREEN_WIDTH / 2 &&
-            currentLevel % UBoat.APPEARANCE_LEVEL == 0 &&
-            currentLevel >= 10 &&
-            !OBJECTS.contains(uBoat)
+                joueur.getPosition().getX() >= camera.getX() + SCREEN_WIDTH / 2 &&
+                currentLevel % UBoat.APPEARANCE_LEVEL == 0 &&
+                currentLevel >= 10 &&
+                !OBJECTS.contains(uBoat)
         ) {
             uBoat = new UBoat(camera);
             bossSpawned = true;
