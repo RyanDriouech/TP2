@@ -353,7 +353,8 @@ public class GameController {
                 joueur.getPosition().getX() >= camera.getX() + SCREEN_WIDTH / 2 &&
                 currentLevel % UBoat.APPEARANCE_LEVEL == 0 &&
                 currentLevel >= 10 &&
-                !OBJECTS.contains(uBoat)
+                !OBJECTS.contains(uBoat) &&
+                !bossSpawned
         ) {
             uBoat = new UBoat(camera);
             bossSpawned = true;
