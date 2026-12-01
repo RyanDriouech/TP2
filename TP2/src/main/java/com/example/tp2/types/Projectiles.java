@@ -9,17 +9,22 @@ import java.util.Random;
 
 public enum Projectiles {
 
-    EtoileDeMer,
-    TrioHippocampes,
-    BoiteSardines,
-    Hamecon,
-    Anchor,
-    ShockwaveTorpedo,
+    EtoileDeMer(1,0.5,1),
+    TrioHippocampes(1,1.5,0.5),
+    BoiteSardines(2,1,1.5),
+    Hamecon(0.5, 3, 1),
+    Anchor(5, 3, 2.5),
+    ShockwaveTorpedo(5, 2, 2.5);
 
-    MagneticTorpedo,
-    FragTorpedo,
-    SeaMine,
-    Bullet;
+    private double cooldown;
+    private double damage;
+    private double invulTime;
+
+    Projectiles(double damage, double cooldown, double invulTime) {
+        this.damage = damage;
+        this.cooldown = cooldown;
+        this.invulTime = invulTime;
+    }
 
     public String getImagePath() {
         String imagePath = "/projectiles";
@@ -68,12 +73,6 @@ public enum Projectiles {
             case ShockwaveTorpedo -> {
                 return new ShockwaveTorpedo(position, controller, whatFiredIt);
             }
-            case MagneticTorpedo -> {
-                return new MagneticTorpedo(position, controller, whatFiredIt);
-            }
-            case FragTorpedo -> {
-                return new FragTorpedo(position, controller, whatFiredIt);
-            }
             default -> {
                 return new Projectile(position, controller, "null", whatFiredIt);
             }
@@ -83,11 +82,9 @@ public enum Projectiles {
     public static Projectiles getNewRandomProjectile(Projectiles projectile) {
         Random rng = new Random();
 
-        //MagneticTorpedo est le premier des projectiles que le joueur ne peut pas accéder.
-        int limit = MagneticTorpedo.ordinal() - 1;
         int currentIndex = projectile.ordinal();
 
-        int newIndex = rng.nextInt(limit);
+        int newIndex = rng.nextInt(Projectiles.values().length);
 
         newIndex = newIndex >= currentIndex ? newIndex + 1 : newIndex;
 

@@ -1,10 +1,7 @@
 package com.example.tp2.GameObjects.Projectiles;
 
-import com.example.tp2.Explodable;
-import com.example.tp2.GameController;
+import com.example.tp2.*;
 import com.example.tp2.GameObjects.GameObject;
-import com.example.tp2.MainJavaFX;
-import com.example.tp2.ResourcesManager;
 import javafx.geometry.Point2D;
 
 import java.util.Random;
@@ -19,6 +16,7 @@ public class FlakBullet extends Bullet implements Explodable {
         super(spawnPosition, controller, whatFiredIt);
         velociteMax = 1000;
         this.image = ResourcesManager.getResizedImageFromPackage("/projectiles/bullet.png", 40, 10);
+        this.hitbox = new Hitbox(position.getX(), position.getY(), taille.getX(), taille.getY(), angle);
         super.setUpVitesse();
         this.spawnPosition = spawnPosition;
 

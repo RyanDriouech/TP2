@@ -2,9 +2,8 @@ package com.example.tp2.GameObjects.Enemies;
 
 import com.example.tp2.Camera;
 import com.example.tp2.GameObjects.GameObject;
-import com.example.tp2.GameObjects.Projectiles.FlakBullet;
+import com.example.tp2.GameObjects.Projectiles.*;
 import com.example.tp2.GameObjects.SeaMine;
-import com.example.tp2.GameObjects.Projectiles.Bullet;
 import com.example.tp2.Hitbox;
 import com.example.tp2.MainJavaFX;
 import com.example.tp2.types.Achievements;
@@ -267,8 +266,10 @@ public class UBoat extends Enemy {
                 case TORPEDO -> {
                     var spawnPoint = rng.nextInt(2) == 0 ? UPPER_TORP_TUBE_POS : LOWER_TORP_TUBE_POS;
                     spawnPoint = spawnPoint.add(position);
-                    Projectiles torpedoType = rng.nextInt(2) == 0 ? Projectiles.FragTorpedo : Projectiles.MagneticTorpedo;
-                    controller.spawnProjectile(spawnPoint, torpedoType, this);
+                    Torpedo torp = rng.nextInt(2) == 0 ?
+                            new FragTorpedo(spawnPoint, controller, this) :
+                            new MagneticTorpedo(spawnPoint, controller, this);
+                    controller.addObject(torp);
                 }
 
                 case MINES -> {
