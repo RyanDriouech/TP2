@@ -301,7 +301,7 @@ public class UBoat extends Enemy {
     @Override
     public void takeDamage(double damage, double addedSecondsOfInvul) {
         super.takeDamage(damage, addedSecondsOfInvul);
-        if (this.healthPoints == 30) {
+        if (this.healthPoints <= 30 && currentPhase != 2) {
             nextPhase();
         }
 

@@ -424,6 +424,7 @@ public class GameController {
 
     public void disableCameraLock() {
         cameraLocked = false;
+        setLimitLineX(SCREEN_WIDTH / 5);
     }
 
     public void setLimitLineX(double limitLineX) {
