@@ -9,7 +9,7 @@ import static com.example.tp2.MainJavaFX.SCREEN_HEIGHT;
 
 public class Joueur extends DamageableObject {
     private final double CHARGE = -50;
-    private final double COOLDOWN = 0.5;
+    private final double COOLDOWN = 2;
     private final double ACCELERATION_RATE = 1000;
 
     private double velociteAngle;

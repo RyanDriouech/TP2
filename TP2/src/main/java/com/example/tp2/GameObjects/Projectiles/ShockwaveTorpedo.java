@@ -33,6 +33,7 @@ public class ShockwaveTorpedo extends Torpedo {
                         Double.MAX_VALUE,
                         10
                 );
+        this.damage = 5;
     }
 
     @Override

@@ -95,6 +95,13 @@ public class GameController {
         return currentProjectileType;
     }
 
+    public UBoat getuBoat(){
+        if (uBoat == null) {
+            return new UBoat(camera);
+        }
+        return uBoat;
+    }
+
     public void setCurrentSkin(Skins currentSkin) {
         this.currentSkin = currentSkin;
     }
@@ -376,9 +383,9 @@ public class GameController {
             currentlyPressedKeys.add(keyPressed);
 
             switch (keyPressed) {
-                case D -> debugging = !debugging;
+                case X -> debugging = !debugging;
                 case Q -> currentProjectileType = Projectiles.EtoileDeMer;
-                case W -> currentProjectileType = Projectiles.TrioHippocampes;
+                case G -> currentProjectileType = Projectiles.TrioHippocampes;
                 case E -> currentProjectileType = Projectiles.BoiteSardines;
                 case EQUALS -> currentProjectileType = Projectiles.Hamecon;
                 case O -> currentProjectileType = Projectiles.ShockwaveTorpedo;

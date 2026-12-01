@@ -534,6 +534,7 @@ public class MainJavaFX extends Application {
         GUIContext.fillText("NB Poissons: " + controller.getNbFish(), 20, 80);
         GUIContext.fillText("NB Projectiles:  " + controller.getNbProjectiles(), 20, 100);
         GUIContext.fillText("Position Gontrand: " + (controller.getJoueur().getPosition().getX() * 100 / levelWidth) + "%", 20, 120);
+        GUIContext.fillText("Vie UBoat : " + (controller.getuBoat().getPercentageHealth()*100) + "%", 20, 140);
     }
 
     public static double getLevelWidth() {
