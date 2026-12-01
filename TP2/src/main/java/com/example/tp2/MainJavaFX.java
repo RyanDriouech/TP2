@@ -48,8 +48,6 @@ public class MainJavaFX extends Application {
     @Override
     public void start(Stage stage) {
         loadMainMenu();
-        controller.loadSave();
-        MusicSystemManager.play(Music.MENUS.getPath());
 
         AnimationTimer timer = new AnimationTimer() {
             long lastTime = System.nanoTime();
@@ -163,7 +161,7 @@ public class MainJavaFX extends Application {
         lVolume.setTextFill(Color.WHITE);
 
         musicVolumeSlider.setOnMouseDragged(_ -> {
-            MusicSystemManager.setVolume(musicVolumeSlider.getValue());
+            controller.getMusicSystemManager().setVolume(musicVolumeSlider.getValue());
             lVolume.setText("Volume : "+musicVolumeSlider.getValue());
         });
 

@@ -7,9 +7,9 @@ import java.io.File;
 import java.nio.file.Path;
 
 public class MusicSystemManager {
-    public static MediaPlayer mediaPlayer;
+    public MediaPlayer mediaPlayer;
 
-   public static void play(String resourceName) {
+   public void play(String resourceName) {
        Path filePath = Path.of("src/main/resources"+resourceName);
         try {
             Media media = new Media(filePath.toUri().toString());
@@ -20,7 +20,7 @@ public class MusicSystemManager {
         }
    }
 
-   public static void setVolume(double volume) {
+   public void setVolume(double volume) {
        mediaPlayer.setVolume(volume);
    }
 }

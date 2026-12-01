@@ -25,6 +25,8 @@ public class GameController {
     private final ArrayList<Enemy> ENEMIES = new ArrayList<>();
     private final Set<KeyCode> currentlyPressedKeys = new HashSet<>();
     private MainJavaFX vue;
+    private SavingSystemManager savingSystemManager;
+    private MusicSystemManager musicSystemManager;
     private Camera camera;
     private Joueur joueur;
     private Baril baril;
@@ -35,6 +37,7 @@ public class GameController {
     private double enemyCooldown;
 
     public int currentLevel = 1;
+    public int maxLevel; //obtained by the player
     private double time = 0;
     public double timeSinceGameOver = -1;
 
@@ -57,6 +60,10 @@ public class GameController {
         this.camera = new Camera(this);
         this.joueur = new Joueur();
         this.baril = new Baril(time);
+        this.savingSystemManager = new SavingSystemManager();
+        loadSave();
+        this.musicSystemManager = new MusicSystemManager();
+        musicSystemManager.play(Music.MENUS.getPath());
         updateSpawnCooldown();
     }
 
@@ -97,6 +104,10 @@ public class GameController {
             return new UBoat(camera);
         }
         return uBoat;
+    }
+
+    public MusicSystemManager getMusicSystemManager() {
+        return musicSystemManager;
     }
 
     public void setCurrentSkin(Skins currentSkin) {
@@ -152,8 +163,8 @@ public class GameController {
             Achievements.FLEE_MASTER.setObtained(true);
         }
 
-        if (SavingSystemManager.maxLevel < level) {
-            SavingSystemManager.maxLevel = level;
+        if (maxLevel < level) {
+            maxLevel = level;
             saveData();
         }
     }
@@ -363,7 +374,7 @@ public class GameController {
             addObject(uBoat);
             limitLineX = SCREEN_WIDTH / 2;
             enableCameraLock();
-            MusicSystemManager.play(Music.BOSS.musicFilePath);
+            musicSystemManager.play(Music.BOSS.getPath());
         }
     }
 
@@ -413,14 +424,31 @@ public class GameController {
     }
 
     public void saveData() {
-        SavingSystemManager.saveData(currentSkin);
+        savingSystemManager.saveData(
+                new SavingSystemManager.SaveData(
+                        currentSkin,
+                        maxLevel,
+                        Achievements.toJson(),
+                        Keybinds.values()
+                )
+        );
     }
 
     public void loadSave() {
-        SavingSystemManager.SaveData saveData = SavingSystemManager.loadData();
+        SavingSystemManager.SaveData saveData = savingSystemManager.loadData();
         if (saveData != null) {
             setCurrentSkin(saveData.skin);
-            SavingSystemManager.maxLevel = saveData.maxLevel;
+            maxLevel = saveData.maxLevel;
+            String achievementList = saveData.achievementList;
+            for (int i = 0; i < achievementList.length(); i++) {
+                if (achievementList.charAt(i) == '1') {
+                    Achievements.values()[i].setObtained(true);
+                }
+            }
+            for (int i = 0; i < saveData.keybinds.length; i++) {
+                Keybinds keybind = Keybinds.values()[i];
+                keybind.setCode(saveData.keybinds[i]);
+            }
         }
     }
 

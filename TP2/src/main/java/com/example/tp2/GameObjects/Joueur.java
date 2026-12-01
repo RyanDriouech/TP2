@@ -28,6 +28,8 @@ public class Joueur extends DamageableObject {
     public void reset() {
         position = new Point2D(0, SCREEN_HEIGHT / 2 - taille.getY() / 2);
         velocite = new Point2D(velociteMax, 0);
+        velociteAngle = 0;
+        angle = 0;
         invulnerable = false;
     }
 

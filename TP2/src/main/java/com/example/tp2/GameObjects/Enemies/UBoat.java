@@ -312,7 +312,6 @@ public class UBoat extends Enemy {
             controller.deleteObject(this);
             controller.disableCameraLock();
             Achievements.SUBMARINE_DESTROYER.setObtained(true);
-            MusicSystemManager.play(Music.MENUS.musicFilePath);
         }
     }
 
