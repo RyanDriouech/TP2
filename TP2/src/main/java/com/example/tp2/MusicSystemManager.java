@@ -7,20 +7,30 @@ import java.io.File;
 import java.nio.file.Path;
 
 public class MusicSystemManager {
-    public MediaPlayer mediaPlayer;
+    private MediaPlayer mediaPlayer;
+    private double volume = 1;
 
-   public void play(String resourceName) {
+    public double getVolume() {
+        return volume;
+    }
+
+    public void play(String resourceName) {
+       if (mediaPlayer != null) {
+           mediaPlayer.stop();
+       }
        Path filePath = Path.of("src/main/resources"+resourceName);
         try {
             Media media = new Media(filePath.toUri().toString());
             mediaPlayer = new MediaPlayer(media);
             mediaPlayer.play();
+            setVolume(volume);
         } catch (Exception e) {
             System.out.println("The listening of the music has been interrupted, cause : " + e.getMessage());
         }
    }
 
    public void setVolume(double volume) {
+       this.volume = volume;
        mediaPlayer.setVolume(volume);
    }
 }

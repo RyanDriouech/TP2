@@ -214,6 +214,7 @@ public class GameController {
             vue.loadGameOver();
             if (time > timeSinceGameOver + END_LEVEL_TIME_PERIOD) {
                 vue.loadNewScreen(Plan.ACCUEIL);
+                musicSystemManager.play(Music.MENUS.getPath());
             }
         }
 

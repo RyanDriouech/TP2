@@ -154,7 +154,7 @@ public class MainJavaFX extends Application {
         titre.setFont(Font.font(64));
         titre.setTextFill(Color.WHITE);
 
-        Slider musicVolumeSlider = new Slider(0, 1, 1);
+        Slider musicVolumeSlider = new Slider(0, 1, controller.getMusicSystemManager().getVolume());
         musicVolumeSlider.setMaxWidth(300);
 
         Label lVolume = new Label("Volume : "+musicVolumeSlider.getValue());
