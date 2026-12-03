@@ -19,7 +19,7 @@ public interface Explodable {
                 secondsOfInvul
         );
 
-        controller.deleteObject(gameObject);
+        gameObject.flagForDespawn();
         controller.addObject(explosion);
     }
 

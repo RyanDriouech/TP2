@@ -81,7 +81,7 @@ public class EnemyFish extends Enemy implements Despawnable {
                 getEndPosition().getX() < camera.getX() ||
                 getEndPosition().getY() < camera.getY()
         ) {
-            controller.deleteObject(this);
+            flagForDespawn();
         }
         if (isHooked && hookPos.getY() < camera.getY()) {
             position = new Point2D(hookPos.getX(), position.getY()-10);

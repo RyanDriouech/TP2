@@ -88,7 +88,7 @@ public enum Projectiles {
 
         int currentIndex = projectile.ordinal();
 
-        int newIndex = rng.nextInt(Projectiles.values().length);
+        int newIndex = rng.nextInt(Projectiles.values().length - 1);
 
         newIndex = newIndex >= currentIndex ? newIndex + 1 : newIndex;
 

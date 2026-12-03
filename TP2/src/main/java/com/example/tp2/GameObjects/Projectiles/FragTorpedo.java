@@ -29,7 +29,7 @@ public class FragTorpedo extends Torpedo {
             getEndPosition().getY() < camera.getY() ||
             getEndPosition().getY() > MainJavaFX.SCREEN_HEIGHT
         ) {
-            controller.deleteObject(this);
+            flagForDespawn();
         }
     }
 }

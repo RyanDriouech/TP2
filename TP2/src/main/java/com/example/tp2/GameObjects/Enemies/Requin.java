@@ -87,7 +87,7 @@ public class Requin extends Enemy implements Despawnable {
     public void takeDamage(double damage, double addedSecondsOfInvul) {
         super.takeDamage(damage, addedSecondsOfInvul);
         if (this.healthPoints == 0) {
-            controller.deleteObject(this);
+            flagForDespawn();
             Achievements.SHARK_HUNTER.setObtained(true);
         }
         if (preparing) {
@@ -135,7 +135,7 @@ public class Requin extends Enemy implements Despawnable {
                 position.getY() > camera.getY() + SCREEN_HEIGHT ||
                 getEndPosition().getY() < camera.getY()
         ) {
-            controller.deleteObject(this);
+            flagForDespawn();
         }
     }
 }

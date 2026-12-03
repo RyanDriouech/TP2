@@ -45,17 +45,17 @@ public class Projectile extends GameObject implements Collidable, Despawnable {
             pufferfish.takeDamage(this.damage, this.secondsOfInvul);
             return;
         }
-        controller.deleteObject(enemyFish);
+        enemyFish.flagForDespawn();
     }
 
     protected void damageUBoat(UBoat uBoat) {
         uBoat.takeDamage(this.damage, this.secondsOfInvul);
-        controller.deleteObject(this);
+        flagForDespawn();
     }
 
     protected void damageRequin(Requin requin) {
         requin.takeDamage(this.damage, 0.1);
-        controller.deleteObject(this);
+        flagForDespawn();
     }
 
     @Override
@@ -74,7 +74,7 @@ public class Projectile extends GameObject implements Collidable, Despawnable {
     @Override
     public void checkForDespawn() {
         if (position.getX() > camera.getX() + SCREEN_WIDTH) {
-            controller.deleteObject(this);
+            flagForDespawn();
         }
     }
 

@@ -131,7 +131,7 @@ public class SeaMine extends GameObject implements Collidable, Despawnable, Expl
 
     private void destroyMaillon(Maillon destroyedMaillon) {
         maillons.remove(destroyedMaillon);
-        controller.deleteObject(destroyedMaillon);
+        destroyedMaillon.flagForDespawn();
         if (!attached) {
             return;
         }
@@ -151,7 +151,7 @@ public class SeaMine extends GameObject implements Collidable, Despawnable, Expl
                 maillon.checkCollisions(otherObject);
             }
         }
-        return super.checkCollisions(otherObject);
+        return Collidable.super.checkCollisions(otherObject);
     }
 
     @Override
@@ -190,7 +190,7 @@ public class SeaMine extends GameObject implements Collidable, Despawnable, Expl
                 getEndPosition().getY() > camera.getY() + SCREEN_HEIGHT;
 
         if (xDespawn || yDespawn) {
-            controller.deleteObject(this);
+            flagForDespawn();
         }
     }
 

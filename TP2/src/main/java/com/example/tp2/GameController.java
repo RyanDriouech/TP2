@@ -19,10 +19,8 @@ public class GameController {
     private double limitLineX = SCREEN_WIDTH / 5;
     private final double START_LEVEL_TIME_PERIOD = 4;
     private final double END_LEVEL_TIME_PERIOD = 3;
-    private final ArrayList<GameObject> OBJECTS = new ArrayList<>();
-    private final ArrayList<GameObject> TEMP_OBJ = new ArrayList<>();
-    private final ArrayList<GameObject> TRASH_LIST = new ArrayList<>();
-    private final ArrayList<Enemy> ENEMIES = new ArrayList<>();
+    private final ArrayList<GameObject> objects = new ArrayList<>();
+    private final ArrayList<Enemy> enemies = new ArrayList<>();
     private final Set<KeyCode> currentlyPressedKeys = new HashSet<>();
     private MainJavaFX vue;
     private SavingSystemManager savingSystemManager;
@@ -69,7 +67,7 @@ public class GameController {
 
     public int getNbFish() {
         int nbPoissons = 0;
-        for (GameObject object : OBJECTS) {
+        for (GameObject object : objects) {
             if (object instanceof Enemy) {
                 nbPoissons++;
             }
@@ -79,7 +77,7 @@ public class GameController {
 
     public int getNbProjectiles() {
         int nbProjectiles = 0;
-        for (GameObject object : OBJECTS) {
+        for (GameObject object : objects) {
             if (object instanceof Projectile) {
                 nbProjectiles++;
             }
@@ -120,17 +118,10 @@ public class GameController {
 
     public void addObject(GameObject object) {
         object.setController(this);
-        TEMP_OBJ.add(object);
+        objects.add(object);
         if (object instanceof Enemy enemy) {
-            ENEMIES.add(enemy);
+            enemies.add(enemy);
         }
-    }
-
-    public void deleteObject(GameObject object) {
-        if (object instanceof Enemy) {
-            ENEMIES.remove(object);
-        }
-        TRASH_LIST.add(object);
     }
 
     public void refreshCamera() {
@@ -145,8 +136,8 @@ public class GameController {
         time = 0;
         baril.init(time);
         lastEnemySpawn = 0;
-        OBJECTS.clear();
-        ENEMIES.clear();
+        objects.clear();
+        enemies.clear();
         currentLevel = level;
 
         addObject(joueur);
@@ -183,11 +174,16 @@ public class GameController {
         time += deltaTime;
 
         currentlyPressedKeys.removeIf(keyCode -> !Input.getTouches().contains(keyCode));
+        objects.removeIf(object -> object.isFlaggedForDespawn());
+        enemies.removeIf(enemy -> enemy.isFlaggedForDespawn());
 
-        for (GameObject object : OBJECTS) {
+        for (int i = 0; i < objects.size(); i++) {
+            var object = objects.get(i);
             object.updatePhysics(deltaTime);
-            checkCollisions(object);
 
+            if (object instanceof Collidable collidable) {
+                checkCollisions(collidable);
+            }
             if (object instanceof Despawnable despawnable) {
                 despawnable.checkForDespawn();
             }
@@ -223,16 +219,6 @@ public class GameController {
             lastEnemySpawn = time;
         }
 
-        if (!TEMP_OBJ.isEmpty()) {
-            OBJECTS.addAll(TEMP_OBJ);
-            TEMP_OBJ.clear();
-        }
-
-        if (!TRASH_LIST.isEmpty()) {
-            OBJECTS.removeAll(TRASH_LIST);
-            TRASH_LIST.clear();
-        }
-
         if (showingForces) {
             var closestVisiblePoint = Math.ceil(camera.getX() / 50) * 50;
             var furthestVisiblePoint = Math.ceil((camera.getX() + SCREEN_WIDTH) / 50) * 50;
@@ -256,8 +242,10 @@ public class GameController {
         }
     }
 
-    public void checkCollisions(GameObject object) {
-        for (GameObject otherObject : OBJECTS) {
+    public void checkCollisions(Collidable object) {
+        for (int i = 0; i < objects.size(); i++) {
+            var otherObject = objects.get(i);
+
             if (
                     object.getClass().equals(otherObject.getClass()) ||
                     object.getClass().getSuperclass().equals(otherObject.getClass().getSuperclass())
@@ -265,15 +253,9 @@ public class GameController {
                 continue;
             }
 
-            if (!(object instanceof Collidable collidableObject)) {
-                continue;
+            if (object.checkCollisions(otherObject)) {
+                object.manageCollision(otherObject);
             }
-
-            if (!object.checkCollisions(otherObject)) {
-                continue;
-            }
-
-            collidableObject.manageCollision(otherObject);
         }
     }
 
@@ -284,7 +266,7 @@ public class GameController {
     public Point2D getElectricalField(Point2D objectPos) {
         Point2D res = new Point2D(0, 0);
 
-        for (Enemy enemy : ENEMIES) {
+        for (Enemy enemy : enemies) {
             var enemyPos = enemy.getPosition().add(enemy.getTaille().multiply(0.5));
             var charge = enemy.getCHARGE();
 
@@ -346,12 +328,12 @@ public class GameController {
             }
         }
 
-        if (!OBJECTS.contains(seaMine) && camera.getX() < levelWidth - SCREEN_WIDTH - 10) {
+        if (!objects.contains(seaMine) && camera.getX() < levelWidth - SCREEN_WIDTH - 10) {
             seaMine = new SeaMine(this, true);
             addObject(seaMine);
         }
 
-        if (!OBJECTS.contains(requin) && currentLevel % Requin.LEVEL_APPEARANCE == 0) {
+        if (!objects.contains(requin) && currentLevel % Requin.LEVEL_APPEARANCE == 0) {
             requin = new Requin(this);
             addObject(requin);
         }
@@ -362,15 +344,13 @@ public class GameController {
                 joueur.getPosition().getX() >= camera.getX() + SCREEN_WIDTH / 2 &&
                 currentLevel % UBoat.APPEARANCE_LEVEL == 0 &&
                 currentLevel >= 10 &&
-                !OBJECTS.contains(uBoat) &&
+                !objects.contains(uBoat) &&
                 !bossSpawned
         ) {
             uBoat = new UBoat(camera);
             bossSpawned = true;
-            OBJECTS.clear();
-            TEMP_OBJ.clear();
-            ENEMIES.clear();
-            TRASH_LIST.clear();
+            objects.clear();
+            enemies.clear();
             addObject(joueur);
             addObject(uBoat);
             limitLineX = SCREEN_WIDTH / 2;

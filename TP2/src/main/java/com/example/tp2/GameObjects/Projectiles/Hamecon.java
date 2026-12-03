@@ -75,7 +75,7 @@ public class Hamecon extends Projectile {
     @Override
     public void checkForDespawn() {
         if (position.getY() + taille.getY() < camera.getY()) {
-            controller.deleteObject(this);
+            flagForDespawn();
         }
     }
 }

@@ -13,11 +13,20 @@ public abstract class GameObject {
     protected Point2D acceleration;
     protected GameController controller;
     protected Image image;
+    protected boolean flaggedForDespawn;
 
     protected Point2D taille;
     protected Hitbox hitbox;
     protected double angle = 0;
     protected Camera camera;
+
+    public void flagForDespawn() {
+        flaggedForDespawn = true;
+    }
+
+    public boolean isFlaggedForDespawn() {
+        return flaggedForDespawn;
+    }
 
     public Point2D getPosition() {
         return position;
@@ -80,12 +89,6 @@ public abstract class GameObject {
     protected void updateAngle(double deltaTime) {}
 
     protected void updateHitbox() {hitbox = new Hitbox(position.getX(), position.getY(), taille.getX(), taille.getY(), angle);}
-
-    public boolean checkCollisions(GameObject otherObject) {
-        if (!(this instanceof Collidable)) return false;
-
-        return hitbox.intersect(otherObject.getHitbox());
-    }
 
     public void draw(GraphicsContext context) {
         UtilitairesDessins.drawRotatedImage(context, image, position.getX(), position.getY(), angle);

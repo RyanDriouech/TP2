@@ -23,7 +23,7 @@ public class Pufferfish extends EnemyFish {
         super.takeDamage(damage, addedSecondsOfInvul);
         if (this.healthPoints == 0) {
             if (hasBeenTouched) {
-                controller.deleteObject(this);
+                flagForDespawn();
             } else {
                 hasBeenTouched = true;
                 this.image = new Image("pufferfish.png", 240, 208, true, true);

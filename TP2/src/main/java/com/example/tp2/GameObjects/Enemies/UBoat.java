@@ -309,7 +309,7 @@ public class UBoat extends Enemy {
         }
 
         if (this.healthPoints == 0) {
-            controller.deleteObject(this);
+            flagForDespawn();
             controller.disableCameraLock();
             Achievements.SUBMARINE_DESTROYER.setObtained(true);
         }

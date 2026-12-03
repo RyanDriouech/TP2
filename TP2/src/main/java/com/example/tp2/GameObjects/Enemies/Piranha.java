@@ -43,7 +43,7 @@ public class Piranha extends EnemyFish {
                 getEndPosition().getY() < camera.getY() ||
                 position.getY() > camera.getY() + SCREEN_HEIGHT
         ) {
-            controller.deleteObject(this);
+            flagForDespawn();
         }
         if (isHooked && hookPos.getY() < camera.getY()) {
             position = new Point2D(hookPos.getX(), position.getY()-10);

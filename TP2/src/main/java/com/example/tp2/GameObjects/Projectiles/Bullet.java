@@ -45,7 +45,7 @@ public class Bullet extends Projectile {
             getEndPosition().getY() > MainJavaFX.SCREEN_HEIGHT ||
             getEndPosition().getX() < camera.getX()
         ) {
-            controller.deleteObject(this);
+            flagForDespawn();
         }
     }
 }

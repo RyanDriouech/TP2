@@ -47,7 +47,7 @@ public class Explosion extends GameObject implements Despawnable, Collidable {
     @Override
     public void checkForDespawn() {
         if (lifespan >= lifeDuration) {
-            controller.deleteObject(this);
+            flagForDespawn();
         }
     }
 }

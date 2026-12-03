@@ -69,7 +69,7 @@ public class Anchor extends Projectile {
             return;
         }
 
-        controller.deleteObject(this);
+        flagForDespawn();
         controller.getJoueur().setAnchored(false);
 
         if (!hasTouched) {
