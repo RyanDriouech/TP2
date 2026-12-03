@@ -418,8 +418,34 @@ public class MainJavaFX extends Application {
     }
 
     public void loadStats() {
-        //PLACEHOLDER
-        loadAchievements();
+        Rectangle background = new Rectangle(SCREEN_WIDTH, SCREEN_HEIGHT, Color.color((double) 42 / 255, (double) 127 / 255, 1));
+        root.getChildren().add(background);
+
+        VBox StatsBox = new VBox(10);
+        StatsBox.setPrefSize(SCREEN_WIDTH, SCREEN_HEIGHT);
+        StatsBox.setAlignment(Pos.CENTER);
+
+        Label titre = new Label("Stats : ");
+        titre.setFont(Font.font("System", FontWeight.BOLD, 52));
+        titre.setTextFill(Color.WHITE);
+
+        StatsBox.getChildren().add(titre);
+
+        Label lmaxLevel = new Label("Max level : " + controller.getMaxLevel());
+        lmaxLevel.setFont(Font.font( 20));
+        lmaxLevel.setTextFill(Color.WHITE);
+
+        StatsBox.getChildren().add(lmaxLevel);
+
+        Button btnAchievements = new Button("Achievements");
+
+        Button btnRetour = new Button("Retour");
+
+        btnAchievements.setOnAction(_ -> loadAchievements());
+        btnRetour.setOnAction(_ -> loadNewScreen(Plan.ACCUEIL));
+
+        StatsBox.getChildren().addAll(btnAchievements, btnRetour);
+        root.getChildren().add(StatsBox);
     }
 
     public void loadAchievements() {
@@ -432,6 +458,7 @@ public class MainJavaFX extends Application {
 
         Label titre = new Label("Achievements");
         titre.setFont(Font.font("System", FontWeight.BOLD, 52));
+        titre.setTextFill(Color.WHITE);
 
         achievementRows.getChildren().add(titre);
 

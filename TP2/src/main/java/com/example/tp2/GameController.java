@@ -34,10 +34,10 @@ public class GameController {
     private double lastEnemySpawn = 0;
     private double enemyCooldown;
 
-    public int currentLevel = 1;
-    public int maxLevel; //obtained by the player
+    private int currentLevel = 1;
+    private int maxLevel; //obtained by the player
     private double time = 0;
-    public double timeSinceGameOver = -1;
+    private double timeSinceGameOver = -1;
 
     private Projectiles currentProjectileType = Projectiles.EtoileDeMer;
     private Skins currentSkin = Skins.NONE;
@@ -114,6 +114,10 @@ public class GameController {
 
     public Skins getCurrentSkin() {
         return currentSkin;
+    }
+
+    public int getMaxLevel() {
+        return maxLevel;
     }
 
     public void addObject(GameObject object) {
