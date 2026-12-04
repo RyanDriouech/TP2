@@ -149,6 +149,10 @@ public class GameController {
 
         addObject(joueur);
         addObject(baril);
+        if (currentProjectileType == Projectiles.FishingNet) {
+            fishingNet = new FishingNet(joueur.getPosition(), this, joueur);
+            addObject(fishingNet);
+        }
 
         if (maxLevel < currentLevel) {
             maxLevel = currentLevel;
@@ -268,7 +272,6 @@ public class GameController {
         if (currentProjectileType == Projectiles.FishingNet) {
             fishingNet = new FishingNet(getJoueur().getPosition(), this, getJoueur());
             addObject(fishingNet);
-            System.out.println(fishingNet);
         } else if (fishingNet != null){
             fishingNet.flagForDespawn();
         }
