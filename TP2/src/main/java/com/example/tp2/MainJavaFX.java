@@ -493,7 +493,7 @@ public class MainJavaFX extends Application {
 
         Button btnRetour = new Button("Retour");
 
-        btnRetour.setOnAction(_ -> loadNewScreen(Plan.ACCUEIL));
+        btnRetour.setOnAction(_ -> loadNewScreen(Plan.STATS));
 
         achievementRows.getChildren().add(btnRetour);
         root.getChildren().add(achievementRows);
