@@ -35,4 +35,12 @@ public class BoiteSardines extends Projectile {
         acceleration = elecField.multiply(CHARGE);
         super.updatePhysics(deltaTemps);
     }
+
+    @Override
+    public void checkForDespawn() {
+        super.checkForDespawn();
+        if (position.getX() + taille.getX() < camera.getX()) {
+            flagForDespawn();
+        }
+    }
 }
