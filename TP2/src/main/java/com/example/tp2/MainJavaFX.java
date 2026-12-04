@@ -351,10 +351,8 @@ public class MainJavaFX extends Application {
         switch (selectedPlan) {
             case ACCUEIL -> loadMainMenu();
             case GAMEPLAY -> {
-                levelWidth = SCREEN_WIDTH * 8;
+                controller.startGame();
                 loadGameplay();
-                controller.disableCameraLock();
-                controller.reset(1);
             }
             case OPTIONS -> {
                 Rectangle background = new Rectangle(SCREEN_WIDTH, SCREEN_HEIGHT, DEF_BACKGROUND_COLOR);

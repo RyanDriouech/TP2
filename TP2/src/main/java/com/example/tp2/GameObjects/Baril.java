@@ -5,7 +5,6 @@ import com.example.tp2.Hitbox;
 import com.example.tp2.MainJavaFX;
 import com.example.tp2.types.Projectiles;
 import javafx.geometry.Point2D;
-import javafx.scene.canvas.GraphicsContext;
 import javafx.scene.image.Image;
 
 import java.util.Random;
@@ -14,7 +13,7 @@ public class Baril extends GameObject implements Collidable {
     private static final double periode = 3;
     private Random random = new Random();
     private boolean estOuvert = false;
-    private double currentTime;
+    private double lifespan;
 
     public Projectiles ouvrir(Projectiles currentProjectile) {
         estOuvert = true;
@@ -22,12 +21,8 @@ public class Baril extends GameObject implements Collidable {
         return Projectiles.getNewRandomProjectile(currentProjectile);
     }
 
-    public boolean checkIfOpen() {
-        return estOuvert;
-    }
-
-    public Baril(double currentTime) {
-        init(currentTime);
+    public Baril() {
+        reset();
         this.taille = new Point2D(image.getWidth(), image.getHeight());
         this.hitbox = new Hitbox(position.getX(), position.getY(), taille.getX(), taille.getY(), 0);
         this.velocite = new Point2D(0, 0);
@@ -35,8 +30,8 @@ public class Baril extends GameObject implements Collidable {
         this.acceleration = new Point2D(0, 0);
     }
 
-    public void init(double currentTime) {
-        this.currentTime = currentTime;
+    public void reset() {
+        this.lifespan = 0;
         this.image = new Image("baril.png");
         position = new Point2D(MainJavaFX.getLevelWidth() * (random.nextDouble(1, 4) / 5), 0);
         estOuvert = false;
@@ -44,13 +39,8 @@ public class Baril extends GameObject implements Collidable {
 
     @Override
     protected double updateYPos(double deltaTime) {
-        currentTime += deltaTime;
-        return ((MainJavaFX.getLevelHeight() - taille.getY()) / 2) * Math.sin(2 * Math.PI * currentTime / periode) + ((MainJavaFX.getLevelHeight() - taille.getY()) / 2);
-    }
-
-    @Override
-    public void draw(GraphicsContext context) {
-        super.draw(context);
+        lifespan += deltaTime;
+        return ((MainJavaFX.getLevelHeight() - taille.getY()) / 2) * Math.sin(2 * Math.PI * lifespan / periode) + ((MainJavaFX.getLevelHeight() - taille.getY()) / 2);
     }
 
     @Override

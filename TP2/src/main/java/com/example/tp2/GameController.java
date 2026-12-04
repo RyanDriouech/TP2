@@ -50,19 +50,7 @@ public class GameController {
     private boolean cameraLocked = false;
 
     public GameController(MainJavaFX vue) {
-        this.init();
         this.vue = vue;
-    }
-
-    public void init() {
-        this.camera = new Camera(this);
-        this.joueur = new Joueur();
-        this.baril = new Baril(time);
-        this.savingSystemManager = new SavingSystemManager();
-        loadSave();
-        this.musicSystemManager = new MusicSystemManager();
-        musicSystemManager.play(Music.MENUS.getPath());
-        updateSpawnCooldown();
     }
 
     public int getNbFish() {
@@ -132,42 +120,52 @@ public class GameController {
         vue.refreshCamera(camera.getX(), camera.getY());
     }
 
-    public void reset(int level) {
+    public void loadLevel() {
+        if (currentLevel == 2) {
+            Achievements.NEW_HORIZONS.setObtained(true);
+        }
+        if (currentLevel == 6) {
+            Achievements.FLEE_MASTER.setObtained(true);
+        }
+
+        bossSpawned = false;
+        updateSpawnCooldown();
+
         camera.reset();
         joueur.reset();
-        bossSpawned = false;
-        timeSinceGameOver = gameOver ? timeSinceGameOver - time : -1;
+        baril.reset();
+
         time = 0;
-        baril.init(time);
         lastEnemySpawn = 0;
+
         objects.clear();
         enemies.clear();
-        currentLevel = level;
 
         addObject(joueur);
         addObject(baril);
 
-        if (level == 1) {
-            gameOver = false;
-            joueur.regenerateMaxHealth();
-        }
-        if (level == 2) {
-            Achievements.NEW_HORIZONS.setObtained(true);
-        }
-        if (level == 6) {
-            Achievements.FLEE_MASTER.setObtained(true);
-        }
-
-        if (maxLevel < level) {
-            maxLevel = level;
+        if (maxLevel < currentLevel) {
+            maxLevel = currentLevel;
             saveData();
         }
     }
 
+    public void startGame() {
+        currentLevel = 1;
+        gameOver = false;
+        this.camera = new Camera(this);
+        this.joueur = new Joueur();
+        this.baril = new Baril();
+        this.savingSystemManager = new SavingSystemManager();
+        this.musicSystemManager = new MusicSystemManager();
+        musicSystemManager.play(Music.MENUS.getPath());
+        loadSave();
+        loadLevel();
+    }
+
     public void nextLevel() {
-        reset(currentLevel + 1);
-        updateSpawnCooldown();
-        vue.loadGameplay();
+        currentLevel++;
+        loadLevel();
     }
 
     private void updateSpawnCooldown() {
@@ -201,7 +199,7 @@ public class GameController {
 
         spawnBoss();
 
-        if (joueur.crossFinishLine()) {
+        if (joueur.crossFinishLine() && !gameOver) {
             nextLevel();
             return;
         }
