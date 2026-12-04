@@ -26,9 +26,11 @@ import java.util.Random;
 public class MainJavaFX extends Application {
     public static final double SCREEN_WIDTH = 900, SCREEN_HEIGHT = 520;
     public static double levelWidth = SCREEN_WIDTH * 8, levelHeight = 520;
+    public static final Color DEF_BACKGROUND_COLOR = Color.color(42 / 255.0, 127 / 255.0, 1);
 
     public Pane root = new Pane();
     public Scene scene = new Scene(root, SCREEN_WIDTH, SCREEN_HEIGHT);
+    public Stage mainWindow, debugWindow;
     public Pane camera = new Pane();
     public Canvas bgCanvas = new Canvas(levelWidth, levelHeight);
     public Canvas actionCanvas = new Canvas(levelWidth, levelHeight);
@@ -48,6 +50,7 @@ public class MainJavaFX extends Application {
     @Override
     public void start(Stage stage) {
         loadMainMenu();
+        this.mainWindow = stage;
 
         AnimationTimer timer = new AnimationTimer() {
             long lastTime = System.nanoTime();
@@ -74,6 +77,7 @@ public class MainJavaFX extends Application {
         stage.getIcons().add(icone);
         stage.setResizable(false);
         stage.setScene(scene);
+        stage.setOnCloseRequest(_ -> Platform.exit());
         stage.show();
     }
 
@@ -196,26 +200,50 @@ public class MainJavaFX extends Application {
         titleKeybinds.setFont(Font.font("Arial", FontWeight.BOLD, 40));
 
         optionMenu.getChildren().add(titleKeybinds);
+        ScrollPane keybindSetter = new ScrollPane();
+        VBox keybinds = new VBox();
+
+        keybindSetter.setFitToWidth(true);
+        keybindSetter.setContent(keybinds);
+        keybindSetter.setStyle("-fx-background-color: #2A7FFF; -fx-background: #2A7FFF;");
 
         for (Keybinds keybind : Keybinds.values()) {
+            switch (keybind) {
+                case MOVING_RIGHT -> {
+                    Label playerLabel = new Label("Player Actions");
+                    playerLabel.setTextFill(Color.WHITE);
+                    playerLabel.setFont(Font.font(25));
+                    playerLabel.setAlignment(Pos.CENTER);
+                    keybinds.getChildren().add(playerLabel);
+
+                }
+                case TOGGLE_DEBUG -> {
+                    Label debugLabel = new Label("Debug Mode");
+                    debugLabel.setTextFill(Color.WHITE);
+                    debugLabel.setFont(Font.font(25));
+                    debugLabel.setAlignment(Pos.CENTER);
+                    keybinds.getChildren().add(debugLabel);
+                }
+            }
+
             HBox hBox = new HBox(20);
             hBox.setPrefSize(500, 50);
             hBox.setAlignment(Pos.CENTER);
 
-            Label lKeybind = new Label(keybind.toString());
+            Label lKeybind = new Label(keybind.getDescription());
             lKeybind.setTextFill(Color.WHITE);
             lKeybind.setFont(Font.font(25));
 
             Button btnKeybind = new Button(keybind.getCode().toString());
             btnKeybind.setFocusTraversable(false);
             btnKeybind.setDefaultButton(false);
-            btnKeybind.setOnAction(event -> {
-                setKeybind(keybind, btnKeybind);
-            });
+            btnKeybind.setOnAction(_ -> setKeybind(keybind, btnKeybind));
 
             hBox.getChildren().addAll(lKeybind, btnKeybind);
-            optionMenu.getChildren().add(hBox);
+            keybinds.getChildren().add(hBox);
         }
+
+        optionMenu.getChildren().add(keybindSetter);
 
         Button btnRetour = new Button("Retour");
         btnRetour.setFocusTraversable(false);
@@ -329,7 +357,7 @@ public class MainJavaFX extends Application {
                 controller.reset(1);
             }
             case OPTIONS -> {
-                Rectangle background = new Rectangle(SCREEN_WIDTH, SCREEN_HEIGHT, Color.color((double) 42 / 255, (double) 127 / 255, 1));
+                Rectangle background = new Rectangle(SCREEN_WIDTH, SCREEN_HEIGHT, DEF_BACKGROUND_COLOR);
                 root.getChildren().add(background);
                 loadOptions();
             }
@@ -339,7 +367,7 @@ public class MainJavaFX extends Application {
     }
 
     public void loadMainMenu() {
-        Rectangle background = new Rectangle(SCREEN_WIDTH, SCREEN_HEIGHT, Color.color((double) 42 / 255, (double) 127 / 255, 1));
+        Rectangle background = new Rectangle(SCREEN_WIDTH, SCREEN_HEIGHT, DEF_BACKGROUND_COLOR);
         root.getChildren().add(background);
 
         //Permet de recentrer l'accueil
@@ -418,7 +446,7 @@ public class MainJavaFX extends Application {
     }
 
     public void loadStats() {
-        Rectangle background = new Rectangle(SCREEN_WIDTH, SCREEN_HEIGHT, Color.color((double) 42 / 255, (double) 127 / 255, 1));
+        Rectangle background = new Rectangle(SCREEN_WIDTH, SCREEN_HEIGHT, DEF_BACKGROUND_COLOR);
         root.getChildren().add(background);
 
         VBox StatsBox = new VBox(10);
@@ -449,7 +477,7 @@ public class MainJavaFX extends Application {
     }
 
     public void loadAchievements() {
-        Rectangle background = new Rectangle(SCREEN_WIDTH, SCREEN_HEIGHT, Color.color((double) 42 / 255, (double) 127 / 255, 1));
+        Rectangle background = new Rectangle(SCREEN_WIDTH, SCREEN_HEIGHT, DEF_BACKGROUND_COLOR);
         root.getChildren().add(background);
 
         VBox achievementRows = new VBox(30);
@@ -500,7 +528,7 @@ public class MainJavaFX extends Application {
     }
 
     public void loadInfos() {
-        Rectangle background = new Rectangle(SCREEN_WIDTH, SCREEN_HEIGHT, Color.color((double) 42 / 255, (double) 127 / 255, 1));
+        Rectangle background = new Rectangle(SCREEN_WIDTH, SCREEN_HEIGHT, DEF_BACKGROUND_COLOR);
         root.getChildren().add(background);
 
         //Permet de recentrer l'accueil
@@ -549,6 +577,54 @@ public class MainJavaFX extends Application {
         GUIContext.setFill(Color.DARKRED);
         GUIContext.setFont(Font.font(64));
         GUIContext.fillText("FIN DE PARTIE", (SCREEN_WIDTH - 416) / 2, (SCREEN_HEIGHT) / 2);
+    }
+
+    public void toggleDebugWindow() {
+        if (debugWindow != null) {
+            if (debugWindow.isShowing()) {
+                debugWindow.hide();
+            } else {
+                debugWindow.show();
+                mainWindow.requestFocus();
+            }
+            return;
+        }
+
+        var debugRoot = new VBox();
+        debugRoot.setAlignment(Pos.TOP_LEFT);
+        debugRoot.setStyle("-fx-background-color: #2A7FFF;");
+
+        var debugTitle = new Label("Debug Keybinds");
+        debugTitle.setTextFill(Color.WHITE);
+        debugTitle.setFont(Font.font(25));
+        debugRoot.getChildren().add(debugTitle);
+
+        for (int i = Keybinds.TOGGLE_DEBUG.ordinal() + 1; i < Keybinds.values().length; i++) {
+            var keybind = Keybinds.values()[i];
+
+            if (keybind == Keybinds.SWITCH_TO_ETOILE) {
+                var debugKeybindLabel = new Label("Switch Projectiles");
+                debugKeybindLabel.setTextFill(Color.WHITE);
+                debugKeybindLabel.setFont(Font.font(20));
+                debugRoot.getChildren().add(debugKeybindLabel);
+            }
+
+            var debugLabel = new Label(keybind.getCode().getName() + ": " + keybind.getDescription());
+            debugLabel.setTextFill(Color.WHITE);
+            debugLabel.setFont(Font.font(16));
+            debugRoot.getChildren().add(debugLabel);
+        }
+
+        var debugScene = new Scene(debugRoot, 200, SCREEN_HEIGHT);
+
+        debugWindow = new Stage();
+        debugWindow.setResizable(false);
+        debugWindow.setX(mainWindow.getX() + mainWindow.getWidth());
+        debugWindow.setY(mainWindow.getY());
+        debugWindow.setHeight(mainWindow.getHeight());
+        debugWindow.setScene(debugScene);
+        debugWindow.show();
+        mainWindow.requestFocus();
     }
 
     public void debugDraw() {

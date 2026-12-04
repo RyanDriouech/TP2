@@ -371,30 +371,39 @@ public class GameController {
     }
 
     public void inputController() {
-        for (KeyCode keyPressed : Input.getTouches()) {
-            if (currentlyPressedKeys.contains(keyPressed)) {
+        for (Keybinds keybind : Keybinds.values()) {
+            KeyCode code = keybind.getCode();
+            if (currentlyPressedKeys.contains(code) || !Input.getTouches().contains(code)) {
                 continue;
             }
-            currentlyPressedKeys.add(keyPressed);
+            currentlyPressedKeys.add(code);
 
-            switch (keyPressed) {
-                case X -> debugging = !debugging;
-                case Q -> currentProjectileType = Projectiles.EtoileDeMer;
-                case G -> currentProjectileType = Projectiles.TrioHippocampes;
-                case E -> currentProjectileType = Projectiles.BoiteSardines;
-                case EQUALS -> currentProjectileType = Projectiles.Hamecon;
-                case O -> currentProjectileType = Projectiles.ShockwaveTorpedo;
-                case Z -> currentProjectileType = Projectiles.Anchor;
-                case R -> joueur.regenerateMaxHealth();
-                case T -> nextLevel();
-                case Y -> {
+            if (keybind.equals(Keybinds.TOGGLE_DEBUG)) {
+                vue.toggleDebugWindow();
+                debugging = !debugging;
+            }
+
+            if (!debugging || keybind.ordinal() <= Keybinds.TOGGLE_DEBUG.ordinal()) {
+                return;
+            }
+
+            switch (keybind) {
+                case SWITCH_TO_ETOILE -> currentProjectileType = Projectiles.EtoileDeMer;
+                case SWITCH_TO_HIPPOCAMPES -> currentProjectileType = Projectiles.TrioHippocampes;
+                case SWITCH_TO_SARDINES -> currentProjectileType = Projectiles.BoiteSardines;
+                case SWITCH_TO_HAMCON -> currentProjectileType = Projectiles.Hamecon;
+                case SWITCH_TO_SHOCK_TORP -> currentProjectileType = Projectiles.ShockwaveTorpedo;
+                case SWITCH_TO_ANCHOR -> currentProjectileType = Projectiles.Anchor;
+                case REGEN_TO_MAX -> joueur.regenerateMaxHealth();
+                case SKIP_LEVEL -> nextLevel();
+                case SKIP_TO_END -> {
                     if (!isCameraLocked()) {
                         camera.adjustPositionX(6000 - camera.getX());
                         joueur.setPosition(new Point2D(6000, 250));
                     }
                 }
-                case BACK_SPACE -> joueur.takeDamage(25, 0);
-                case F -> {
+                case TAKE_DAMAGE -> joueur.takeDamage(25, 0);
+                case SHOW_ELEC_FORCES -> {
                     if (!showingForces) {
                         showingForces = true;
                     } else if (showingPlayerForces) {
@@ -404,6 +413,7 @@ public class GameController {
                         showingPlayerForces = true;
                     }
                 }
+                default -> System.out.println("Warning: Functionality not implemented for: " + keybind);
             }
         }
     }
