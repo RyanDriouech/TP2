@@ -53,6 +53,10 @@ public class GameController {
 
     public GameController(MainJavaFX vue) {
         this.vue = vue;
+        this.savingSystemManager = new SavingSystemManager();
+        this.musicSystemManager = new MusicSystemManager();
+        musicSystemManager.play(Music.MENUS.getPath());
+        loadSave();
     }
 
     public int getNbFish() {
@@ -158,10 +162,6 @@ public class GameController {
         this.camera = new Camera(this);
         this.joueur = new Joueur();
         this.baril = new Baril();
-        this.savingSystemManager = new SavingSystemManager();
-        this.musicSystemManager = new MusicSystemManager();
-        musicSystemManager.play(Music.MENUS.getPath());
-        loadSave();
         loadLevel();
     }
 
