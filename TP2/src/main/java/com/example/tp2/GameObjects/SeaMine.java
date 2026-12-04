@@ -179,7 +179,7 @@ public class SeaMine extends GameObject implements Collidable, Despawnable, Expl
             attached = false;
         }
 
-        detonate(controller,1, 3);
+        detonate(controller,1, SECONDS_OF_INVUL);
     }
 
     @Override
