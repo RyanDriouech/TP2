@@ -198,8 +198,9 @@ public class GameController {
         }
 
         if (showingForces) {
-            var rightmostVisibleDot = Math.ceil((camera.getWorldPosition().getX() + LEVEL_WIDTH) / 50) * 50;
-            var leftmostVisibleDot = Math.floor(camera.getWorldPosition().getX() / 50) * 50;
+            var rightmostVisibleDot = SCREEN_WIDTH /*Math.ceil((camera.getWorldPosition().getX() + LEVEL_WIDTH) / 50) * 50*/;
+            var leftmostVisibleDot = 0 /*Math.floor(camera.getWorldPosition().getX() / 50) * 50*/;
+            //System.out.println(leftmostVisibleDot+", "+rightmostVisibleDot);
             for (double x = leftmostVisibleDot; x < rightmostVisibleDot; x += 50) {
                 for (double y = 0; y < LEVEL_HEIGHT; y += 50) {
                     var positionMonde = new Point2D(x, y);

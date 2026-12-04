@@ -74,9 +74,9 @@ public class Joueur extends GameObject {
         super.updatePhysics(deltaTemps);
         adjustPosition();
         tirerBalle();
-        if (invincible) {
-            System.out.println(lifespan - timeSinceLastHit);
-        }
+        //if (invincible) {
+        //    System.out.println(lifespan - timeSinceLastHit);
+        //}
         if (lifespan - timeSinceLastHit > SECONDS_OF_INVUL) {
             invincible = false;
         }
