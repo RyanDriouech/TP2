@@ -13,7 +13,7 @@ public abstract class GameObject {
     protected Point2D acceleration;
     protected GameController controller;
     protected Image image;
-    protected boolean flaggedForDespawn;
+    private boolean flaggedForDespawn;
 
     protected Point2D taille;
     protected Hitbox hitbox;

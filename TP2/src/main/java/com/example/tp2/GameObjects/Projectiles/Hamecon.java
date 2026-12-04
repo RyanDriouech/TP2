@@ -8,11 +8,14 @@ import javafx.geometry.Point2D;
 import javafx.scene.canvas.GraphicsContext;
 import javafx.scene.paint.Color;
 
+import java.util.ArrayList;
+
 public class Hamecon extends Projectile {
     private static int YROTATION = 0;
     private Point2D positionInitial;
     private Point2D centerOfRotation;
     private double lifespan;
+    private ArrayList<EnemyFish> capturedFish = new ArrayList<>();
 
     private boolean isHooking = false;
 
@@ -54,7 +57,8 @@ public class Hamecon extends Projectile {
     @Override
     protected void damageEnemyFish(EnemyFish enemyFish) {
         hookFish();
-        enemyFish.gettingHooked(position);
+        capturedFish.add(enemyFish);
+        enemyFish.gettingCaptured(this);
     }
 
     public void hookFish() {
@@ -76,6 +80,14 @@ public class Hamecon extends Projectile {
     public void checkForDespawn() {
         if (position.getY() + taille.getY() < camera.getY()) {
             flagForDespawn();
+        }
+    }
+
+    @Override
+    public void flagForDespawn() {
+        super.flagForDespawn();
+        for (EnemyFish fish : capturedFish) {
+            fish.flagForDespawn();
         }
     }
 }

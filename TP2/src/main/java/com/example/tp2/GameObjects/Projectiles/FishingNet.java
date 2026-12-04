@@ -8,13 +8,14 @@ import com.example.tp2.types.Projectiles;
 import javafx.geometry.Point2D;
 import javafx.scene.canvas.GraphicsContext;
 
-import java.util.Random;
+import java.util.ArrayList;
 
 public class FishingNet extends Projectile {
     private double lifespan = 0;
     private double velociteAngle = 0;
 
     private boolean isThrowing = false;
+    private ArrayList<EnemyFish> capturedFish = new ArrayList<>();
 
     public FishingNet(Point2D spawnPosition, GameController controller, GameObject whatFiredIt) {
         super(spawnPosition, controller, "fishing-net.png", whatFiredIt);
@@ -46,13 +47,20 @@ public class FishingNet extends Projectile {
 
     @Override
     protected void damageEnemyFish(EnemyFish enemyFish) {
-        enemyFish.gettingCaptured(new Point2D(position.getX()+taille.getX(), position.getY()));
+        if (!capturedFish.contains(enemyFish)) {
+            capturedFish.add(enemyFish);
+        } else {
+            enemyFish.gettingCaptured(this);
+        }
     }
 
-    public void trowFish() {
+    public void throwFish() {
         if (!isThrowing) {
             this.velocite = new Point2D(400, 200*Math.signum(controller.getJoueur().getVelocite().getY()));
             velociteAngle = 120;
+            for (EnemyFish fish : capturedFish) {
+                fish.gettingThrown();
+            }
         }
         isThrowing = true;
     }
@@ -64,9 +72,7 @@ public class FishingNet extends Projectile {
 
     @Override
     public void checkForDespawn() {
-        if (
-              lifespan > 3
-        ) {
+        if (lifespan > 3) {
             flagForDespawn();
             controller.updateProjectileType(Projectiles.FishingNet);
         }

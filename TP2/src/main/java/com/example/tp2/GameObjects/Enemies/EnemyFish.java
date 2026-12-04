@@ -15,9 +15,9 @@ public class EnemyFish extends Enemy implements Despawnable {
     protected Point2D hookPos;
     protected boolean isHooked = false;
     protected boolean isPulled = false;
-    protected Point2D netPos;
     protected boolean isCaptured = false;//by the net
     protected boolean isThrown = false;
+    protected GameObject captor;
 
     public EnemyFish(double levelNumber, double cameraPositionX, GameController controller) {
         var rng = new Random();
@@ -26,15 +26,18 @@ public class EnemyFish extends Enemy implements Despawnable {
                 tailleY * WIDTH_TO_HEIGHT_RATIO,
                 tailleY
         );
+
         this.position = new Point2D(
                 MainJavaFX.SCREEN_WIDTH - 10 + cameraPositionX,
                 rng.nextDouble(MainJavaFX.SCREEN_HEIGHT / 5, MainJavaFX.SCREEN_HEIGHT * 4 / 5)
         );
+
         this.hitbox = new Hitbox(position.getX(), position.getY(), taille.getX(), taille.getY(), 0);
         this.velocite = new Point2D(
                 -100 * Math.pow(levelNumber, 0.33) - 200,
                 rng.nextDouble(-100, 100)
         );
+
         this.acceleration = new Point2D(-500, 0);
         this.image = ResourcesManager.getFish(taille.getX(), tailleY);
         this.controller = controller;
@@ -46,39 +49,31 @@ public class EnemyFish extends Enemy implements Despawnable {
         return this.DAMAGE;
     }
 
-    public void gettingHooked(Point2D position) {
-        isHooked = true;
-        hookPos = position;
+    public void gettingCaptured(GameObject captor) {
+        if (this.captor != null) {
+            return;
+        }
+
+        this.captor = captor;
+        isCaptured = true;
     }
 
-    public void gettingCaptured(Point2D position) {
-        isCaptured = true;
-        netPos = position;
+    public void gettingThrown() {
+        isThrown = true;
     }
 
     @Override
     protected double updateXPos(double deltaTime) {
-        if (!isHooked && !isCaptured) {
-            return super.updateXPos(deltaTime);
-        } else if (isHooked && !isPulled) {
-            return hookPos.getX();
-        } else if (isCaptured) {
-            System.out.println(netPos);
-            return netPos.getX()-taille.getX();
-        }
-        return position.getX();
+        if (!isCaptured) return super.updateXPos(deltaTime);
+
+        return captor.getCenterPosition().subtract(taille.multiply(0.5)).getX();
     }
 
     @Override
     protected double updateYPos(double deltaTime) {
-        if (!isHooked && !isCaptured) {
-            return super.updateYPos(deltaTime);
-        } else if (isHooked && !isPulled) {
-            return hookPos.getY();
-        } else if (isCaptured) {
-            return netPos.getY();
-        }
-        return position.getY();
+        if (!isCaptured) return super.updateYPos(deltaTime);
+
+        return captor.getCenterPosition().subtract(taille.multiply(0.5)).getY();
     }
 
     @Override
@@ -88,10 +83,9 @@ public class EnemyFish extends Enemy implements Despawnable {
                 controller.getJoueur().takeDamage(DAMAGE, SECONDS_OF_INVUL);
             }
         }
-        if (otherObject instanceof EnemyFish enemyFish) {
-            if (isThrown) {
-                enemyFish.flagForDespawn();
-            }
+
+        if (otherObject instanceof EnemyFish enemyFish && isThrown) {
+            enemyFish.flagForDespawn();
         }
     }
 

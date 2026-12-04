@@ -269,6 +269,8 @@ public class GameController {
             fishingNet = new FishingNet(getJoueur().getPosition(), this, getJoueur());
             addObject(fishingNet);
             System.out.println(fishingNet);
+        } else if (fishingNet != null){
+            fishingNet.flagForDespawn();
         }
     }
 
@@ -308,14 +310,11 @@ public class GameController {
     }
 
     public void spawnProjectile(Point2D projectileSpawn, Projectiles projectile, GameObject whatFiredIt) {
-        switch (projectile) {
-            case FishingNet -> {
-                fishingNet.trowFish();
-            }
-            default -> {
-                var projectileFired = Projectiles.getProjectile(projectile, projectileSpawn, this, whatFiredIt);
-                addObject(projectileFired);
-            }
+        if (projectile == Projectiles.FishingNet) {
+            fishingNet.throwFish();
+        } else {
+            var projectileFired = Projectiles.getProjectile(projectile, projectileSpawn, this, whatFiredIt);
+            addObject(projectileFired);
         }
     }
 
