@@ -4,41 +4,71 @@ import com.example.tp2.GameController;
 import com.example.tp2.GameObjects.Enemies.EnemyFish;
 import com.example.tp2.GameObjects.GameObject;
 import com.example.tp2.UtilitairesDessins;
+import com.example.tp2.types.Projectiles;
 import javafx.geometry.Point2D;
 import javafx.scene.canvas.GraphicsContext;
 
+import java.util.Random;
+
 public class FishingNet extends Projectile {
+    private double lifespan = 0;
+    private double velociteAngle = 0;
+
+    private boolean isThrowing = false;
+
     public FishingNet(Point2D spawnPosition, GameController controller, GameObject whatFiredIt) {
         super(spawnPosition, controller, "fishing-net.png", whatFiredIt);
         this.taille = new Point2D(100, 100);
         this.velocite = new Point2D(0, 0);
         this.acceleration = new Point2D(0, 0);
         this.angle = 90;
-        controller.addObject(this);
     }
 
     @Override
     public void updatePhysics(double deltaTemps) {
-        position = new Point2D(controller.getJoueur().getPosition().getX()-taille.getX(), controller.getJoueur().getPosition().getY()+controller.getJoueur().getTaille().getY());
+        if (!isThrowing) {
+            position = new Point2D(controller.getJoueur().getPosition().getX() - taille.getX(), controller.getJoueur().getPosition().getY() + controller.getJoueur().getTaille().getY());
+        }
+        if (isThrowing) {
+            lifespan += deltaTemps;
+        }
         super.updatePhysics(deltaTemps);
     }
 
     @Override
-    protected void damageEnemyFish(EnemyFish enemyFish) {
-        //captureFish();
-        enemyFish.gettingCaptured(position);
+    protected void updateAngle(double deltaTime) {
+        angle += velociteAngle * deltaTime;
+        if (Math.abs(angle) > 360) {
+            velociteAngle = 0;
+            angle = 0;
+        }
     }
 
-    //public void captureFish() {
-    //    if (!isHooking) {
-    //        positionInitial = new Point2D(position.getX()-centerOfRotation.getX(), position.getY()-centerOfRotation.getY());
-    //        lifespan = 0;
-    //        isHooking = true;
-    //    }
-    //}
+    @Override
+    protected void damageEnemyFish(EnemyFish enemyFish) {
+        enemyFish.gettingCaptured(new Point2D(position.getX()+taille.getX(), position.getY()));
+    }
+
+    public void trowFish() {
+        if (!isThrowing) {
+            this.velocite = new Point2D(400, 200*Math.signum(controller.getJoueur().getVelocite().getY()));
+            velociteAngle = 120;
+        }
+        isThrowing = true;
+    }
 
     @Override
     public void draw(GraphicsContext context) {
         UtilitairesDessins.drawRotatedImage(context, image, position.getX(), position.getY(), taille.getX(), taille.getY(), angle);
+    }
+
+    @Override
+    public void checkForDespawn() {
+        if (
+              lifespan > 3
+        ) {
+            flagForDespawn();
+            controller.updateProjectileType(Projectiles.FishingNet);
+        }
     }
 }

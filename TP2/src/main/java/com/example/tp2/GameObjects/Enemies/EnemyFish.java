@@ -63,7 +63,8 @@ public class EnemyFish extends Enemy implements Despawnable {
         } else if (isHooked && !isPulled) {
             return hookPos.getX();
         } else if (isCaptured) {
-            return netPos.getX();
+            System.out.println(netPos);
+            return netPos.getX()-taille.getX();
         }
         return position.getX();
     }
@@ -75,7 +76,7 @@ public class EnemyFish extends Enemy implements Despawnable {
         } else if (isHooked && !isPulled) {
             return hookPos.getY();
         } else if (isCaptured) {
-            return netPos.getX();
+            return netPos.getY();
         }
         return position.getY();
     }
@@ -83,7 +84,14 @@ public class EnemyFish extends Enemy implements Despawnable {
     @Override
     public void manageCollision(GameObject otherObject) {
         if (otherObject instanceof Joueur) {
-            controller.getJoueur().takeDamage(DAMAGE, SECONDS_OF_INVUL);
+            if (!isCaptured) {
+                controller.getJoueur().takeDamage(DAMAGE, SECONDS_OF_INVUL);
+            }
+        }
+        if (otherObject instanceof EnemyFish enemyFish) {
+            if (isThrown) {
+                enemyFish.flagForDespawn();
+            }
         }
     }
 

@@ -2,6 +2,7 @@ package com.example.tp2;
 
 import com.example.tp2.GameObjects.*;
 import com.example.tp2.GameObjects.Enemies.*;
+import com.example.tp2.GameObjects.Projectiles.FishingNet;
 import com.example.tp2.GameObjects.Projectiles.Projectile;
 import com.example.tp2.types.*;
 import javafx.geometry.Point2D;
@@ -29,6 +30,7 @@ public class GameController {
     private Joueur joueur;
     private Baril baril;
     private SeaMine seaMine;
+    private FishingNet fishingNet;
     private UBoat uBoat;
     private Requin requin;
     private double lastEnemySpawn = 0;
@@ -263,6 +265,11 @@ public class GameController {
 
     public void updateProjectileType(Projectiles projectileType) {
         currentProjectileType = projectileType;
+        if (currentProjectileType == Projectiles.FishingNet) {
+            fishingNet = new FishingNet(getJoueur().getPosition(), this, getJoueur());
+            addObject(fishingNet);
+            System.out.println(fishingNet);
+        }
     }
 
     public Point2D getElectricalField(Point2D objectPos) {
@@ -301,8 +308,15 @@ public class GameController {
     }
 
     public void spawnProjectile(Point2D projectileSpawn, Projectiles projectile, GameObject whatFiredIt) {
-        var projectileFired = Projectiles.getProjectile(projectile, projectileSpawn, this, whatFiredIt);
-        addObject(projectileFired);
+        switch (projectile) {
+            case FishingNet -> {
+                fishingNet.trowFish();
+            }
+            default -> {
+                var projectileFired = Projectiles.getProjectile(projectile, projectileSpawn, this, whatFiredIt);
+                addObject(projectileFired);
+            }
+        }
     }
 
     private void spawnEnemies() {
@@ -392,7 +406,7 @@ public class GameController {
                 case SWITCH_TO_HAMCON -> currentProjectileType = Projectiles.Hamecon;
                 case SWITCH_TO_SHOCK_TORP -> currentProjectileType = Projectiles.ShockwaveTorpedo;
                 case SWITCH_TO_ANCHOR -> currentProjectileType = Projectiles.Anchor;
-                case SWITCH_TO_FISH_NET -> currentProjectileType = Projectiles.FishingNet;
+                case SWITCH_TO_FISH_NET -> updateProjectileType(Projectiles.FishingNet);
                 case REGEN_TO_MAX -> joueur.regenerateMaxHealth();
                 case SKIP_LEVEL -> nextLevel();
                 case SKIP_TO_END -> {
