@@ -127,6 +127,7 @@ public class GameController {
     }
 
     public void loadLevel() {
+        disableCameraLock();
         if (currentLevel == 2) {
             Achievements.NEW_HORIZONS.setObtained(true);
         }
