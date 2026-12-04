@@ -9,6 +9,7 @@ import javafx.geometry.Point2D;
 import javafx.scene.canvas.GraphicsContext;
 import javafx.scene.image.Image;
 import javafx.scene.paint.Color;
+import javafx.scene.text.Font;
 
 public class PopUp extends GameObject implements Despawnable {
     private String titre;
@@ -25,25 +26,31 @@ public class PopUp extends GameObject implements Despawnable {
         this.titre = achievement.getName();
         this.image = achievement.getImage();
 
-        this.taille = new Point2D(50, 50);
+        double ratio = image.getWidth()/image.getHeight();
+        this.taille = new Point2D(ratio*50, 50);
         this.position = new Point2D(MainJavaFX.SCREEN_WIDTH, 0);
         this.velocite = new Point2D(0, 0);
         this.acceleration = new Point2D(0, 0);
+        updateHitbox();
     }
 
     @Override
     protected double updateXPos(double deltaTime) {
         lifespan += deltaTime;
-        double intensite = taille.getX()/(duration/2);
-        return intensite*Math.abs(lifespan-duration/2)+controller.getCamera().getX()+MainJavaFX.SCREEN_WIDTH-taille.getX();
+        double intensite = taille.getX()*2/(duration/2);
+        return intensite*Math.abs(lifespan-duration/2)+controller.getCamera().getX()+MainJavaFX.SCREEN_WIDTH-(taille.getX()*2);
     }
 
     @Override
     public void draw(GraphicsContext context) {
-        double ratio = image.getWidth()/image.getHeight();
+        context.setFill(Color.color(0.2, 0.2, 0.2, 1));
+        context.fillRect(position.getX(), position.getY(), 2*taille.getX(), taille.getY()+19);
+
         context.setFill(Color.WHITE);
-        context.fillText(titre, position.getX(), position.getY());
-        UtilitairesDessins.drawRotatedImage(context, image, position.getX(), position.getY(), ratio*taille.getY(), taille.getY(), 0);
+        context.setFont(Font.font(20));
+        context.fillText(titre, position.getX()+3, position.getY()+19);
+
+        UtilitairesDessins.drawRotatedImage(context, image, position.getX()+3, position.getY()+19, taille.getX(), taille.getY(), 0);
     }
 
     @Override

@@ -88,7 +88,7 @@ public class Requin extends Enemy implements Despawnable {
         super.takeDamage(damage, addedSecondsOfInvul);
         if (this.healthPoints == 0) {
             flagForDespawn();
-            Achievements.SHARK_HUNTER.setObtained(true);
+            controller.getAchievement(Achievements.SHARK_HUNTER);
         }
         if (preparing) {
             preparationStartingTime = lifespan;

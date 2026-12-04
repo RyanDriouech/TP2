@@ -12,7 +12,7 @@ public enum Projectiles {
     EtoileDeMer(1,0.5,1),
     TrioHippocampes(1,1.5,0.5),
     BoiteSardines(2,1,1.5),
-    Hamecon(0.5, 3, 1),
+    Hamecon(0.5, 1.5, 1),
     Anchor(5, 3, 2.5),
     ShockwaveTorpedo(5, 2, 2.5),
     FishingNet(0, 2, 2);

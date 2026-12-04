@@ -129,10 +129,10 @@ public class GameController {
     public void loadLevel() {
         disableCameraLock();
         if (currentLevel == 2) {
-            Achievements.NEW_HORIZONS.setObtained(true);
+            getAchievement(Achievements.NEW_HORIZONS);
         }
         if (currentLevel == 6) {
-            Achievements.FLEE_MASTER.setObtained(true);
+            getAchievement(Achievements.FLEE_MASTER);
         }
 
         bossSpawned = false;
@@ -462,6 +462,11 @@ public class GameController {
                 keybind.setCode(saveData.keybinds[i]);
             }
         }
+    }
+
+    public void getAchievement(Achievements achievement) {
+        achievement.setObtained(true);
+        addObject(new PopUp(achievement));
     }
 
     public boolean isCameraLocked() {

@@ -308,7 +308,7 @@ public class UBoat extends Enemy {
         if (this.healthPoints == 0) {
             flagForDespawn();
             controller.disableCameraLock();
-            Achievements.SUBMARINE_DESTROYER.setObtained(true);
+            controller.getAchievement(Achievements.SUBMARINE_DESTROYER);
         }
     }
 
