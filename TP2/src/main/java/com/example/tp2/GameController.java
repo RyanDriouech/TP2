@@ -425,6 +425,7 @@ public class GameController {
                         showingPlayerForces = true;
                     }
                 }
+                case SHOW_POP_UP -> addObject(new PopUp(Achievements.SHARK_HUNTER));
                 default -> System.out.println("Warning: Functionality not implemented for: " + keybind);
             }
         }

@@ -26,6 +26,14 @@ public enum Achievements {
             ResourcesManager.getImageFromPackage("/enemies/uboat.png"),
     };
 
+    public String getName() {
+        return names[this.ordinal()];
+    }
+
+    public Image getImage() {
+        return images[this.ordinal()];
+    }
+
     public static String toJson() {
         String string = "";
         for (Achievements achievement: Achievements.values()) {

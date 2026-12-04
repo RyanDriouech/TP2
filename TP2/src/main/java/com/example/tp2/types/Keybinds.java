@@ -17,6 +17,7 @@ public enum Keybinds {
     SKIP_TO_END(KeyCode.Y, "Skip to Level End"),
     TAKE_DAMAGE(KeyCode.BACK_SPACE, "Take Damage"),
     SHOW_ELEC_FORCES(KeyCode.F, "Show Forces"),
+    SHOW_POP_UP(KeyCode.TAB, "Generate pop-up"),
 
     //DEBUG: SWITCH PROJECTILES
     SWITCH_TO_ETOILE(KeyCode.Q, "Etoile"),
