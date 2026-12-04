@@ -21,9 +21,9 @@ public enum Achievements {
 
     public static Image[] images = {
             ResourcesManager.getImageFromPackage("/decor/decor2.png"),
-            new Image("shark.png"),
-            new Image("shark.png"),
-            new Image("uboat.png"),
+            ResourcesManager.getImageFromPackage("/enemies/shark.png"),
+            ResourcesManager.getImageFromPackage("/enemies/shark.png"),
+            ResourcesManager.getImageFromPackage("/enemies/uboat.png"),
     };
 
     public static String toJson() {

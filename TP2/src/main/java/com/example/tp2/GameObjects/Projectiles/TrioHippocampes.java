@@ -19,7 +19,7 @@ public class TrioHippocampes extends Projectile {
 
     public TrioHippocampes(Point2D position, GameController controller, GameObject whatFiredIt, boolean PLACEHOLDER) {
         super(position, controller, "hippocampe.png", whatFiredIt);
-        this.velocite = new Point2D(500, 0);
+        this.velocite = new Point2D(800, 0);
 
         Random rng = new Random();
         this.amplitude = rng.nextInt(30, 61);

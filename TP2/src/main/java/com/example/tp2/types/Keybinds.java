@@ -24,7 +24,8 @@ public enum Keybinds {
     SWITCH_TO_SARDINES(KeyCode.E,   "Boites"),
     SWITCH_TO_HAMCON(KeyCode.EQUALS, "Hamecon"),
     SWITCH_TO_SHOCK_TORP(KeyCode.O, "Shockwave Torpedo"),
-    SWITCH_TO_ANCHOR(KeyCode.Z,  "Anchor");
+    SWITCH_TO_ANCHOR(KeyCode.Z,  "Anchor"),
+    SWITCH_TO_FISH_NET(KeyCode.J,  "Fishing net");
 
     private KeyCode code;
     private String description;

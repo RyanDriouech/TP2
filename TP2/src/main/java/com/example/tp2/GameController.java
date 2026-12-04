@@ -394,6 +394,7 @@ public class GameController {
                 case SWITCH_TO_HAMCON -> currentProjectileType = Projectiles.Hamecon;
                 case SWITCH_TO_SHOCK_TORP -> currentProjectileType = Projectiles.ShockwaveTorpedo;
                 case SWITCH_TO_ANCHOR -> currentProjectileType = Projectiles.Anchor;
+                case SWITCH_TO_FISH_NET -> currentProjectileType = Projectiles.FishingNet;
                 case REGEN_TO_MAX -> joueur.regenerateMaxHealth();
                 case SKIP_LEVEL -> nextLevel();
                 case SKIP_TO_END -> {

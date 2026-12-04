@@ -2,10 +2,8 @@ package com.example.tp2;
 
 import javafx.scene.image.Image;
 
-import java.io.FileReader;
 import java.io.IOException;
 import java.io.InputStream;
-import java.io.Reader;
 import java.net.URISyntaxException;
 import java.net.URL;
 import java.nio.file.Files;
@@ -85,9 +83,9 @@ public class ResourcesManager {
      */
     public static Image getFish(double xSize, double ySize) {
         var rng = new Random();
-        int len = getPackageLength("/poissons", 1);
+        int len = getPackageLength("/enemies/poissons", 1);
         int nbpoissons = rng.nextInt(1, len + 1);
-        return getResizedImageFromPackage("/poissons/poisson" + nbpoissons + ".png", xSize, ySize);
+        return getResizedImageFromPackage("/enemies/poissons/poisson" + nbpoissons + ".png", xSize, ySize);
     }
 
     /**

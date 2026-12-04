@@ -14,7 +14,8 @@ public enum Projectiles {
     BoiteSardines(2,1,1.5),
     Hamecon(0.5, 3, 1),
     Anchor(5, 3, 2.5),
-    ShockwaveTorpedo(5, 2, 2.5);
+    ShockwaveTorpedo(5, 2, 2.5),
+    FishingNet(0, 2, 2);
 
     private double cooldown;
     private double damage;
@@ -51,6 +52,9 @@ public enum Projectiles {
             case ShockwaveTorpedo -> {
                 return imagePath + "/shockwaveTorpedo_icon.png";
             }
+            case FishingNet -> {
+                return imagePath + "/fishing-net.png";
+            }
             default -> {
                 return "null.png";
             }
@@ -76,6 +80,9 @@ public enum Projectiles {
             }
             case ShockwaveTorpedo -> {
                 return new ShockwaveTorpedo(position, controller, whatFiredIt);
+            }
+            case FishingNet -> {
+                return new FishingNet(position, controller, whatFiredIt);
             }
             default -> {
                 return new Projectile(position, controller, "null", whatFiredIt);

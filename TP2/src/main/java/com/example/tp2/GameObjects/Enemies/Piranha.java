@@ -2,6 +2,7 @@ package com.example.tp2.GameObjects.Enemies;
 
 import com.example.tp2.GameController;
 import com.example.tp2.MainJavaFX;
+import com.example.tp2.ResourcesManager;
 import com.example.tp2.UtilitairesDessins;
 import javafx.geometry.Point2D;
 import javafx.scene.canvas.GraphicsContext;
@@ -16,7 +17,7 @@ public class Piranha extends EnemyFish {
 
     public Piranha(double levelNumber, GameController controller) {
         super(levelNumber, controller.getCamera().getX(), controller);
-        this.image = new Image("piranha.png", 120, 104, true, true);
+        this.image = ResourcesManager.getResizedImageFromPackage("/enemies/piranha.png", 120, 104);
         this.taille = new Point2D(image.getWidth(), image.getHeight());
         this.healthPoints = 2;
     }

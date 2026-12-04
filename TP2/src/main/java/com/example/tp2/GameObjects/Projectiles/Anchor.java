@@ -42,7 +42,7 @@ public class Anchor extends Projectile {
 
     @Override
     public void draw(GraphicsContext context) {
-        UtilitairesDessins.drawRotatedImage(context, image, position.getX(), position.getY(), 150, 150, angle);
+        UtilitairesDessins.drawRotatedImage(context, image, position.getX(), position.getY(), taille.getX(), taille.getY(), angle);
     }
 
     @Override

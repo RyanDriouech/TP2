@@ -3,6 +3,7 @@ package com.example.tp2.GameObjects.Enemies;
 import com.example.tp2.GameController;
 import com.example.tp2.GameObjects.GameObject;
 import com.example.tp2.GameObjects.Joueur;
+import com.example.tp2.ResourcesManager;
 import com.example.tp2.types.Achievements;
 import javafx.geometry.Point2D;
 import javafx.scene.image.Image;
@@ -12,7 +13,7 @@ public class Pufferfish extends EnemyFish {
 
     public Pufferfish(double levelNumber, GameController controller) {
         super(levelNumber, controller.getCamera().getX(), controller);
-        this.image = new Image("pufferfish.png", 60, 52, true, true);
+        this.image = ResourcesManager.getResizedImageFromPackage("/enemies/pufferfish.png", 60, 52);
         this.taille = new Point2D(image.getWidth(), image.getHeight());
         this.healthPoints = 1;
         this.DAMAGE = 10;

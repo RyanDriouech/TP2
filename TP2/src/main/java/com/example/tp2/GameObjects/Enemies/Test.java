@@ -3,6 +3,7 @@ package com.example.tp2.GameObjects.Enemies;
 import com.example.tp2.GameObjects.GameObject;
 import com.example.tp2.Hitbox;
 import com.example.tp2.MainJavaFX;
+import com.example.tp2.ResourcesManager;
 import javafx.geometry.Point2D;
 import javafx.scene.image.Image;
 
@@ -16,7 +17,7 @@ public class Test extends Enemy {
     public Test(double cameraPositionX) {
         var rng = new Random();
         this.healthPoints = 100;
-        this.image = new Image("horrible.png");
+        this.image = ResourcesManager.getImageFromPackage("horrible.png");
         this.taille = new Point2D(image.getWidth(), image.getHeight());
         this.position = new Point2D(
                 cameraPositionX,

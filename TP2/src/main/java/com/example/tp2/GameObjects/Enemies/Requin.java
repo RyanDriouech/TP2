@@ -39,7 +39,7 @@ public class Requin extends Enemy implements Despawnable {
         var rng = new Random();
         this.maxHealth = 100;
         this.healthPoints = maxHealth;
-        this.image = new Image("shark.png");
+        this.image = ResourcesManager.getImageFromPackage("/enemies/shark.png");
         this.taille = new Point2D(image.getWidth(), image.getHeight());
         this.position = new Point2D(
                 camera.getX()-taille.getX()-100,
@@ -49,7 +49,7 @@ public class Requin extends Enemy implements Despawnable {
         this.velocite = new Point2D(0,0);
         this.acceleration = new Point2D(0,0);
         this.charge = 0;
-        this.eyeImage = new Image("eyeShark.png");
+        this.eyeImage = ResourcesManager.getImageFromPackage("/enemies/eyeShark.png");
         this.eyePosition = new Point2D(163, 8);
     }
 

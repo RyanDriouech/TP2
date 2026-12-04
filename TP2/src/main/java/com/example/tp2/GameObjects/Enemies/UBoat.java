@@ -1,12 +1,9 @@
 package com.example.tp2.GameObjects.Enemies;
 
-import com.example.tp2.Camera;
+import com.example.tp2.*;
 import com.example.tp2.GameObjects.GameObject;
 import com.example.tp2.GameObjects.Projectiles.*;
 import com.example.tp2.GameObjects.SeaMine;
-import com.example.tp2.Hitbox;
-import com.example.tp2.MainJavaFX;
-import com.example.tp2.MusicSystemManager;
 import com.example.tp2.types.Achievements;
 import com.example.tp2.types.Music;
 import com.example.tp2.types.Projectiles;
@@ -93,7 +90,7 @@ public class UBoat extends Enemy {
         var cameraPositionX = camera.getX();
         this.maxHealth = 75;
         regenerateMaxHealth();
-        this.image = new Image("uboat.png");
+        this.image = ResourcesManager.getImageFromPackage("/enemies/uboat.png");
         this.taille = new Point2D(image.getWidth(), image.getHeight());
         this.phase1DefXPos = MainJavaFX.SCREEN_WIDTH * 2/3 + cameraPositionX;
 
