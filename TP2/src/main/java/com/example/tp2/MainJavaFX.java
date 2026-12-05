@@ -136,9 +136,7 @@ public class MainJavaFX extends Application {
 
             Button btnRetour = new Button("Retour");
 
-            btnOptions.setOnAction(event -> {
-                loadOptions();
-            });
+            btnOptions.setOnAction(_ -> loadOptions());
             btnRetour.setOnAction(_ -> {
                 paused = false;
                 loadPausedMenu();
@@ -169,14 +167,9 @@ public class MainJavaFX extends Application {
         Label lVolume = new Label("Volume : " + Math.round(musicVolumeSlider.getValue()));
         lVolume.setTextFill(Color.WHITE);
 
-        musicVolumeSlider.setOnMouseDragged(_ -> {
-            controller.getMusicSystemManager().setVolume(musicVolumeSlider.getValue() / 100);
-            lVolume.setText("Volume : " + Math.round(musicVolumeSlider.getValue()));
-        });
-
-        musicVolumeSlider.setOnMouseClicked(_ -> {
-            controller.getMusicSystemManager().setVolume(musicVolumeSlider.getValue() / 100);
-            lVolume.setText("Volume : " + Math.round(musicVolumeSlider.getValue()));
+        musicVolumeSlider.valueProperty().addListener((observable, oldVolume, newVolume) -> {
+            controller.getMusicSystemManager().setVolume(newVolume.doubleValue() / 100);
+            lVolume.setText("Volume : " + Math.round(newVolume.doubleValue()));
         });
 
         Button btnKeybinds = new Button("Change keybinds");
