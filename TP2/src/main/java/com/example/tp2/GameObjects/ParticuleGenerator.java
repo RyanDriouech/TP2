@@ -131,7 +131,7 @@ public class ParticuleGenerator extends GameObject implements Despawnable {
             this.position = new Point2D(spawnPosition.getX()-radius, spawnPosition.getY()-radius);
             this.velocite = new Point2D(0, 0);
             this.acceleration = acceleration;
-            this.endPosition = new Point2D(endPosition.getX()-radius, endPosition.getY()-radius);;
+            this.endPosition = new Point2D(endPosition.getX()-radius, endPosition.getY()-radius);
             this.duration = duration;
             this.particuleGenerator = particuleGenerator;
         }

@@ -45,10 +45,6 @@ public class EnemyFish extends Enemy implements Despawnable {
         this.camera = controller.getCamera();
     }
 
-    public double getDAMAGE() {
-        return this.DAMAGE;
-    }
-
     public void gettingCaptured(GameObject captor) {
         if (this.captor != null) {
             return;

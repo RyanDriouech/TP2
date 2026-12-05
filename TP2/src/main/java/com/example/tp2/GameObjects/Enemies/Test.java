@@ -5,14 +5,12 @@ import com.example.tp2.Hitbox;
 import com.example.tp2.MainJavaFX;
 import com.example.tp2.ResourcesManager;
 import javafx.geometry.Point2D;
-import javafx.scene.image.Image;
 
 import java.util.Random;
 
 public class Test extends Enemy {
     private double angleVelocity;
     private double angleAcceleration;
-    private double lifespan;
 
     public Test(double cameraPositionX) {
         var rng = new Random();

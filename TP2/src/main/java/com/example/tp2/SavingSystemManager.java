@@ -24,8 +24,7 @@ public class SavingSystemManager {
 
     public SaveData loadData() {
         try (Reader reader = new InputStreamReader(ResourcesManager.getInputStream("/save.json"))) {
-            SaveData saveData = gson.fromJson(reader, SaveData.class);
-            return saveData;
+            return gson.fromJson(reader, SaveData.class);
         } catch (Exception e) {
             System.out.println("The lecture of badges has been interrupted, cause : " + e.getMessage());
             return null;

@@ -14,16 +14,12 @@ import static com.example.tp2.MainJavaFX.SCREEN_HEIGHT;
 public class Anchor extends Projectile {
     private final double DAMAGE = 5;
     private final double SECONDS_OF_INVUL = 0.5;
-
-    private Point2D centerPositionJoueur;
-
     private boolean hasTouched = false;
 
     public Anchor(Point2D spawnPosition, GameController controller, GameObject whatFiredIt) {
         super(spawnPosition, controller, "anchor.png", whatFiredIt);
         this.taille = new Point2D(175, 175);
         this.position = new Point2D(spawnPosition.getX() - taille.getY() / 2, spawnPosition.getY() - taille.getY() / 2);
-        this.centerPositionJoueur = spawnPosition;
         this.velocite = new Point2D(0, 400);
         this.acceleration = new Point2D(0, 400);
     }

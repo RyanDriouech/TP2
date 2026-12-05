@@ -1,10 +1,7 @@
 package com.example.tp2.GameObjects.Enemies;
 
 import com.example.tp2.GameController;
-import com.example.tp2.GameObjects.GameObject;
-import com.example.tp2.GameObjects.Joueur;
 import com.example.tp2.ResourcesManager;
-import com.example.tp2.types.Achievements;
 import javafx.geometry.Point2D;
 import javafx.scene.image.Image;
 

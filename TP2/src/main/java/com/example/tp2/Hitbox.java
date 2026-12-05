@@ -87,10 +87,8 @@ public class Hitbox {
         for (int i = 0; i < 4; i++) {
             double xr = UtilitairesDessins.rotateShape(cx, -cy, angle).getX() + fx[i] * w / 2;
             double yr = -UtilitairesDessins.rotateShape(cx, -cy, angle).getY() + fy[i] * h / 2;
-            double cxr = xr/*+(w/2)*/;
-            double cyr = yr/*+(h/2)*/;
-            xPoints[i] = UtilitairesDessins.rotateShape(cxr, -cyr, -angle).getX()/* + fx[i] * w / 2*/;
-            yPoints[i] = -UtilitairesDessins.rotateShape(cxr, -cyr, -angle).getY()/* + fy[i] * h / 2*/;
+            xPoints[i] = UtilitairesDessins.rotateShape(xr, -yr, -angle).getX();
+            yPoints[i] = -UtilitairesDessins.rotateShape(xr, -yr, -angle).getY();
         }
     }
 

@@ -11,7 +11,7 @@ public class Explosion extends GameObject implements Despawnable, Collidable {
     private double lifespan = 0;
     private double lifeDuration;
     private double damage;
-    private double secondsOfInvul = 2;
+    private double secondsOfInvul;
 
     public Explosion(Point2D position, double size, double damage, double lifeDuration, double secondsOfInvul) {
         this.velocite = new Point2D(0, 0);
@@ -21,6 +21,7 @@ public class Explosion extends GameObject implements Despawnable, Collidable {
         this.position = position.subtract(taille.multiply(0.5));
         this.damage = damage;
         this.hitbox = new Hitbox(this.position.getX(), this.position.getY(), taille.getX(), taille.getY(), 0);
+        this.secondsOfInvul = secondsOfInvul;
         this.lifeDuration = lifeDuration;
     }
 

@@ -167,7 +167,7 @@ public class MainJavaFX extends Application {
         Label lVolume = new Label("Volume : " + Math.round(musicVolumeSlider.getValue()));
         lVolume.setTextFill(Color.WHITE);
 
-        musicVolumeSlider.valueProperty().addListener((observable, oldVolume, newVolume) -> {
+        musicVolumeSlider.valueProperty().addListener((_, _, newVolume) -> {
             controller.getMusicSystemManager().setVolume(newVolume.doubleValue() / 100);
             lVolume.setText("Volume : " + Math.round(newVolume.doubleValue()));
         });

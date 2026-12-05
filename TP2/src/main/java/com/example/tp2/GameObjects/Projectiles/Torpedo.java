@@ -2,9 +2,7 @@ package com.example.tp2.GameObjects.Projectiles;
 
 import com.example.tp2.Explodable;
 import com.example.tp2.GameController;
-import com.example.tp2.GameObjects.DamageableObject;
 import com.example.tp2.GameObjects.GameObject;
-import com.example.tp2.GameObjects.Joueur;
 import javafx.geometry.Point2D;
 
 public abstract class Torpedo extends Projectile implements Explodable {

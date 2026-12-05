@@ -5,10 +5,7 @@ import com.example.tp2.GameObjects.GameObject;
 import com.example.tp2.GameObjects.Projectiles.*;
 import com.example.tp2.GameObjects.SeaMine;
 import com.example.tp2.types.Achievements;
-import com.example.tp2.types.Music;
-import com.example.tp2.types.Projectiles;
 import javafx.geometry.Point2D;
-import javafx.scene.image.Image;
 
 import java.util.ArrayList;
 import java.util.LinkedList;
@@ -58,7 +55,7 @@ public class UBoat extends Enemy {
         MG(0.05,15),
         MINES(5,1);
 
-        private double defCooldown;
+        private final double defCooldown;
         private double cooldownRemaining = 0;
         private double totalShots;
         private double shotsTaken = 0;

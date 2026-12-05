@@ -68,8 +68,7 @@ public class ResourcesManager {
             URL url = ResourcesManager.class.getResource(packageName);
             Path path = Paths.get(url.toURI());
 
-            int length = (int) Files.list(path).count();
-            return length;
+            return (int) Files.list(path).count();
         } catch (URISyntaxException | IOException e) {
             return nbError;
         }

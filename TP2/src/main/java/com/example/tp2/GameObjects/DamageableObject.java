@@ -20,10 +20,6 @@ public abstract class DamageableObject extends GameObject {
         }
     }
 
-    public void setHealthPoints(double healthPoints) {
-        this.healthPoints = healthPoints;
-    }
-
     public double getPercentageHealth() {
         return healthPoints / maxHealth;
     }
