@@ -11,7 +11,7 @@ public class MusicSystemManager {
     private double volume = 1;
 
     public double getVolume() {
-        return volume;
+        return volume * 100;
     }
 
     public void play(String resourceName) {

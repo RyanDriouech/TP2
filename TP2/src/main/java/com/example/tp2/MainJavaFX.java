@@ -115,7 +115,7 @@ public class MainJavaFX extends Application {
 
         scene.setOnKeyReleased(e -> Input.setKeyPressed(e.getCode(), false));
 
-        scene.setOnMousePressed(e -> System.out.println("x : "+e.getX()+", y : "+e.getY()));
+        scene.setOnMousePressed(e -> System.out.println("x : " + e.getX() + ", y : " + e.getY()));
     }
 
     private void loadPausedMenu() {
@@ -136,8 +136,10 @@ public class MainJavaFX extends Application {
 
             Button btnRetour = new Button("Retour");
 
-            btnOptions.setOnAction(event -> {loadOptions();});
-            btnRetour.setOnAction(_ ->{
+            btnOptions.setOnAction(event -> {
+                loadOptions();
+            });
+            btnRetour.setOnAction(_ -> {
                 paused = false;
                 loadPausedMenu();
             });
@@ -160,15 +162,21 @@ public class MainJavaFX extends Application {
         titre.setFont(Font.font(64));
         titre.setTextFill(Color.WHITE);
 
-        Slider musicVolumeSlider = new Slider(0, 1, controller.getMusicSystemManager().getVolume());
+        Slider musicVolumeSlider = new Slider(0, 100, controller.getMusicSystemManager().getVolume());
+        musicVolumeSlider.adjustValue(controller.getMusicSystemManager().getVolume());
         musicVolumeSlider.setMaxWidth(300);
 
-        Label lVolume = new Label("Volume : "+musicVolumeSlider.getValue());
+        Label lVolume = new Label("Volume : " + Math.round(musicVolumeSlider.getValue()));
         lVolume.setTextFill(Color.WHITE);
 
         musicVolumeSlider.setOnMouseDragged(_ -> {
-            controller.getMusicSystemManager().setVolume(musicVolumeSlider.getValue());
-            lVolume.setText("Volume : "+musicVolumeSlider.getValue());
+            controller.getMusicSystemManager().setVolume(musicVolumeSlider.getValue() / 100);
+            lVolume.setText("Volume : " + Math.round(musicVolumeSlider.getValue()));
+        });
+
+        musicVolumeSlider.setOnMouseClicked(_ -> {
+            controller.getMusicSystemManager().setVolume(musicVolumeSlider.getValue() / 100);
+            lVolume.setText("Volume : " + Math.round(musicVolumeSlider.getValue()));
         });
 
         Button btnKeybinds = new Button("Change keybinds");
@@ -179,7 +187,7 @@ public class MainJavaFX extends Application {
 
         btnKeybinds.setOnAction(_ -> loadKeybindsMenu());
         btnSkin.setOnAction(_ -> loadSkinMenu());
-        btnRetour.setOnAction(_ ->{
+        btnRetour.setOnAction(_ -> {
             if (paused) {
                 loadPausedMenu();
             } else {
@@ -271,7 +279,7 @@ public class MainJavaFX extends Application {
                     keybind.setCode(keyEvent.getCode());
                 }
                 btnKeybind.setText(keybind.getCode().toString());
-                for (Keybinds keybinds: Keybinds.values()) {
+                for (Keybinds keybinds : Keybinds.values()) {
                     if (keybind == keybinds && keybind.getCode() != keyEvent.getCode()) {
                         btnKeybind.setTextFill(Color.RED);
                     }
@@ -460,7 +468,7 @@ public class MainJavaFX extends Application {
         StatsBox.getChildren().add(titre);
 
         Label lmaxLevel = new Label("Max level : " + controller.getMaxLevel());
-        lmaxLevel.setFont(Font.font( 20));
+        lmaxLevel.setFont(Font.font(20));
         lmaxLevel.setTextFill(Color.WHITE);
 
         StatsBox.getChildren().add(lmaxLevel);
@@ -635,7 +643,7 @@ public class MainJavaFX extends Application {
         GUIContext.fillText("NB Poissons: " + controller.getNbFish(), 20, 80);
         GUIContext.fillText("NB Projectiles:  " + controller.getNbProjectiles(), 20, 100);
         GUIContext.fillText("Position Gontrand: " + (controller.getJoueur().getPosition().getX() * 100 / levelWidth) + "%", 20, 120);
-        GUIContext.fillText("Vie UBoat : " + (controller.getuBoat().getPercentageHealth()*100) + "%", 20, 140);
+        GUIContext.fillText("Vie UBoat : " + (controller.getuBoat().getPercentageHealth() * 100) + "%", 20, 140);
     }
 
     public static double getLevelWidth() {
