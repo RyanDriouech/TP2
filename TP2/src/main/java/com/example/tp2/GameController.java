@@ -128,12 +128,6 @@ public class GameController {
 
     public void loadLevel() {
         disableCameraLock();
-        if (currentLevel == 2) {
-            getAchievement(Achievements.NEW_HORIZONS);
-        }
-        if (currentLevel == 6) {
-            getAchievement(Achievements.FLEE_MASTER);
-        }
 
         bossSpawned = false;
         updateSpawnCooldown();
@@ -153,6 +147,13 @@ public class GameController {
         if (currentProjectileType == Projectiles.FishingNet) {
             fishingNet = new FishingNet(joueur.getPosition(), this, joueur);
             addObject(fishingNet);
+        }
+
+        if (currentLevel == 2) {
+            getAchievement(Achievements.NEW_HORIZONS);
+        }
+        if (currentLevel == 6) {
+            getAchievement(Achievements.FLEE_MASTER);
         }
 
         if (maxLevel < currentLevel) {
@@ -246,7 +247,7 @@ public class GameController {
             }
         }
 
-        if (time < START_LEVEL_TIME_PERIOD) {
+        if (time < START_LEVEL_TIME_PERIOD && !gameOver) {
             vue.loadLevel(currentLevel);
         }
     }
