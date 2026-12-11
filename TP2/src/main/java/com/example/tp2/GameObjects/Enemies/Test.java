@@ -15,7 +15,7 @@ public class Test extends Enemy {
     public Test(double cameraPositionX) {
         var rng = new Random();
         this.healthPoints = 100;
-        this.image = ResourcesManager.getImageFromPackage("horrible.png");
+        this.image = ResourcesManager.getImageFromPackage("/enemies/horrible.png");
         this.taille = new Point2D(image.getWidth(), image.getHeight());
         this.position = new Point2D(
                 cameraPositionX,

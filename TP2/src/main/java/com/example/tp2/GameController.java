@@ -348,6 +348,14 @@ public class GameController {
             }
         }
 
+        if (currentLevel > 10) {
+            var numCrabs = rng.nextInt(0, 2);
+            for (int i = 0; i < numCrabs; i++) {
+                var enemy = new Crab(currentLevel, this);
+                addObject(enemy);
+            }
+        }
+
         if (!objects.contains(seaMine) && camera.getX() < levelWidth - SCREEN_WIDTH - 10) {
             seaMine = new SeaMine(this, true);
             addObject(seaMine);

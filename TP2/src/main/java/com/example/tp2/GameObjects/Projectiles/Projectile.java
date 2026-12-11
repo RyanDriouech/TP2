@@ -2,10 +2,7 @@ package com.example.tp2.GameObjects.Projectiles;
 
 import com.example.tp2.*;
 import com.example.tp2.GameObjects.*;
-import com.example.tp2.GameObjects.Enemies.EnemyFish;
-import com.example.tp2.GameObjects.Enemies.Pufferfish;
-import com.example.tp2.GameObjects.Enemies.Requin;
-import com.example.tp2.GameObjects.Enemies.UBoat;
+import com.example.tp2.GameObjects.Enemies.*;
 import javafx.geometry.Point2D;
 
 import static com.example.tp2.MainJavaFX.SCREEN_WIDTH;
@@ -43,6 +40,10 @@ public class Projectile extends GameObject implements Collidable, Despawnable {
     protected void damageEnemyFish(EnemyFish enemyFish) {
         if (enemyFish instanceof Pufferfish pufferfish) {
             pufferfish.takeDamage(this.damage, this.secondsOfInvul);
+            return;
+        }
+        if (enemyFish instanceof Crab crab) {
+            crab.takeDamage(this.damage, this.secondsOfInvul);
             return;
         }
         enemyFish.flagForDespawn();
