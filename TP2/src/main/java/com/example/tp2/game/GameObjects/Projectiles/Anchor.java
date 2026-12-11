@@ -1,0 +1,75 @@
+package com.example.tp2.game.GameObjects.Projectiles;
+
+import com.example.tp2.game.GameController;
+import com.example.tp2.game.GameObjects.Enemies.Enemy;
+import com.example.tp2.game.GameObjects.GameObject;
+import com.example.tp2.game.GameObjects.Enemies.Requin;
+import com.example.tp2.game.GameObjects.Enemies.UBoat;
+import com.example.tp2.game.UtilitairesDessins;
+import javafx.geometry.Point2D;
+import javafx.scene.canvas.GraphicsContext;
+
+import static com.example.tp2.game.MainJavaFX.SCREEN_HEIGHT;
+
+public class Anchor extends Projectile {
+    private final double DAMAGE = 5;
+    private final double SECONDS_OF_INVUL = 0.5;
+    private boolean hasTouched = false;
+
+    public Anchor(Point2D spawnPosition, GameController controller, GameObject whatFiredIt) {
+        super(spawnPosition, controller, "anchor.png", whatFiredIt);
+        this.taille = new Point2D(175, 175);
+        this.position = new Point2D(spawnPosition.getX() - taille.getY() / 2, spawnPosition.getY() - taille.getY() / 2);
+        this.velocite = new Point2D(0, 400);
+        this.acceleration = new Point2D(0, 400);
+    }
+
+    @Override
+    protected void updateVelocity(double deltaTemps) {
+        controller.getJoueur().setAnchored(true);
+        controller.getJoueur().setPosition(
+            new Point2D(
+                    getCenterPosition().getX() - controller.getJoueur().getTaille().getX() / 2,
+                    getCenterPosition().getY() - controller.getJoueur().getTaille().getY() / 2
+            )
+        );
+        super.updateVelocity(deltaTemps);
+    }
+
+    @Override
+    public void draw(GraphicsContext context) {
+        UtilitairesDessins.drawRotatedImage(context, image, position.getX(), position.getY(), taille.getX(), taille.getY(), angle);
+    }
+
+    @Override
+    public void manageCollision(GameObject otherObject) {
+        super.manageCollision(otherObject);
+        if (otherObject instanceof Enemy) {hasTouched = true;}
+    }
+
+    @Override
+    protected void damageUBoat(UBoat uBoat) {
+        super.damageUBoat(uBoat);
+        controller.getJoueur().setAnchored(false);
+    }
+
+    @Override
+    protected void damageRequin(Requin requin) {
+        super.damageRequin(requin);
+        controller.getJoueur().setAnchored(false);
+    }
+
+    @Override
+    public void checkForDespawn() {
+        if (getCenterPosition().getY() <= camera.getY() + SCREEN_HEIGHT) {
+            return;
+        }
+
+        flagForDespawn();
+        controller.getJoueur().setAnchored(false);
+
+        if (!hasTouched) {
+            controller.getJoueur().takeDamage(DAMAGE, SECONDS_OF_INVUL);
+        }
+    }
+}
