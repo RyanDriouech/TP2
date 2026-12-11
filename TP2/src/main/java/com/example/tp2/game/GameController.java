@@ -344,8 +344,17 @@ public class GameController {
             if (obj.has("estOuvert")) {
                 return context.deserialize(json, Baril.class);
             }
-            if (obj.has("CHARGE") || obj.has("healthPoints")) {
+            if (obj.has("ACCELERATION_RATE")) {
                 return context.deserialize(json, Joueur.class);
+            }
+            if (obj.has("WIDTH_TO_HEIGHT_RATIO")) {
+                if (obj.has("NEW_VELOCITE")) {
+                    return context.deserialize(json, Piranha.class);
+                }
+                if (obj.has("hasBeenTouched")) {
+                    return context.deserialize(json, Pufferfish.class);
+                }
+                return context.deserialize(json, EnemyFish.class);
             }
             if (obj.has("image") && obj.get("image").getAsString().contains("maillon")) {
                 return context.deserialize(json, SeaMine.Maillon.class);
@@ -658,7 +667,8 @@ public class GameController {
             }
             if (obj.has("ACCELERATION_RATE")) {
                 return context.deserialize(json, Joueur.class);
-            }if (obj.has("hookPos")) {
+            }
+            if (obj.has("WIDTH_TO_HEIGHT_RATIO")) {
                 if (obj.has("NEW_VELOCITE")) {
                     return context.deserialize(json, Piranha.class);
                 }
@@ -689,7 +699,10 @@ public class GameController {
 
     public void addClientInfos(ClientController client, MainJavaFX vue) {
         this.vue = vue;
+        this.savingSystemManager = new SavingSystemManager();
+        this.musicSystemManager = new MusicSystemManager();
         camera.setController(this);
+        rng = new Random();
         joueur = client.getJoueur();
         addObject(joueur);
         currentProjectileType = client.getCurrentProjectileType();
