@@ -4,6 +4,7 @@ import com.example.tp2.game.*;
 import com.example.tp2.game.GameObjects.GameObject;
 import com.example.tp2.game.GameObjects.Joueur;
 import javafx.geometry.Point2D;
+import javafx.scene.canvas.GraphicsContext;
 
 import java.util.Random;
 
@@ -70,6 +71,14 @@ public class EnemyFish extends Enemy implements Despawnable {
         if (!isCaptured) return super.updateYPos(deltaTime);
 
         return captor.getCenterPosition().subtract(taille.multiply(0.5)).getY();
+    }
+
+    @Override
+    public void draw(GraphicsContext context) {
+        if (image == null) {
+            this.image = ResourcesManager.getFish(taille.getX(), taille.getY());
+        }
+        super.draw(context);
     }
 
     @Override

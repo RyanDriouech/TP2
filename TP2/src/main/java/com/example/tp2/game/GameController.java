@@ -362,11 +362,27 @@ public class GameController {
 
             throw new JsonParseException("Unknown GameObject subclass for JSON: " + obj);
         };
+        JsonDeserializer<GameObject> enemyDeserializer = (JsonElement json, Type typeOfT, JsonDeserializationContext context) -> {
+            JsonObject obj = json.getAsJsonObject();
+
+            if (obj.has("WIDTH_TO_HEIGHT_RATIO")) {
+                if (obj.has("NEW_VELOCITE")) {
+                    return context.deserialize(json, Piranha.class);
+                }
+                if (obj.has("hasBeenTouched")) {
+                    return context.deserialize(json, Pufferfish.class);
+                }
+                return context.deserialize(json, EnemyFish.class);
+            }
+
+            throw new JsonParseException("Unknown Enemy subclass for JSON: " + obj);
+        };
         vue.send(new GsonBuilder()
                 .serializeSpecialFloatingPointValues()
                 .addSerializationExclusionStrategy(skipRandom)
                 .addDeserializationExclusionStrategy(skipRandom)
                 .registerTypeAdapter(GameObject.class, gameObjectDeserializer)
+                .registerTypeAdapter(Enemy.class, enemyDeserializer)
                 .registerTypeAdapter(Point2D.class, point2DAdapter)
                 .registerTypeAdapter(Image.class, imageAdapter)
                 .setPrettyPrinting()
@@ -686,14 +702,30 @@ public class GameController {
 
             throw new JsonParseException("Unknown GameObject subclass for JSON: " + obj);
         };
+        JsonDeserializer<GameObject> enemyDeserializer = (JsonElement json, Type typeOfT, JsonDeserializationContext context) -> {
+            JsonObject obj = json.getAsJsonObject();
+
+            if (obj.has("WIDTH_TO_HEIGHT_RATIO")) {
+                if (obj.has("NEW_VELOCITE")) {
+                    return context.deserialize(json, Piranha.class);
+                }
+                if (obj.has("hasBeenTouched")) {
+                    return context.deserialize(json, Pufferfish.class);
+                }
+                return context.deserialize(json, EnemyFish.class);
+            }
+
+            throw new JsonParseException("Unknown Enemy subclass for JSON: " + obj);
+        };
         return new GsonBuilder()
                 .serializeSpecialFloatingPointValues()
                 .addSerializationExclusionStrategy(skipRandom)
                 .addDeserializationExclusionStrategy(skipRandom)
                 .registerTypeAdapter(GameObject.class, gameObjectDeserializer)
+                .registerTypeAdapter(Enemy.class, enemyDeserializer)
                 .registerTypeAdapter(Point2D.class, point2DAdapter)
                 .registerTypeAdapter(Image.class, imageAdapter)
-                .setPrettyPrinting()
+                //.setPrettyPrinting()
                 .create().fromJson(msg, GameController.class);
     }
 
