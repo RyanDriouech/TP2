@@ -13,7 +13,7 @@ public class Pufferfish extends EnemyFish {
         this.image = ResourcesManager.getResizedImageFromPackage("/enemies/pufferfish.png", 60, 52);
         this.taille = new Point2D(image.getWidth(), image.getHeight());
         this.healthPoints = 1;
-        this.DAMAGE = 10;
+        this.DAMAGE = 5;
     }
 
     @Override
@@ -24,10 +24,10 @@ public class Pufferfish extends EnemyFish {
                 flagForDespawn();
             } else {
                 hasBeenTouched = true;
-                this.image = new Image("pufferfish.png", 240, 208, true, true);
+                this.image = ResourcesManager.getResizedImageFromPackage ("/enemies/pufferfish.png", 240, 208);
                 this.taille = new Point2D(image.getWidth(), image.getHeight());
                 this.healthPoints = 4;
-                this.DAMAGE = 20;
+                this.DAMAGE = 25;
             }
         }
     }

@@ -89,7 +89,7 @@ public class SeaMine extends GameObject implements Collidable, Despawnable, Expl
         this.hitbox = new Hitbox(position.getX(), position.getY(), taille.getX(), taille.getY(), 0);
         this.velocite = new Point2D(0, 0);
         this.acceleration = new Point2D(0, 0);
-        this.image = new Image("seamine.png", taille.getX(), taille.getY(), true, true);
+        this.image = new Image("seaMine.png", taille.getX(), taille.getY(), true, true);
         this.explosiveForce = this.taille.getX();
         if (withMaillons) {
             hasMaillons = true;
